@@ -595,7 +595,8 @@
       "DEPARTMENT": "Department",
       "STAFF_MEMBER": "Staff profile",
       "PATIENT": "Patient",
-      "APPOINTMENT": "Appointment"
+      "APPOINTMENT": "Appointment",
+      "ENCOUNTER": "Visit"
     },
     "emailStatus": {
       "QUEUED": "Queued",
@@ -651,7 +652,9 @@
       "appointment.rescheduled": "Appointment rescheduled",
       "appointment.checked_in": "Patient checked in",
       "appointment.cancelled": "Appointment cancelled",
-      "appointment.no_show": "Patient did not come"
+      "appointment.no_show": "Patient did not come",
+      "encounter.started": "Visit started",
+      "encounter.closed": "Visit closed"
     },
     "fields": {
       "firstName": "first name",
@@ -716,7 +719,10 @@
       "appointmentType": "Visit type",
       "previousStartsAt": "Previous time",
       "previousDoctorName": "Previous doctor",
-      "cancellationReason": "Cancellation reason"
+      "cancellationReason": "Cancellation reason",
+      "startedAt": "Started",
+      "closedAt": "Closed",
+      "labTestCount": "Lab tests"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -807,6 +813,10 @@
       "checkedIn": "{{actor}} checked in {{name}} ({{mrn}}) for the appointment with {{doctor}}",
       "cancelled": "{{actor}} cancelled the appointment of {{name}} ({{mrn}}) with {{doctor}} for {{startsAt}}",
       "noShow": "{{actor}} marked {{name}} ({{mrn}}) as not come to the appointment with {{doctor}} for {{startsAt}}"
+    },
+    "encounter": {
+      "started": "{{actor}} started the visit of {{name}} ({{mrn}})",
+      "closed": "{{actor}} closed the visit of {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -1605,6 +1615,8 @@
       "booked": "Booked",
       "changed": "Last changed",
       "checkedIn": "Checked in",
+      "started": "Visit started",
+      "completed": "Visit completed",
       "cancelled": "Cancelled",
       "noShow": "Did not come"
     },
@@ -1703,7 +1715,11 @@
     "emptyTitle": "No appointments today",
     "emptyText": "Enjoy the quiet day — new bookings show up here right away.",
     "waitingFor_one": "waiting {{count}} min",
-    "waitingFor_other": "waiting {{count}} min"
+    "waitingFor_other": "waiting {{count}} min",
+    "inProgress": "Visit in progress",
+    "startedAgo_zero": "started just now",
+    "startedAgo_one": "started {{count}} min ago",
+    "startedAgo_other": "started {{count}} min ago"
   },
   "patientAppointments": {
     "upcoming": "Upcoming",
@@ -1715,5 +1731,85 @@
     "emptyReadText": "The patient's appointments will appear here.",
     "nextVisit": "Next visit",
     "none": "None"
+  },
+  "encounters": {
+    "back": "Back",
+    "backToday": "My day",
+    "started": "Visit with {{name}} started",
+    "patientProfile": "Patient profile",
+    "status": {
+      "OPEN": "In progress",
+      "CLOSED": "Closed"
+    },
+    "actions": {
+      "start": "Start visit",
+      "startShort": "Start",
+      "startFor": "Start the visit with {{name}}",
+      "continue": "Continue visit",
+      "view": "Open visit"
+    },
+    "facts": {
+      "started": "Started",
+      "minutesAgo_zero": "just now",
+      "minutesAgo_one": "{{count}} min ago",
+      "minutesAgo_other": "{{count}} min ago",
+      "doctor": "Doctor",
+      "department": "Department",
+      "type": "Visit type",
+      "closed": "Closed"
+    },
+    "closedNote": "This visit was closed on {{date}}. It can no longer be changed.",
+    "readOnlyNote": "Only {{doctor}} can change this visit — you are viewing it.",
+    "notes": {
+      "title": "Visit notes",
+      "autosave": "Saved automatically",
+      "saving": "Saving…",
+      "savedAt": "Saved at {{time}}",
+      "notSaved": "Not saved",
+      "notRecorded": "Not recorded",
+      "chiefComplaint": "Chief complaint",
+      "required": "Required",
+      "chiefComplaintHint": "What brought the patient in, in their own words",
+      "examination": "Examination findings",
+      "examinationHint": "What you found on examination",
+      "plan": "Treatment plan",
+      "planHint": "Treatment, advice and next steps",
+      "followUp": "Follow-up visit",
+      "followUpIn_one": "In {{count}} day",
+      "followUpIn_other": "In {{count}} days",
+      "days": "days",
+      "noFollowUp": "Not needed",
+      "presets": {
+        "7": "1 week",
+        "14": "2 weeks",
+        "30": "1 month",
+        "90": "3 months"
+      }
+    },
+    "reason": {
+      "title": "Reason for visit",
+      "none": "The front desk did not note a reason.",
+      "deskNotes": "Front desk notes",
+      "checkedIn": "Checked in at {{time}} · {{name}}"
+    },
+    "conditions": {
+      "title": "Chronic conditions",
+      "none": "No active chronic conditions."
+    },
+    "close": {
+      "button": "Close visit",
+      "title": "Close the visit?",
+      "description": "After closing, the notes can no longer be changed and the appointment is marked as completed.",
+      "confirm": "Close visit",
+      "needComplaint": "Chief complaint is written",
+      "needDiagnosis": "Primary diagnosis is added (checked when closing)",
+      "done": "done",
+      "missing": "missing",
+      "closed": "Visit closed",
+      "reasons": {
+        "CHIEF_COMPLAINT_REQUIRED": "Write the chief complaint before closing the visit.",
+        "PRIMARY_DIAGNOSIS_REQUIRED": "Add the primary diagnosis before closing the visit."
+      }
+    }
   }
 }

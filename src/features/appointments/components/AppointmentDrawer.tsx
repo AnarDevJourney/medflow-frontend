@@ -5,6 +5,7 @@ import {
   EditOutlined,
   FieldTimeOutlined,
   LoginOutlined,
+  PlayCircleOutlined,
   StopOutlined,
 } from "@ant-design/icons";
 import { Button } from "antd";
@@ -18,6 +19,7 @@ import {
   DetailSection,
 } from "@components/drawer";
 import { StatusBadge } from "@components/ui/StatusBadge";
+import { useVisitActions } from "@features/encounters/hooks/useVisitActions";
 import { useLastDefined } from "@hooks/useLastDefined";
 import { formatDateTime } from "@lib/dayjs";
 import { patientPath } from "@router/paths";
@@ -49,6 +51,8 @@ export function AppointmentDrawer({
   const appointment = useLastDefined(selected);
   const rulesOf = useAppointmentRules();
   const rules = appointment ? rulesOf(appointment) : null;
+  const visits = useVisitActions();
+  const visit = appointment ? visits.kindOf(appointment) : null;
 
   const actions = appointment && rules && (
     <>
@@ -75,7 +79,16 @@ export function AppointmentDrawer({
           {t("appointments.drawerActions.reschedule")}
         </Button>
       )}
-      {rules.checkIn ? (
+      {visit ? (
+        <Button
+          type={visit === "view" ? "default" : "primary"}
+          icon={visit === "view" ? <ArrowRightOutlined /> : <PlayCircleOutlined />}
+          loading={visits.pendingId === appointment.id}
+          onClick={() => visits.go(appointment)}
+        >
+          {t(`encounters.actions.${visit}`)}
+        </Button>
+      ) : rules.checkIn ? (
         <Button
           type="primary"
           icon={<LoginOutlined />}
@@ -192,6 +205,26 @@ function AppointmentTimeline({ appointment: a }: { appointment: Appointment }) {
       title: t("appointments.timeline.checkedIn"),
       at: a.checkedInAt,
       by: a.checkedInByName,
+    });
+  }
+  if (a.startedAt) {
+    steps.push({
+      key: "started",
+      icon: <PlayCircleOutlined />,
+      tone: "progress",
+      title: t("appointments.timeline.started"),
+      at: a.startedAt,
+      by: a.doctorName,
+    });
+  }
+  if (a.completedAt) {
+    steps.push({
+      key: "completed",
+      icon: <CheckCircleOutlined />,
+      tone: "success",
+      title: t("appointments.timeline.completed"),
+      at: a.completedAt,
+      by: a.doctorName,
     });
   }
   if (a.cancelledAt) {

@@ -10,6 +10,7 @@ import { TodayPage } from "@features/appointments/pages/TodayPage";
 import { ComingSoonPage } from "@features/coming-soon/pages/ComingSoonPage";
 import { DashboardPage } from "@features/dashboard/pages/DashboardPage";
 import { DepartmentsPage } from "@features/departments/pages/DepartmentsPage";
+import { EncounterPage } from "@features/encounters/pages/EncounterPage";
 import { TableDemoPage } from "@features/dev/pages/TableDemoPage";
 import { NotFoundPage } from "@features/errors/pages/NotFoundPage";
 import { HistoryPage } from "@features/history/pages/HistoryPage";
@@ -79,6 +80,14 @@ export const router = createBrowserRouter([
       { path: PATHS.patients, element: gated("patients", <PatientsPage />) },
       { path: PATHS.patient, element: gated("patients", <PatientDetailPage />) },
       { path: PATHS.today, element: gated("today", <TodayPage />) },
+      {
+        path: PATHS.encounter,
+        element: (
+          <RequirePermission permission="encounters.read">
+            <EncounterPage />
+          </RequirePermission>
+        ),
+      },
       {
         path: PATHS.appointments,
         element: gated("appointments", <AppointmentsPage />),

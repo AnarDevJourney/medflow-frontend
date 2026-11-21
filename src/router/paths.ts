@@ -13,6 +13,7 @@ export const PATHS = {
   patients: "/patients",
   patient: "/patients/:id",
   appointments: "/appointments",
+  encounter: "/encounters/:id",
   labQueue: "/lab-queue",
   invoices: "/invoices",
   prices: "/settings/prices",
@@ -28,6 +29,9 @@ export const PATHS = {
 
 // One patient's profile
 export const patientPath = (id: string) => `/patients/${id}`;
+
+// One visit (encounter)
+export const encounterPath = (id: string) => `/encounters/${id}`;
 
 // One person's page
 export const staffMemberPath = (userId: string) => `/staff/${userId}`;

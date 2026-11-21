@@ -138,6 +138,8 @@ export const EVENT_TYPES = [
   "appointment.checked_in",
   "appointment.cancelled",
   "appointment.no_show",
+  "encounter.started",
+  "encounter.closed",
 ];
 export const ENTITY_TYPES = [
   "USER",
@@ -146,6 +148,7 @@ export const ENTITY_TYPES = [
   "STAFF_MEMBER",
   "PATIENT",
   "APPOINTMENT",
+  "ENCOUNTER",
 ];
 export const EMAIL_TEMPLATES = [
   "staff-invite",

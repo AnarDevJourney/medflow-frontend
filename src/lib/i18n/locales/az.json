@@ -595,7 +595,8 @@
       "DEPARTMENT": "Şöbə",
       "STAFF_MEMBER": "İş profili",
       "PATIENT": "Pasiyent",
-      "APPOINTMENT": "Qəbul"
+      "APPOINTMENT": "Qəbul",
+      "ENCOUNTER": "Vizit"
     },
     "emailStatus": {
       "QUEUED": "Növbədə",
@@ -651,7 +652,9 @@
       "appointment.rescheduled": "Qəbulun vaxtı dəyişdi",
       "appointment.checked_in": "Pasiyent gəldi",
       "appointment.cancelled": "Qəbul ləğv edildi",
-      "appointment.no_show": "Pasiyent gəlmədi"
+      "appointment.no_show": "Pasiyent gəlmədi",
+      "encounter.started": "Vizit başladı",
+      "encounter.closed": "Vizit bağlandı"
     },
     "fields": {
       "firstName": "ad",
@@ -716,7 +719,10 @@
       "appointmentType": "Qəbulun növü",
       "previousStartsAt": "Əvvəlki vaxt",
       "previousDoctorName": "Əvvəlki həkim",
-      "cancellationReason": "Ləğv səbəbi"
+      "cancellationReason": "Ləğv səbəbi",
+      "startedAt": "Başlama vaxtı",
+      "closedAt": "Bağlanma vaxtı",
+      "labTestCount": "Lab analizləri"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -807,6 +813,10 @@
       "checkedIn": "{{actor}} {{name}} ({{mrn}}) pasiyentini {{doctor}} həkimin qəbuluna gəldi kimi qeyd etdi",
       "cancelled": "{{actor}} {{name}} ({{mrn}}) pasiyentinin {{startsAt}} vaxtına {{doctor}} həkimdəki qəbulunu ləğv etdi",
       "noShow": "{{actor}} {{name}} ({{mrn}}) pasiyentini {{startsAt}} vaxtına {{doctor}} həkimin qəbuluna gəlməmiş kimi qeyd etdi"
+    },
+    "encounter": {
+      "started": "{{actor}} {{name}} ({{mrn}}) ilə vizitə başladı",
+      "closed": "{{actor}} {{name}} ({{mrn}}) ilə viziti bağladı"
     }
   },
   "permissionCatalog": {
@@ -1605,6 +1615,8 @@
       "booked": "Yazılıb",
       "changed": "Son dəyişiklik",
       "checkedIn": "Gəlib",
+      "started": "Vizit başladı",
+      "completed": "Vizit tamamlandı",
       "cancelled": "Ləğv edilib",
       "noShow": "Gəlmədi"
     },
@@ -1703,7 +1715,11 @@
     "emptyTitle": "Bu gün qəbul yoxdur",
     "emptyText": "Sakit gün — yeni qəbullar dərhal burada görünəcək.",
     "waitingFor_one": "{{count}} dəq gözləyir",
-    "waitingFor_other": "{{count}} dəq gözləyir"
+    "waitingFor_other": "{{count}} dəq gözləyir",
+    "inProgress": "Davam edən vizit",
+    "startedAgo_zero": "indicə başlayıb",
+    "startedAgo_one": "{{count}} dəq əvvəl başlayıb",
+    "startedAgo_other": "{{count}} dəq əvvəl başlayıb"
   },
   "patientAppointments": {
     "upcoming": "Gələcək",
@@ -1715,5 +1731,85 @@
     "emptyReadText": "Pasiyentin qəbulları burada görünəcək.",
     "nextVisit": "Növbəti qəbul",
     "none": "Yoxdur"
+  },
+  "encounters": {
+    "back": "Geri",
+    "backToday": "Mənim günüm",
+    "started": "{{name}} ilə vizit başladı",
+    "patientProfile": "Pasiyent profili",
+    "status": {
+      "OPEN": "Davam edir",
+      "CLOSED": "Bağlanıb"
+    },
+    "actions": {
+      "start": "Vizitə başla",
+      "startShort": "Başla",
+      "startFor": "{{name}} ilə vizitə başla",
+      "continue": "Vizitə davam et",
+      "view": "Viziti aç"
+    },
+    "facts": {
+      "started": "Başlayıb",
+      "minutesAgo_zero": "indicə",
+      "minutesAgo_one": "{{count}} dəq əvvəl",
+      "minutesAgo_other": "{{count}} dəq əvvəl",
+      "doctor": "Həkim",
+      "department": "Şöbə",
+      "type": "Qəbulun növü",
+      "closed": "Bağlanıb"
+    },
+    "closedNote": "Bu vizit {{date}} tarixində bağlanıb. Artıq dəyişdirilə bilməz.",
+    "readOnlyNote": "Bu viziti yalnız {{doctor}} dəyişə bilər — siz baxış rejimindəsiniz.",
+    "notes": {
+      "title": "Vizit qeydləri",
+      "autosave": "Avtomatik saxlanılır",
+      "saving": "Saxlanılır…",
+      "savedAt": "Saxlanıldı · {{time}}",
+      "notSaved": "Saxlanılmadı",
+      "notRecorded": "Qeyd edilməyib",
+      "chiefComplaint": "Əsas şikayət",
+      "required": "Vacib",
+      "chiefComplaintHint": "Pasiyenti nə gətirib — onun öz sözləri ilə",
+      "examination": "Müayinə nəticələri",
+      "examinationHint": "Müayinədə nə aşkar etdiniz",
+      "plan": "Müalicə planı",
+      "planHint": "Müalicə, tövsiyələr və növbəti addımlar",
+      "followUp": "Təkrar qəbul",
+      "followUpIn_one": "{{count}} gün sonra",
+      "followUpIn_other": "{{count}} gün sonra",
+      "days": "gün",
+      "noFollowUp": "Lazım deyil",
+      "presets": {
+        "7": "1 həftə",
+        "14": "2 həftə",
+        "30": "1 ay",
+        "90": "3 ay"
+      }
+    },
+    "reason": {
+      "title": "Gəlmə səbəbi",
+      "none": "Qeydiyyat səbəb qeyd etməyib.",
+      "deskNotes": "Qeydiyyatın qeydləri",
+      "checkedIn": "Qeydiyyat: {{time}} · {{name}}"
+    },
+    "conditions": {
+      "title": "Xroniki xəstəliklər",
+      "none": "Aktiv xroniki xəstəlik yoxdur."
+    },
+    "close": {
+      "button": "Viziti bağla",
+      "title": "Vizit bağlansın?",
+      "description": "Bağlandıqdan sonra qeydlər dəyişdirilə bilməz, qəbul isə tamamlanmış kimi qeyd olunur.",
+      "confirm": "Viziti bağla",
+      "needComplaint": "Əsas şikayət yazılıb",
+      "needDiagnosis": "Əsas diaqnoz əlavə olunub (bağlayanda yoxlanılır)",
+      "done": "hazırdır",
+      "missing": "çatışmır",
+      "closed": "Vizit bağlandı",
+      "reasons": {
+        "CHIEF_COMPLAINT_REQUIRED": "Viziti bağlamazdan əvvəl əsas şikayəti yazın.",
+        "PRIMARY_DIAGNOSIS_REQUIRED": "Viziti bağlamazdan əvvəl əsas diaqnozu əlavə edin."
+      }
+    }
   }
 }

@@ -114,32 +114,79 @@
   list-style: none;
 }
 
-.waitRow {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
+.waitItem {
+  display: flex;
   align-items: center;
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+  padding-right: var(--space-3);
   border: 1px solid
     color-mix(in srgb, var(--color-status-checked-in) 35%, var(--color-border));
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-status-checked-in) 8%, var(--color-card));
+  transition: box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.waitItem:has(.waitRow:hover),
+.waitItem:has(.waitRow:focus-visible) {
+  box-shadow: var(--shadow-float);
+}
+
+.waitRow {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
   color: var(--color-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: box-shadow var(--motion-fast) var(--ease-out);
 }
 
-.waitRow:hover,
-.waitRow:focus-visible {
-  box-shadow: var(--shadow-float);
+.waitRow > :first-child {
+  grid-row: span 2;
 }
 
 .waitRow:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* The visit under way — the doctor's way back into it */
+.current {
+  border-color: color-mix(
+    in srgb,
+    var(--color-status-in-progress) 45%,
+    var(--color-border)
+  );
+  background: color-mix(in srgb, var(--color-status-in-progress) 7%, var(--color-card));
+}
+
+.currentBody {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.currentText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-in-progress);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-status-in-progress) 20%, transparent);
 }
 
 .waitText {
@@ -157,6 +204,7 @@
 
 .waitTime {
   display: inline-flex;
+  grid-column: 2;
   align-items: center;
   gap: var(--space-1);
   color: var(--color-muted);

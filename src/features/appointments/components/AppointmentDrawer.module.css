@@ -51,6 +51,14 @@
   --tone: var(--color-muted);
 }
 
+.step[data-tone="progress"] {
+  --tone: var(--color-status-in-progress);
+}
+
+.step[data-tone="success"] {
+  --tone: var(--color-status-completed);
+}
+
 /* The line joining the steps */
 .step:not(:last-child)::after {
   content: "";

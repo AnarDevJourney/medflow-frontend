@@ -116,6 +116,12 @@ export function HistoryDrawer({
           label: t("history.meta.previousStartsAt"),
           value: formatDateTime(String(value)),
         };
+      case "startedAt":
+      case "closedAt":
+        return {
+          label: t(`history.meta.${key}`),
+          value: formatDateTime(String(value)),
+        };
       case "startsAt":
         return {
           label: t("history.meta.startsAt"),

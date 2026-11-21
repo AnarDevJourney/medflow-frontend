@@ -2,6 +2,7 @@ import {
   ArrowRightOutlined,
   ClockCircleOutlined,
   CoffeeOutlined,
+  PlayCircleOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import { Alert, App, Button, Skeleton } from "antd";
@@ -12,6 +13,7 @@ import { EmptyState } from "@components/ui/EmptyState";
 import { PageHeader } from "@components/ui/PageHeader";
 import { StatusBadge } from "@components/ui/StatusBadge";
 import { UserAvatar } from "@components/ui/UserAvatar";
+import { useVisitActions } from "@features/encounters/hooks/useVisitActions";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { toClinicTime } from "@lib/dayjs";
 import { AppointmentStatus } from "@models/enums";
@@ -46,7 +48,8 @@ const nameParts = (full: string) => {
 
 // The doctor's day (DOC 9.1 "My day"): who is waiting now, who is next and
 // the whole day in time order. Check-ins arrive live (socket refresh).
-// "Start visit" comes with the encounters (phase 8).
+// The doctor starts a visit from a waiting patient and gets back into the
+// one under way from the card on top.
 export function TodayPage() {
   const { t } = useTranslation();
   const errorMessage = useErrorMessage();
@@ -58,6 +61,7 @@ export function TodayPage() {
   const [cancelRow, setCancelRow] = useState<Appointment | null>(null);
   const { message } = App.useApp();
   const { checkIn } = useAppointmentActions();
+  const visits = useVisitActions();
   const items = useMemo(() => today.data ?? [], [today.data]);
   const opened = openRow ? (items.find((a) => a.id === openRow.id) ?? openRow) : null;
 
@@ -70,6 +74,7 @@ export function TodayPage() {
     (a) => a.status === AppointmentStatus.SCHEDULED && Date.parse(a.endsAt) > now,
   );
   const active = items.filter((a) => a.status !== AppointmentStatus.CANCELLED);
+  const current = items.find((a) => visits.kindOf(a) === "continue");
   const nowIndex = items.findIndex((a) => Date.parse(a.startsAt) > now);
 
   const summary = [
@@ -139,6 +144,41 @@ export function TodayPage() {
 
           <div className={styles.columns}>
             <div className={styles.side}>
+              {current && (
+                <section
+                  className={`${styles.card} ${styles.current}`}
+                  aria-labelledby="today-current"
+                >
+                  <h2 id="today-current" className={styles.cardTitle}>
+                    <span className={styles.liveDot} aria-hidden="true" />
+                    {t("today.inProgress")}
+                  </h2>
+                  <div className={styles.currentBody}>
+                    <UserAvatar {...nameParts(current.patientName)} size={40} />
+                    <span className={styles.currentText}>
+                      <span className={styles.waitName}>{current.patientName}</span>
+                      <span className={styles.muted}>
+                        {t("today.startedAgo", {
+                          count: Math.max(
+                            0,
+                            Math.floor(
+                              (now - Date.parse(current.startedAt ?? current.startsAt)) /
+                                60_000,
+                            ),
+                          ),
+                        })}
+                      </span>
+                    </span>
+                    <Button
+                      type="primary"
+                      loading={visits.pendingId === current.id}
+                      onClick={() => visits.go(current)}
+                    >
+                      {t("encounters.actions.continue")}
+                    </Button>
+                  </div>
+                </section>
+              )}
               <section className={styles.card} aria-labelledby="today-waiting">
                 <h2 id="today-waiting" className={styles.cardTitle}>
                   {t("today.waiting")}
@@ -158,7 +198,7 @@ export function TodayPage() {
                         ),
                       );
                       return (
-                        <li key={a.id}>
+                        <li key={a.id} className={styles.waitItem}>
                           <button
                             type="button"
                             className={styles.waitRow}
@@ -180,6 +220,20 @@ export function TodayPage() {
                               {t("today.waitingFor", { count: minutes })}
                             </span>
                           </button>
+                          {visits.kindOf(a) === "start" && (
+                            <Button
+                              type="primary"
+                              size="small"
+                              icon={<PlayCircleOutlined />}
+                              loading={visits.pendingId === a.id}
+                              onClick={() => visits.go(a)}
+                              aria-label={t("encounters.actions.startFor", {
+                                name: a.patientName,
+                              })}
+                            >
+                              {t("encounters.actions.startShort")}
+                            </Button>
+                          )}
                         </li>
                       );
                     })}

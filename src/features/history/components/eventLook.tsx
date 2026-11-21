@@ -9,10 +9,12 @@ import {
   HistoryOutlined,
   IdcardOutlined,
   KeyOutlined,
+  LockOutlined,
   LoginOutlined,
   MedicineBoxOutlined,
   SafetyCertificateOutlined,
   SafetyOutlined,
+  PlayCircleOutlined,
   ScheduleOutlined,
   StopOutlined,
   UndoOutlined,
@@ -56,6 +58,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "appointment.checked_in": { icon: <LoginOutlined />, tone: "success" },
   "appointment.cancelled": { icon: <StopOutlined />, tone: "danger" },
   "appointment.no_show": { icon: <UserDeleteOutlined />, tone: "danger" },
+  "encounter.started": { icon: <PlayCircleOutlined />, tone: "primary" },
+  "encounter.closed": { icon: <LockOutlined />, tone: "success" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };
 
