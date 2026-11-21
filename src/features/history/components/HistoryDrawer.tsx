@@ -107,6 +107,8 @@ export function HistoryDrawer({
             defaultValue: String(value),
           }),
         };
+      case "code":
+        return { label: t("history.meta.code"), value: String(value) };
       case "doctorName":
       case "previousDoctorName":
       case "departmentName":
@@ -118,6 +120,7 @@ export function HistoryDrawer({
         };
       case "startedAt":
       case "closedAt":
+      case "recordedAt":
         return {
           label: t(`history.meta.${key}`),
           value: formatDateTime(String(value)),

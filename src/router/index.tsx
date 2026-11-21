@@ -10,6 +10,7 @@ import { TodayPage } from "@features/appointments/pages/TodayPage";
 import { ComingSoonPage } from "@features/coming-soon/pages/ComingSoonPage";
 import { DashboardPage } from "@features/dashboard/pages/DashboardPage";
 import { DepartmentsPage } from "@features/departments/pages/DepartmentsPage";
+import { Icd10CatalogPage } from "@features/icd10/pages/Icd10CatalogPage";
 import { EncounterPage } from "@features/encounters/pages/EncounterPage";
 import { TableDemoPage } from "@features/dev/pages/TableDemoPage";
 import { NotFoundPage } from "@features/errors/pages/NotFoundPage";
@@ -38,6 +39,7 @@ const BUILT = new Set([
   "departments",
   "history",
   "permissions",
+  "icd10",
 ]);
 
 // Signed-in pages need the same permission as their nav entry (and the backend)
@@ -105,6 +107,7 @@ export const router = createBrowserRouter([
       { path: PATHS.departments, element: gated("departments", <DepartmentsPage />) },
       { path: PATHS.history, element: gated("history", <HistoryPage />) },
       { path: PATHS.permissions, element: gated("permissions", <PermissionsPage />) },
+      { path: PATHS.icd10, element: gated("icd10", <Icd10CatalogPage />) },
       ...NAV_ITEMS.filter((item) => !BUILT.has(item.key)).map((item) => ({
         path: item.path,
         element: gated(item.key, <ComingSoonPage />),

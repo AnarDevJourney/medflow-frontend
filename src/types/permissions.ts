@@ -36,6 +36,7 @@ export const PERMISSIONS = [
   "lab_orders.manage",
   "records.read",
   "records.stats",
+  "icd10.manage",
   "lab.process",
   "lab.stats",
   "invoices.read",

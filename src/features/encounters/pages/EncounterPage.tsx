@@ -1,4 +1,5 @@
 import {
+  PlusOutlined,
   ApartmentOutlined,
   ArrowLeftOutlined,
   ClockCircleOutlined,
@@ -33,11 +34,14 @@ import { formatDateTime, toClinicTime } from "@lib/dayjs";
 import { ConditionStatus } from "@models/enums";
 import { PATHS, patientPath } from "@router/paths";
 import { CloseVisitModal } from "../components/CloseVisitModal";
+import { DiagnosesCard } from "../components/DiagnosesCard";
 import styles from "../components/Encounter.module.css";
 import { EncounterStatusBadge } from "../components/EncounterStatusBadge";
 import { VisitNotesCard } from "../components/VisitNotesCard";
+import { VitalsCard } from "../components/VitalsCard";
 import { useEncounterDraft } from "../hooks/useEncounterDraft";
 import { useEncounter, useEncounterActions } from "../hooks/useEncounters";
+import { searchIcd10 } from "../services/encountersService";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -75,11 +79,20 @@ export function EncounterPage() {
   const editable = Boolean(
     encounter && encounter.status === "OPEN" && own && can("encounters.manage"),
   );
+  // Vitals: the visit's doctor, or a nurse (DOC 4: "own DOCTOR, NURSE")
+  const canRecordVitals = Boolean(
+    encounter &&
+    encounter.status === "OPEN" &&
+    can("vitals.record") &&
+    (own || !can("encounters.manage")),
+  );
   const notes = useEncounterDraft(encounter, editable);
-  const { close } = useEncounterActions();
+  const { close, addDx } = useEncounterActions();
   const [closing, setClosing] = useState(false);
   const [closeError, setCloseError] = useState<string | null>(null);
   const [complaintError, setComplaintError] = useState(false);
+  // the condition code being looked up in the ICD-10 list
+  const [resolving, setResolving] = useState<string | null>(null);
 
   const from = (location.state as { from?: string } | null)?.from;
   const back = (
@@ -122,6 +135,44 @@ export function EncounterPage() {
   }
 
   const hasComplaint = Boolean(notes.draft?.chiefComplaint.trim());
+  const hasPrimary = encounter.diagnoses.some((d) => d.type === "PRIMARY");
+  // A condition coded by category ("J45") counts as in the visit when one
+  // of its codes ("J45.9") is
+  const visitCodes = encounter.diagnoses.flatMap((d) =>
+    d.icd10Code ? [d.icd10Code] : [],
+  );
+  const inVisit = (code: string) =>
+    visitCodes.some((c) => c === code || c.startsWith(`${code}.`));
+  const addCondition = async (code: string, name: string) => {
+    // The exact code, or the first one under a category ("J45" → "J45.9")
+    setResolving(code);
+    let match: string | undefined;
+    try {
+      const found = await searchIcd10(code);
+      // "J45" → the unspecified subcode "J45.9" when there is one
+      match = (
+        found.find((c) => c.code === code) ??
+        found.find((c) => c.code === `${code}.9`) ??
+        found.find((c) => c.code.startsWith(`${code}.`))
+      )?.code;
+    } catch (error) {
+      setResolving(null);
+      void message.error(errorMessage(error));
+      return;
+    }
+    setResolving(null);
+    if (!match) {
+      void message.error(t("encounters.conditions.unknownCode", { code }));
+      return;
+    }
+    addDx.mutate(
+      { id: encounter.id, icd10Code: match },
+      {
+        onSuccess: () => void message.success(t("encounters.conditions.added", { name })),
+        onError: (error) => void message.error(errorMessage(error)),
+      },
+    );
+  };
   const confirmClose = async () => {
     setCloseError(null);
     if (!(await notes.flush())) {
@@ -253,7 +304,12 @@ export function EncounterPage() {
           <Alert
             type="info"
             showIcon
-            title={t("encounters.readOnlyNote", { doctor: encounter.doctorName })}
+            title={t(
+              canRecordVitals
+                ? "encounters.readOnlyVitalsNote"
+                : "encounters.readOnlyNote",
+              { doctor: encounter.doctorName },
+            )}
           />
         )
       )}
@@ -272,6 +328,16 @@ export function EncounterPage() {
             savedAt={notes.savedAt}
             onRetry={() => void notes.flush()}
             complaintError={complaintError}
+          />
+          <VitalsCard
+            encounterId={encounter.id}
+            vitals={encounter.vitals}
+            canRecord={canRecordVitals}
+          />
+          <DiagnosesCard
+            encounterId={encounter.id}
+            diagnoses={encounter.diagnoses}
+            editable={editable}
           />
         </div>
 
@@ -312,8 +378,28 @@ export function EncounterPage() {
                 <ul className={styles.conditionList}>
                   {conditions.map((c) => (
                     <li key={c.id}>
-                      <span>{c.name}</span>
+                      <span className={styles.conditionName}>{c.name}</span>
                       {c.icd10Code && <span className={styles.code}>{c.icd10Code}</span>}
+                      {editable && c.icd10Code && !inVisit(c.icd10Code) && (
+                        <Button
+                          type="text"
+                          size="small"
+                          icon={<PlusOutlined />}
+                          className={styles.conditionAdd}
+                          loading={
+                            resolving === c.icd10Code ||
+                            (addDx.isPending &&
+                              addDx.variables !== undefined &&
+                              "icd10Code" in addDx.variables &&
+                              addDx.variables.icd10Code.split(".")[0] ===
+                                c.icd10Code.split(".")[0])
+                          }
+                          disabled={addDx.isPending || resolving !== null}
+                          aria-label={t("encounters.conditions.addFor", { name: c.name })}
+                          title={t("encounters.conditions.add")}
+                          onClick={() => void addCondition(c.icd10Code!, c.name)}
+                        />
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -329,6 +415,7 @@ export function EncounterPage() {
         onConfirm={() => void confirmClose()}
         closing={close.isPending || notes.state === "saving"}
         hasComplaint={hasComplaint}
+        hasPrimary={hasPrimary}
         error={closeError}
       />
     </div>

@@ -229,9 +229,18 @@
 
 .conditionList li {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.conditionName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.conditionAdd {
+  flex-shrink: 0;
 }
 
 .code {
@@ -269,10 +278,6 @@
 
 .checkItem[data-ok] {
   color: var(--color-success);
-}
-
-.checkItem[data-ok="pending"] {
-  color: var(--color-muted);
 }
 
 .closeError {

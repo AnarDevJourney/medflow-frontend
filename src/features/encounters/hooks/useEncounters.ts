@@ -1,12 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { appointmentsKey } from "@features/appointments/hooks/useAppointments";
+import { useDebouncedValue } from "@hooks/useDebouncedValue";
 import {
+  addDiagnosis,
   closeEncounter,
+  frequentIcd10,
   getEncounter,
+  recordVitals,
+  removeDiagnosis,
+  searchIcd10,
   startEncounter,
+  updateDiagnosis,
   updateEncounter,
+  type DiagnosisType,
   type Encounter,
   type EncounterNotes,
+  type NewDiagnosis,
+  type VitalValues,
 } from "../services/encountersService";
 
 export const encountersKey = ["encounters"] as const;
@@ -16,6 +26,30 @@ export function useEncounter(id: string | undefined) {
     queryKey: [...encountersKey, "one", id],
     queryFn: () => getEncounter(id!),
     enabled: Boolean(id),
+    // An open visit is shared (a nurse may add vitals meanwhile)
+    refetchInterval: (query) => (query.state.data?.status === "OPEN" ? 20_000 : false),
+  });
+}
+
+// ICD-10 autocomplete, 250 ms after the last key
+export function useIcd10Search(text: string, enabled: boolean) {
+  const search = useDebouncedValue(text.trim(), 250);
+  return useQuery({
+    queryKey: ["icd10", search],
+    queryFn: () => searchIcd10(search),
+    enabled: enabled && search.length > 0,
+    staleTime: 5 * 60_000,
+    placeholderData: (previous) => previous,
+  });
+}
+
+// The doctor's most used codes (shown before anything is typed)
+export function useFrequentIcd10(enabled: boolean) {
+  return useQuery({
+    queryKey: ["icd10", "frequent"],
+    queryFn: frequentIcd10,
+    enabled,
+    staleTime: 60_000,
   });
 }
 
@@ -57,5 +91,38 @@ export function useEncounterActions() {
       refreshAppointments();
     },
   });
-  return { start, update, close };
+  // Every write in a visit answers with the whole visit
+  const vitals = useMutation({
+    mutationFn: ({ id, values }: { id: string; values: VitalValues }) =>
+      recordVitals(id, values),
+    onSuccess: store,
+  });
+  const addDx = useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & NewDiagnosis) =>
+      addDiagnosis(id, body),
+    onSuccess: (encounter) => {
+      store(encounter);
+      void queryClient.invalidateQueries({ queryKey: ["icd10", "frequent"] });
+    },
+  });
+  const updateDx = useMutation({
+    mutationFn: ({
+      id,
+      diagnosisId,
+      ...body
+    }: {
+      id: string;
+      diagnosisId: string;
+      type?: DiagnosisType;
+      description?: string;
+      notes?: string | null;
+    }) => updateDiagnosis(id, diagnosisId, body),
+    onSuccess: store,
+  });
+  const removeDx = useMutation({
+    mutationFn: ({ id, diagnosisId }: { id: string; diagnosisId: string }) =>
+      removeDiagnosis(id, diagnosisId),
+    onSuccess: store,
+  });
+  return { start, update, close, vitals, addDx, updateDx, removeDx };
 }

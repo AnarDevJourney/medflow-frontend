@@ -15,7 +15,8 @@
     "staff": "Staff",
     "departments": "Departments",
     "history": "Action history",
-    "permissions": "Permissions"
+    "permissions": "Permissions",
+    "icd10": "Diagnosis catalogue"
   },
   "modal": {
     "discardTitle": "Discard changes?",
@@ -596,7 +597,8 @@
       "STAFF_MEMBER": "Staff profile",
       "PATIENT": "Patient",
       "APPOINTMENT": "Appointment",
-      "ENCOUNTER": "Visit"
+      "ENCOUNTER": "Visit",
+      "ICD10_CODE": "Diagnosis code"
     },
     "emailStatus": {
       "QUEUED": "Queued",
@@ -654,7 +656,11 @@
       "appointment.cancelled": "Appointment cancelled",
       "appointment.no_show": "Patient did not come",
       "encounter.started": "Visit started",
-      "encounter.closed": "Visit closed"
+      "encounter.closed": "Visit closed",
+      "vitals.recorded": "Vital signs recorded",
+      "diagnosis.added": "Diagnosis added",
+      "diagnosis.removed": "Diagnosis removed",
+      "icd10.updated": "Diagnosis catalogue changed"
     },
     "fields": {
       "firstName": "first name",
@@ -690,7 +696,13 @@
       "severity": "Severity",
       "reaction": "Reaction",
       "type": "visit type",
-      "reason": "reason"
+      "reason": "reason",
+      "isActive": "availability",
+      "titleAz": "Azerbaijani name",
+      "titleRu": "Russian name",
+      "synonyms": "synonyms",
+      "titleAzVerified": "Azerbaijani name checked",
+      "titleRuVerified": "Russian name checked"
     },
     "actorSection": "Performed by",
     "detailsSection": "Details",
@@ -722,7 +734,8 @@
       "cancellationReason": "Cancellation reason",
       "startedAt": "Started",
       "closedAt": "Closed",
-      "labTestCount": "Lab tests"
+      "labTestCount": "Lab tests",
+      "recordedAt": "Measured at"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -817,6 +830,18 @@
     "encounter": {
       "started": "{{actor}} started the visit of {{name}} ({{mrn}})",
       "closed": "{{actor}} closed the visit of {{name}} ({{mrn}})"
+    },
+    "vitals": {
+      "recorded": "{{actor}} recorded vital signs in the visit of {{name}} ({{mrn}})"
+    },
+    "diagnosis": {
+      "added": "{{actor}} added a diagnosis to the visit of {{name}} ({{mrn}})",
+      "removed": "{{actor}} removed a diagnosis from the visit of {{name}} ({{mrn}})"
+    },
+    "icd10": {
+      "updated": "{{actor}} updated diagnosis {{code}} in the catalogue",
+      "activated": "{{actor}} made diagnosis {{code}} available to doctors",
+      "deactivated": "{{actor}} hid diagnosis {{code}} from doctors"
     }
   },
   "permissionCatalog": {
@@ -1068,6 +1093,12 @@
       "read": {
         "label": "Email log",
         "description": "See sent emails and their delivery status."
+      }
+    },
+    "icd10": {
+      "manage": {
+        "label": "Manage the diagnosis catalogue",
+        "description": "Switch ICD-10 codes on or off for doctors and give them local names and synonyms."
       }
     }
   },
@@ -1794,7 +1825,11 @@
     },
     "conditions": {
       "title": "Chronic conditions",
-      "none": "No active chronic conditions."
+      "none": "No active chronic conditions.",
+      "add": "Add to this visit",
+      "addFor": "Add {{name}} to this visit as a diagnosis",
+      "added": "{{name}} added to the diagnoses",
+      "unknownCode": "Code {{code}} is not in the ICD-10 list — add the diagnosis by searching."
     },
     "close": {
       "button": "Close visit",
@@ -1802,7 +1837,7 @@
       "description": "After closing, the notes can no longer be changed and the appointment is marked as completed.",
       "confirm": "Close visit",
       "needComplaint": "Chief complaint is written",
-      "needDiagnosis": "Primary diagnosis is added (checked when closing)",
+      "needDiagnosis": "Primary diagnosis is chosen",
       "done": "done",
       "missing": "missing",
       "closed": "Visit closed",
@@ -1810,6 +1845,183 @@
         "CHIEF_COMPLAINT_REQUIRED": "Write the chief complaint before closing the visit.",
         "PRIMARY_DIAGNOSIS_REQUIRED": "Add the primary diagnosis before closing the visit."
       }
+    },
+    "vitals": {
+      "title": "Vital signs",
+      "record": "Record",
+      "recordTitle": "Record vital signs",
+      "recordDescription": "Fill in what was measured — at least one value. Values outside the normal range are flagged.",
+      "none": "No measurements in this visit.",
+      "noneYet": "Nothing measured yet. Use “Record” to add the first set.",
+      "lastBy": "Last measured at {{time}} · {{name}}",
+      "allSets": "All measurements ({{n}})",
+      "sincePrevious": "Change since the previous measurement",
+      "up": "up by",
+      "down": "down by",
+      "time": "Time",
+      "bpOrder": "Systolic must be higher than diastolic.",
+      "bmiHint": "Enter weight and height",
+      "fields": {
+        "temperatureC": "Temperature",
+        "systolicBp": "Blood pressure, systolic",
+        "diastolicBp": "Blood pressure, diastolic",
+        "heartRate": "Pulse",
+        "respiratoryRate": "Respiratory rate",
+        "oxygenSaturation": "SpO₂",
+        "weightKg": "Weight",
+        "heightCm": "Height",
+        "bmi": "BMI"
+      },
+      "tiles": {
+        "bp": "Blood pressure",
+        "heartRate": "Pulse",
+        "temperatureC": "Temperature",
+        "oxygenSaturation": "SpO₂",
+        "respiratoryRate": "Respiration",
+        "weightKg": "Weight",
+        "heightCm": "Height",
+        "bmi": "BMI"
+      },
+      "short": {
+        "bp": "BP",
+        "heartRate": "Pulse",
+        "temperatureC": "Temp.",
+        "oxygenSaturation": "SpO₂",
+        "respiratoryRate": "Resp.",
+        "weightKg": "Weight",
+        "heightCm": "Height",
+        "bmi": "BMI"
+      },
+      "level": {
+        "normal": "Normal",
+        "warn": "Outside normal",
+        "danger": "Critical"
+      },
+      "bmi": {
+        "under": "Underweight",
+        "normal": "Normal weight",
+        "over": "Overweight",
+        "obese": "Obesity"
+      }
+    },
+    "diagnoses": {
+      "title": "Diagnoses",
+      "searchPlaceholder": "Search ICD-10 by code or name",
+      "noMatch": "No matching ICD-10 codes",
+      "alreadyAdded": "Already in this visit",
+      "added": "{{code}} added",
+      "addedPrimary": "{{code}} added as the primary diagnosis",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "choosePrimary": "Choose the primary diagnosis — the visit cannot be closed without it.",
+      "empty": "No diagnoses in this visit.",
+      "emptyEditable": "No diagnoses yet. Search above — the first one you add becomes primary.",
+      "makePrimary": "Make primary",
+      "makePrimaryFor": "Make {{code}} the primary diagnosis",
+      "edit": "Edit wording and notes",
+      "editFor": "Edit {{code}}",
+      "editTitle": "Edit diagnosis {{code}}",
+      "remove": "Remove",
+      "removeFor": "Remove {{code}}",
+      "removeConfirm": "Remove {{code}} from this visit?",
+      "wording": "Wording",
+      "useIcdTitle": "Use the ICD-10 title",
+      "notes": "Notes",
+      "notesHint": "Optional: stage, side, details",
+      "frequent": "You use these often",
+      "notInList": "Not in the list?",
+      "addUncoded": "Add “{{text}}” without a code",
+      "uncodedHint": "Uncoded diagnosis — free text, can't be primary",
+      "uncoded": "No code",
+      "addedUncoded": "Uncoded diagnosis added",
+      "usedTimes_one": "used {{count}} time",
+      "usedTimes_other": "used {{count}} times",
+      "typeToSearch": "Type a code or the name of a diagnosis",
+      "editUncodedTitle": "Uncoded diagnosis",
+      "reasons": {
+        "CODE_INACTIVE": "This code is hidden in the diagnosis catalogue. Choose another one.",
+        "CODE_NOT_SPECIFIC": "This is a category — choose one of its more specific codes.",
+        "UNCODED_PRIMARY": "An uncoded diagnosis can't be primary — choose an ICD-10 code for it."
+      }
+    },
+    "readOnlyVitalsNote": "Only {{doctor}} edits the notes and diagnoses of this visit — you can record vital signs."
+  },
+  "icd10": {
+    "title": "Diagnosis catalogue",
+    "subtitle": "The ICD-10 list doctors pick diagnoses from. Codes are international — you can switch them off and name them in Azerbaijani and Russian.",
+    "search": "Code, name or synonym",
+    "allChapters": "All chapters",
+    "category": "Category",
+    "activated": "{{code}} is available to doctors again",
+    "deactivated": "{{code}} is hidden from doctors",
+    "activate": "Make available",
+    "deactivate": "Hide from doctors",
+    "noMatchTitle": "No codes found",
+    "noMatchText": "Try another code or word, or clear the filters.",
+    "columns": {
+      "code": "Code",
+      "name": "Name",
+      "languages": "Translations",
+      "chapter": "Chapter",
+      "status": "Status",
+      "updated": "Last change"
+    },
+    "status": {
+      "active": "Available",
+      "inactive": "Hidden"
+    },
+    "statusFilter": {
+      "all": "All codes",
+      "active": "Available",
+      "inactive": "Hidden"
+    },
+    "namedFilter": {
+      "all": "All",
+      "named": "Translated",
+      "review": "Needs review"
+    },
+    "edit": {
+      "action": "Edit",
+      "active": "Available to doctors",
+      "activeHint": "Hidden codes don't appear in the diagnosis search; past visits keep them.",
+      "titleAz": "Name in Azerbaijani",
+      "titleRu": "Name in Russian",
+      "synonyms": "Synonyms",
+      "synonymsPlaceholder": "Type a word and press Enter",
+      "synonymsHint": "Everyday words doctors type for this diagnosis (up to 20).",
+      "lastChange": "Last changed {{date}} · {{name}}",
+      "categoryNote": "This is a category: doctors pick one of its subcodes, so it never appears in their search.",
+      "verified": "Checked",
+      "autoNote": "Machine translation — not checked yet. Correct it or tick “Checked”."
+    },
+    "chapters": {
+      "1": "Certain infectious and parasitic diseases",
+      "2": "Neoplasms",
+      "3": "Diseases of the blood and immune mechanism",
+      "4": "Endocrine, nutritional and metabolic diseases",
+      "5": "Mental and behavioural disorders",
+      "6": "Diseases of the nervous system",
+      "7": "Diseases of the eye and adnexa",
+      "8": "Diseases of the ear and mastoid process",
+      "9": "Diseases of the circulatory system",
+      "10": "Diseases of the respiratory system",
+      "11": "Diseases of the digestive system",
+      "12": "Diseases of the skin and subcutaneous tissue",
+      "13": "Diseases of the musculoskeletal system and connective tissue",
+      "14": "Diseases of the genitourinary system",
+      "15": "Pregnancy, childbirth and the puerperium",
+      "16": "Conditions originating in the perinatal period",
+      "17": "Congenital malformations and chromosomal abnormalities",
+      "18": "Symptoms, signs and abnormal findings",
+      "19": "Injury, poisoning and other consequences of external causes",
+      "20": "External causes of morbidity and mortality",
+      "21": "Factors influencing health status and contact with health services",
+      "22": "Codes for special purposes"
+    },
+    "langState": {
+      "verified": "Checked translation",
+      "auto": "Machine translation, not checked",
+      "missing": "No translation"
     }
   }
 }

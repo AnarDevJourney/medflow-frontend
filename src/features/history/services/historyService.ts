@@ -140,6 +140,10 @@ export const EVENT_TYPES = [
   "appointment.no_show",
   "encounter.started",
   "encounter.closed",
+  "vitals.recorded",
+  "diagnosis.added",
+  "diagnosis.removed",
+  "icd10.updated",
 ];
 export const ENTITY_TYPES = [
   "USER",
@@ -149,6 +153,7 @@ export const ENTITY_TYPES = [
   "PATIENT",
   "APPOINTMENT",
   "ENCOUNTER",
+  "ICD10_CODE",
 ];
 export const EMAIL_TEMPLATES = [
   "staff-invite",

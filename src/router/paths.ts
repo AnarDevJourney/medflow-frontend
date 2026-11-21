@@ -22,6 +22,7 @@ export const PATHS = {
   staffSchedule: "/staff/:userId/schedule",
   departments: "/settings/departments",
   permissions: "/settings/permissions",
+  icd10: "/settings/diagnoses",
   history: "/history",
   notifications: "/notifications",
   devTable: "/dev/table", // dev builds only

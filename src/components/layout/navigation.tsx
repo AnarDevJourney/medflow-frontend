@@ -1,6 +1,7 @@
 import {
   AuditOutlined,
   BellOutlined,
+  BookOutlined,
   CalendarOutlined,
   ClusterOutlined,
   DashboardOutlined,
@@ -112,6 +113,14 @@ export const NAV_ITEMS: NavItem[] = [
     labelKey: "nav.departments",
     icon: <ClusterOutlined />,
     permission: "departments.manage",
+    group: "admin",
+  },
+  {
+    key: "icd10",
+    path: PATHS.icd10,
+    labelKey: "nav.icd10",
+    icon: <BookOutlined />,
+    permission: "icd10.manage",
     group: "admin",
   },
   {

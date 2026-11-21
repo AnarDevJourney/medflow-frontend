@@ -1,9 +1,4 @@
-import {
-  CheckCircleFilled,
-  CloseCircleFilled,
-  InfoCircleFilled,
-  LockOutlined,
-} from "@ant-design/icons";
+import { CheckCircleFilled, CloseCircleFilled, LockOutlined } from "@ant-design/icons";
 import { Alert } from "antd";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
@@ -18,6 +13,7 @@ export function CloseVisitModal({
   onConfirm,
   closing,
   hasComplaint,
+  hasPrimary,
   error,
 }: {
   open: boolean;
@@ -25,6 +21,7 @@ export function CloseVisitModal({
   onConfirm: () => void;
   closing: boolean;
   hasComplaint: boolean;
+  hasPrimary: boolean;
   error: string | null;
 }) {
   const { t } = useTranslation();
@@ -55,15 +52,12 @@ export function CloseVisitModal({
         icon: <LockOutlined />,
         onClick: onConfirm,
         loading: closing,
-        disabled: !hasComplaint,
+        disabled: !hasComplaint || !hasPrimary,
       }}
     >
       <ul className={styles.checklist}>
         {item(hasComplaint, t("encounters.close.needComplaint"))}
-        <li className={styles.checkItem} data-ok="pending">
-          <InfoCircleFilled aria-hidden="true" />
-          <span className={styles.checkLabel}>{t("encounters.close.needDiagnosis")}</span>
-        </li>
+        {item(hasPrimary, t("encounters.close.needDiagnosis"))}
       </ul>
       {error && (
         <Alert type="error" showIcon title={error} className={styles.closeError} />

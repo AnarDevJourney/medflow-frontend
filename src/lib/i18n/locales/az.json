@@ -15,7 +15,8 @@
     "staff": "Əməkdaşlar",
     "departments": "Şöbələr",
     "history": "Əməliyyat tarixçəsi",
-    "permissions": "İcazələr"
+    "permissions": "İcazələr",
+    "icd10": "Diaqnoz kataloqu"
   },
   "modal": {
     "discardTitle": "Dəyişikliklər silinsin?",
@@ -596,7 +597,8 @@
       "STAFF_MEMBER": "İş profili",
       "PATIENT": "Pasiyent",
       "APPOINTMENT": "Qəbul",
-      "ENCOUNTER": "Vizit"
+      "ENCOUNTER": "Vizit",
+      "ICD10_CODE": "Diaqnoz kodu"
     },
     "emailStatus": {
       "QUEUED": "Növbədə",
@@ -654,7 +656,11 @@
       "appointment.cancelled": "Qəbul ləğv edildi",
       "appointment.no_show": "Pasiyent gəlmədi",
       "encounter.started": "Vizit başladı",
-      "encounter.closed": "Vizit bağlandı"
+      "encounter.closed": "Vizit bağlandı",
+      "vitals.recorded": "Vital göstəricilər qeyd olundu",
+      "diagnosis.added": "Diaqnoz əlavə olundu",
+      "diagnosis.removed": "Diaqnoz silindi",
+      "icd10.updated": "Diaqnoz kataloqu dəyişdi"
     },
     "fields": {
       "firstName": "ad",
@@ -690,7 +696,13 @@
       "severity": "Dərəcə",
       "reaction": "Reaksiya",
       "type": "qəbulun növü",
-      "reason": "səbəb"
+      "reason": "səbəb",
+      "isActive": "açıqlıq",
+      "titleAz": "azərbaycanca ad",
+      "titleRu": "rusca ad",
+      "synonyms": "sinonimlər",
+      "titleAzVerified": "azərbaycanca ad yoxlanılıb",
+      "titleRuVerified": "rusca ad yoxlanılıb"
     },
     "actorSection": "Əməliyyatı edən",
     "detailsSection": "Təfərrüatlar",
@@ -722,7 +734,8 @@
       "cancellationReason": "Ləğv səbəbi",
       "startedAt": "Başlama vaxtı",
       "closedAt": "Bağlanma vaxtı",
-      "labTestCount": "Lab analizləri"
+      "labTestCount": "Lab analizləri",
+      "recordedAt": "Ölçülüb"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -817,6 +830,18 @@
     "encounter": {
       "started": "{{actor}} {{name}} ({{mrn}}) ilə vizitə başladı",
       "closed": "{{actor}} {{name}} ({{mrn}}) ilə viziti bağladı"
+    },
+    "vitals": {
+      "recorded": "{{actor}} {{name}} ({{mrn}}) vizitində vital göstəriciləri qeyd etdi"
+    },
+    "diagnosis": {
+      "added": "{{actor}} {{name}} ({{mrn}}) vizitinə diaqnoz əlavə etdi",
+      "removed": "{{actor}} {{name}} ({{mrn}}) vizitindən diaqnozu sildi"
+    },
+    "icd10": {
+      "updated": "{{actor}} kataloqda {{code}} diaqnozunu dəyişdi",
+      "activated": "{{actor}} {{code}} diaqnozunu həkimlərə açdı",
+      "deactivated": "{{actor}} {{code}} diaqnozunu həkimlərdən gizlətdi"
     }
   },
   "permissionCatalog": {
@@ -1068,6 +1093,12 @@
       "read": {
         "label": "Email jurnalı",
         "description": "Göndərilən email-ləri və çatdırılma statusunu görmək."
+      }
+    },
+    "icd10": {
+      "manage": {
+        "label": "Diaqnoz kataloqunu idarə etmək",
+        "description": "ICD-10 kodlarını həkimlər üçün açıb-bağlamaq, onlara yerli adlar və sinonimlər vermək."
       }
     }
   },
@@ -1794,7 +1825,11 @@
     },
     "conditions": {
       "title": "Xroniki xəstəliklər",
-      "none": "Aktiv xroniki xəstəlik yoxdur."
+      "none": "Aktiv xroniki xəstəlik yoxdur.",
+      "add": "Bu vizitə əlavə et",
+      "addFor": "{{name}} bu vizitə diaqnoz kimi əlavə olunsun",
+      "added": "{{name}} diaqnozlara əlavə olundu",
+      "unknownCode": "{{code}} kodu ICD-10 siyahısında yoxdur — diaqnozu axtarışla əlavə edin."
     },
     "close": {
       "button": "Viziti bağla",
@@ -1802,7 +1837,7 @@
       "description": "Bağlandıqdan sonra qeydlər dəyişdirilə bilməz, qəbul isə tamamlanmış kimi qeyd olunur.",
       "confirm": "Viziti bağla",
       "needComplaint": "Əsas şikayət yazılıb",
-      "needDiagnosis": "Əsas diaqnoz əlavə olunub (bağlayanda yoxlanılır)",
+      "needDiagnosis": "Əsas diaqnoz seçilib",
       "done": "hazırdır",
       "missing": "çatışmır",
       "closed": "Vizit bağlandı",
@@ -1810,6 +1845,183 @@
         "CHIEF_COMPLAINT_REQUIRED": "Viziti bağlamazdan əvvəl əsas şikayəti yazın.",
         "PRIMARY_DIAGNOSIS_REQUIRED": "Viziti bağlamazdan əvvəl əsas diaqnozu əlavə edin."
       }
+    },
+    "vitals": {
+      "title": "Vital göstəricilər",
+      "record": "Qeyd et",
+      "recordTitle": "Vital göstəriciləri qeyd et",
+      "recordDescription": "Nə ölçülübsə onu yazın — ən azı bir dəyər. Normadan kənar dəyərlər vurğulanır.",
+      "none": "Bu vizitdə ölçmə yoxdur.",
+      "noneYet": "Hələ ölçmə yoxdur. İlk ölçməni “Qeyd et” ilə əlavə edin.",
+      "lastBy": "Son ölçmə {{time}} · {{name}}",
+      "allSets": "Bütün ölçmələr ({{n}})",
+      "sincePrevious": "Əvvəlki ölçmədən fərq",
+      "up": "artıb",
+      "down": "azalıb",
+      "time": "Vaxt",
+      "bpOrder": "Yuxarı təzyiq aşağı təzyiqdən böyük olmalıdır.",
+      "bmiHint": "Çəki və boyu yazın",
+      "fields": {
+        "temperatureC": "Temperatur",
+        "systolicBp": "Təzyiq, yuxarı",
+        "diastolicBp": "Təzyiq, aşağı",
+        "heartRate": "Nəbz",
+        "respiratoryRate": "Tənəffüs sayı",
+        "oxygenSaturation": "SpO₂",
+        "weightKg": "Çəki",
+        "heightCm": "Boy",
+        "bmi": "BMI"
+      },
+      "tiles": {
+        "bp": "Təzyiq",
+        "heartRate": "Nəbz",
+        "temperatureC": "Temperatur",
+        "oxygenSaturation": "SpO₂",
+        "respiratoryRate": "Tənəffüs",
+        "weightKg": "Çəki",
+        "heightCm": "Boy",
+        "bmi": "BMI"
+      },
+      "short": {
+        "bp": "Təzyiq",
+        "heartRate": "Nəbz",
+        "temperatureC": "Temp.",
+        "oxygenSaturation": "SpO₂",
+        "respiratoryRate": "Tənəf.",
+        "weightKg": "Çəki",
+        "heightCm": "Boy",
+        "bmi": "BMI"
+      },
+      "level": {
+        "normal": "Normal",
+        "warn": "Normadan kənar",
+        "danger": "Kritik"
+      },
+      "bmi": {
+        "under": "Çəki azlığı",
+        "normal": "Normal çəki",
+        "over": "Artıq çəki",
+        "obese": "Piylənmə"
+      }
+    },
+    "diagnoses": {
+      "title": "Diaqnozlar",
+      "searchPlaceholder": "ICD-10 kodu və ya adı ilə axtarın",
+      "noMatch": "Uyğun ICD-10 kodu tapılmadı",
+      "alreadyAdded": "Artıq bu vizitdədir",
+      "added": "{{code}} əlavə olundu",
+      "addedPrimary": "{{code}} əsas diaqnoz kimi əlavə olundu",
+      "primary": "Əsas",
+      "secondary": "Əlavə",
+      "choosePrimary": "Əsas diaqnozu seçin — onsuz vizit bağlanmır.",
+      "empty": "Bu vizitdə diaqnoz yoxdur.",
+      "emptyEditable": "Hələ diaqnoz yoxdur. Yuxarıda axtarın — ilk əlavə etdiyiniz əsas olur.",
+      "makePrimary": "Əsas et",
+      "makePrimaryFor": "{{code}} əsas diaqnoz olsun",
+      "edit": "Adı və qeydi dəyiş",
+      "editFor": "{{code}} — dəyiş",
+      "editTitle": "{{code}} diaqnozu",
+      "remove": "Sil",
+      "removeFor": "{{code}} — sil",
+      "removeConfirm": "{{code}} bu vizitdən silinsin?",
+      "wording": "Diaqnozun adı",
+      "useIcdTitle": "ICD-10 adını qaytar",
+      "notes": "Qeyd",
+      "notesHint": "İstəyə görə: mərhələ, tərəf, detallar",
+      "frequent": "Tez-tez istifadə etdikləriniz",
+      "notInList": "Siyahıda yoxdur?",
+      "addUncoded": "“{{text}}” kodsuz əlavə et",
+      "uncodedHint": "Kodsuz diaqnoz — sərbəst mətn, əsas ola bilməz",
+      "uncoded": "Kodsuz",
+      "addedUncoded": "Kodsuz diaqnoz əlavə olundu",
+      "usedTimes_one": "{{count}} dəfə qoyulub",
+      "usedTimes_other": "{{count}} dəfə qoyulub",
+      "typeToSearch": "Kodu və ya diaqnozun adını yazın",
+      "editUncodedTitle": "Kodsuz diaqnoz",
+      "reasons": {
+        "CODE_INACTIVE": "Bu kod diaqnoz kataloqunda gizlədilib. Başqasını seçin.",
+        "CODE_NOT_SPECIFIC": "Bu kateqoriyadır — onun daha dəqiq kodlarından birini seçin.",
+        "UNCODED_PRIMARY": "Kodsuz diaqnoz əsas ola bilməz — onun üçün ICD-10 kodu seçin."
+      }
+    },
+    "readOnlyVitalsNote": "Bu vizitin qeydlərini və diaqnozlarını yalnız {{doctor}} dəyişir — siz vital göstəriciləri qeyd edə bilərsiniz."
+  },
+  "icd10": {
+    "title": "Diaqnoz kataloqu",
+    "subtitle": "Həkimlərin diaqnoz seçdiyi ICD-10 siyahısı. Kodlar beynəlxalqdır — onları gizlədə, azərbaycan və rus dilində adlandıra bilərsiniz.",
+    "search": "Kod, ad və ya sinonim",
+    "allChapters": "Bütün fəsillər",
+    "category": "Kateqoriya",
+    "activated": "{{code}} yenidən həkimlərə açıqdır",
+    "deactivated": "{{code}} həkimlərdən gizlədildi",
+    "activate": "Həkimlərə aç",
+    "deactivate": "Həkimlərdən gizlət",
+    "noMatchTitle": "Kod tapılmadı",
+    "noMatchText": "Başqa kod və ya söz yoxlayın, ya da filtrləri təmizləyin.",
+    "columns": {
+      "code": "Kod",
+      "name": "Ad",
+      "languages": "Tərcümələr",
+      "chapter": "Fəsil",
+      "status": "Status",
+      "updated": "Son dəyişiklik"
+    },
+    "status": {
+      "active": "Açıq",
+      "inactive": "Gizli"
+    },
+    "statusFilter": {
+      "all": "Bütün kodlar",
+      "active": "Açıq",
+      "inactive": "Gizli"
+    },
+    "namedFilter": {
+      "all": "Hamısı",
+      "named": "Tərcümə olunmuş",
+      "review": "Yoxlanılmalı"
+    },
+    "edit": {
+      "action": "Dəyiş",
+      "active": "Həkimlərə açıqdır",
+      "activeHint": "Gizli kodlar diaqnoz axtarışında çıxmır; keçmiş vizitlərdə qalır.",
+      "titleAz": "Azərbaycanca ad",
+      "titleRu": "Rusca ad",
+      "synonyms": "Sinonimlər",
+      "synonymsPlaceholder": "Söz yazıb Enter basın",
+      "synonymsHint": "Həkimlərin bu diaqnoz üçün yazdığı gündəlik sözlər (20-yə qədər).",
+      "lastChange": "Son dəyişiklik {{date}} · {{name}}",
+      "categoryNote": "Bu kateqoriyadır: həkimlər onun alt kodlarından birini seçir, ona görə axtarışda çıxmır.",
+      "verified": "Yoxlanılıb",
+      "autoNote": "Avtomatik tərcümədir — hələ yoxlanılmayıb. Düzəldin və ya “Yoxlanılıb” qeyd edin."
+    },
+    "chapters": {
+      "1": "Bəzi infeksion və parazitar xəstəliklər",
+      "2": "Yenitörəmələr",
+      "3": "Qan xəstəlikləri və immun mexanizmin pozuntuları",
+      "4": "Endokrin xəstəliklər, qidalanma və maddələr mübadiləsi pozuntuları",
+      "5": "Psixi və davranış pozuntuları",
+      "6": "Sinir sistemi xəstəlikləri",
+      "7": "Göz və onun əlavə aparatının xəstəlikləri",
+      "8": "Qulaq və məməyəbənzər çıxıntının xəstəlikləri",
+      "9": "Qan dövranı sistemi xəstəlikləri",
+      "10": "Tənəffüs sistemi xəstəlikləri",
+      "11": "Həzm sistemi xəstəlikləri",
+      "12": "Dəri və dərialtı toxumanın xəstəlikləri",
+      "13": "Sümük-əzələ sistemi və birləşdirici toxuma xəstəlikləri",
+      "14": "Sidik-cinsiyyət sistemi xəstəlikləri",
+      "15": "Hamiləlik, doğuş və zahılıq dövrü",
+      "16": "Perinatal dövrdə yaranan vəziyyətlər",
+      "17": "Anadangəlmə anomaliyalar və xromosom pozuntuları",
+      "18": "Simptomlar, əlamətlər və normadan kənar tapıntılar",
+      "19": "Travmalar, zəhərlənmələr və xarici səbəblərin digər nəticələri",
+      "20": "Xəstələnmə və ölümün xarici səbəbləri",
+      "21": "Sağlamlığa və səhiyyəyə müraciətə təsir edən amillər",
+      "22": "Xüsusi məqsədlər üçün kodlar"
+    },
+    "langState": {
+      "verified": "Yoxlanılmış tərcümə",
+      "auto": "Avtomatik tərcümə, yoxlanılmayıb",
+      "missing": "Tərcümə yoxdur"
     }
   }
 }

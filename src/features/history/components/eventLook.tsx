@@ -1,11 +1,13 @@
 import {
   AlertOutlined,
+  BookOutlined,
   CalendarOutlined,
   CarryOutOutlined,
   CheckCircleOutlined,
   ClusterOutlined,
   EditOutlined,
   FieldTimeOutlined,
+  HeartOutlined,
   HistoryOutlined,
   IdcardOutlined,
   KeyOutlined,
@@ -16,6 +18,7 @@ import {
   SafetyOutlined,
   PlayCircleOutlined,
   ScheduleOutlined,
+  SolutionOutlined,
   StopOutlined,
   UndoOutlined,
   UserAddOutlined,
@@ -60,6 +63,10 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "appointment.no_show": { icon: <UserDeleteOutlined />, tone: "danger" },
   "encounter.started": { icon: <PlayCircleOutlined />, tone: "primary" },
   "encounter.closed": { icon: <LockOutlined />, tone: "success" },
+  "vitals.recorded": { icon: <HeartOutlined />, tone: "primary" },
+  "diagnosis.added": { icon: <SolutionOutlined />, tone: "primary" },
+  "diagnosis.removed": { icon: <SolutionOutlined />, tone: "danger" },
+  "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };
 
