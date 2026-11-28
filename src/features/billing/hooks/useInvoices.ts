@@ -3,6 +3,8 @@ import {
   addInvoiceItem,
   cancelInvoice,
   getInvoice,
+  getRevenue,
+  payInvoice,
   invoiceCounts,
   issueInvoice,
   listInvoices,
@@ -11,6 +13,7 @@ import {
   setItemQuantity,
   type Invoice,
   type InvoiceQuery,
+  type PaymentMethod,
 } from "../services/invoicesService";
 
 export const invoicesKey = ["billing", "invoices"] as const;
@@ -79,10 +82,33 @@ export function useInvoiceActions() {
       onSuccess: done,
     }),
     issue: useMutation({ mutationFn: issueInvoice, onSuccess: done }),
+    pay: useMutation({
+      mutationFn: ({
+        id,
+        ...body
+      }: {
+        id: string;
+        amount: number;
+        method: PaymentMethod;
+        reference?: string | null;
+      }) => payInvoice(id, body),
+      onSuccess: (invoice: Invoice) => {
+        done(invoice);
+        void queryClient.invalidateQueries({ queryKey: ["billing", "revenue"] });
+      },
+    }),
     cancel: useMutation({
       mutationFn: ({ id, reason }: { id: string; reason: string }) =>
         cancelInvoice(id, reason),
       onSuccess: done,
     }),
   };
+}
+
+export function useRevenue(from?: string, to?: string) {
+  return useQuery({
+    queryKey: ["billing", "revenue", from ?? "", to ?? ""],
+    queryFn: () => getRevenue(from, to),
+    staleTime: 60_000,
+  });
 }

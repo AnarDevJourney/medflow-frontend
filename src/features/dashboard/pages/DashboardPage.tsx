@@ -6,6 +6,7 @@ import { RoleTag } from "@components/ui/RoleTag";
 import { AppointmentStatsCard } from "@features/appointments/components/stats/AppointmentStatsCard";
 import { DoctorStatsCard } from "@features/appointments/components/stats/DoctorStatsCard";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
+import { RevenueCard } from "@features/billing/components/RevenueCard";
 import { PatientStatsCard } from "@features/patients/components/stats/PatientStatsCard";
 import { LabStatsCard } from "@features/records/components/LabStatsCard";
 import { TopDiagnosesCard } from "@features/records/components/TopDiagnosesCard";
@@ -47,6 +48,7 @@ export function DashboardPage() {
       {can("appointments.stats_own") && <DoctorStatsCard />}
       {can("appointments.stats") && <AppointmentStatsCard />}
       {can("patients.stats") && <PatientStatsCard />}
+      {can("billing.stats") && <RevenueCard />}
       {can("records.stats") && <TopDiagnosesCard />}
       {can("lab.stats") && <LabStatsCard />}
 

@@ -690,7 +690,9 @@
       "service_catalog.updated": "Прайс-лист изменён",
       "invoice.created": "Счёт создан",
       "invoice.issued": "Счёт выставлен",
-      "invoice.cancelled": "Счёт отменён"
+      "invoice.cancelled": "Счёт отменён",
+      "payment.received": "Оплата принята",
+      "invoice.paid": "Счёт оплачен"
     },
     "fields": {
       "firstName": "имя",
@@ -779,7 +781,10 @@
       "invoiceNumber": "Счёт",
       "total": "Итого",
       "dueDate": "Срок",
-      "cancelReason": "Причина"
+      "cancelReason": "Причина",
+      "amount": "Сумма",
+      "method": "Способ",
+      "balance": "Осталось"
     },
     "via": {
       "RESET": "Сброс по ссылке из письма",
@@ -908,7 +913,11 @@
     "invoice": {
       "created": "Для визита {{name}} ({{mrn}}) создан черновик счёта {{number}} ({{total}} AZN)",
       "issued": "{{actor}} выставил(а) счёт {{number}} ({{total}} AZN) пациенту {{name}} ({{mrn}}), срок {{dueDate}}",
-      "cancelled": "{{actor}} отменил(а) счёт {{number}} пациента {{name}} ({{mrn}}): {{reason}}"
+      "cancelled": "{{actor}} отменил(а) счёт {{number}} пациента {{name}} ({{mrn}}): {{reason}}",
+      "paid": "Счёт {{number}} пациента {{name}} ({{mrn}}) оплачен полностью ({{total}} AZN)"
+    },
+    "payment": {
+      "received": "{{actor}} принял(а) {{amount}} AZN ({{method}}) по счёту {{number}} пациента {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -1504,7 +1513,8 @@
     "tabs": {
       "clinical": "Клиническая сводка",
       "appointments": "Приёмы",
-      "medical": "История болезни"
+      "medical": "История болезни",
+      "invoices": "Счета"
     }
   },
   "clinical": {
@@ -2677,7 +2687,8 @@
     "sections": {
       "patient": "Пациент",
       "lines": "Услуги",
-      "dates": "Даты"
+      "dates": "Даты",
+      "payments": "Оплаты"
     },
     "fields": {
       "patient": "Пациент",
@@ -2719,6 +2730,56 @@
       "QUANTITY_TOO_HIGH": "Не более 99 единиц одной услуги.",
       "NO_ITEMS": "Добавьте хотя бы одну услугу перед выставлением.",
       "HAS_PAYMENTS": "По счёту есть оплаты — его нельзя отменить."
+    },
+    "methods": {
+      "CASH": "Наличные",
+      "CARD": "Карта",
+      "BANK_TRANSFER": "Банковский перевод"
+    },
+    "payment": {
+      "open": "Принять оплату",
+      "title": "Оплата {{number}}",
+      "amount": "Сумма",
+      "method": "Способ",
+      "slip": "Номер чека карты",
+      "transfer": "Номер перевода",
+      "optional": "(необязательно)",
+      "submit": "Принять {{amount}}",
+      "partial": "Частичная оплата — останется {{rest}}",
+      "alreadyPaid": "Уже оплачено {{paid}} из {{total}}",
+      "taken": "Принято {{amount}} — осталось {{balance}}",
+      "paidInFull": "{{number}} оплачен полностью — чек отправлен пациенту на почту",
+      "tooMuch": "Осталось всего {{balance}}"
+    },
+    "printInvoice": "Печать счёта",
+    "printReceipt": "Печать чека",
+    "print": {
+      "invoice": "Счёт",
+      "receipt": "Чек",
+      "thanks": "Спасибо, что выбрали MedFlow."
+    },
+    "patientTab": {
+      "emptyTitle": "Счетов нет",
+      "emptyText": "Счета появятся, когда визиты пациента будут завершены.",
+      "owed": "Осталось оплатить: {{amount}}"
     }
+  },
+  "revenue": {
+    "title": "Выручка",
+    "openInvoices": "Открыть счета",
+    "collected": "Собрано в этом месяце",
+    "sameAsBefore": "как в прошлом месяце",
+    "moreThanBefore": "на {{amount}} больше прошлого месяца",
+    "lessThanBefore": "на {{amount}} меньше прошлого месяца",
+    "outstanding": "Осталось получить",
+    "overdue": "Просрочено",
+    "drafts": "Черновики к проверке",
+    "perMonth": "Собрано по месяцам (12 мес.)",
+    "byMethod": "По способам оплаты (этот месяц)",
+    "topServices": "Чаще всего в счетах (этот месяц)",
+    "invoices_one": "{{count}} счёт",
+    "invoices_few": "{{count}} счёта",
+    "invoices_many": "{{count}} счетов",
+    "invoices_other": "{{count}} счёта"
   }
 }

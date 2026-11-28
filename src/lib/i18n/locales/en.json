@@ -690,7 +690,9 @@
       "service_catalog.updated": "Price list changed",
       "invoice.created": "Invoice drafted",
       "invoice.issued": "Invoice issued",
-      "invoice.cancelled": "Invoice cancelled"
+      "invoice.cancelled": "Invoice cancelled",
+      "payment.received": "Payment received",
+      "invoice.paid": "Invoice paid"
     },
     "fields": {
       "firstName": "first name",
@@ -779,7 +781,10 @@
       "invoiceNumber": "Invoice",
       "total": "Total",
       "dueDate": "Due",
-      "cancelReason": "Reason"
+      "cancelReason": "Reason",
+      "amount": "Amount",
+      "method": "Method",
+      "balance": "Still owed"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -908,7 +913,11 @@
     "invoice": {
       "created": "Invoice {{number}} ({{total}} AZN) was drafted for the visit of {{name}} ({{mrn}})",
       "issued": "{{actor}} issued invoice {{number}} ({{total}} AZN) to {{name}} ({{mrn}}), due {{dueDate}}",
-      "cancelled": "{{actor}} cancelled invoice {{number}} of {{name}} ({{mrn}}): {{reason}}"
+      "cancelled": "{{actor}} cancelled invoice {{number}} of {{name}} ({{mrn}}): {{reason}}",
+      "paid": "Invoice {{number}} of {{name}} ({{mrn}}) is fully paid ({{total}} AZN)"
+    },
+    "payment": {
+      "received": "{{actor}} received {{amount}} AZN ({{method}}) for invoice {{number}} of {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -1482,7 +1491,8 @@
     "tabs": {
       "clinical": "Clinical summary",
       "appointments": "Appointments",
-      "medical": "Medical history"
+      "medical": "Medical history",
+      "invoices": "Invoices"
     }
   },
   "clinical": {
@@ -2593,7 +2603,8 @@
     "sections": {
       "patient": "Patient",
       "lines": "Services",
-      "dates": "Dates"
+      "dates": "Dates",
+      "payments": "Payments"
     },
     "fields": {
       "patient": "Patient",
@@ -2635,6 +2646,54 @@
       "QUANTITY_TOO_HIGH": "At most 99 of one service.",
       "NO_ITEMS": "Add at least one service before issuing.",
       "HAS_PAYMENTS": "This invoice has payments — it can’t be cancelled."
+    },
+    "methods": {
+      "CASH": "Cash",
+      "CARD": "Card",
+      "BANK_TRANSFER": "Bank transfer"
+    },
+    "payment": {
+      "open": "Take payment",
+      "title": "Payment for {{number}}",
+      "amount": "Amount",
+      "method": "Method",
+      "slip": "Card slip number",
+      "transfer": "Transfer number",
+      "optional": "(optional)",
+      "submit": "Take {{amount}}",
+      "partial": "Partial payment — {{rest}} will still be owed",
+      "alreadyPaid": "{{paid}} of {{total}} already paid",
+      "taken": "{{amount}} taken — {{balance}} still owed",
+      "paidInFull": "{{number}} is fully paid — the receipt goes to the patient’s email",
+      "tooMuch": "Only {{balance}} is still owed"
+    },
+    "printInvoice": "Print invoice",
+    "printReceipt": "Print receipt",
+    "print": {
+      "invoice": "Invoice",
+      "receipt": "Receipt",
+      "thanks": "Thank you for choosing MedFlow."
+    },
+    "patientTab": {
+      "emptyTitle": "No invoices",
+      "emptyText": "Invoices appear when the patient’s visits are closed.",
+      "owed": "Still owed: {{amount}}"
     }
+  },
+  "revenue": {
+    "title": "Revenue",
+    "openInvoices": "Open invoices",
+    "collected": "Collected this month",
+    "sameAsBefore": "same as last month",
+    "moreThanBefore": "{{amount}} more than last month",
+    "lessThanBefore": "{{amount}} less than last month",
+    "outstanding": "Still owed",
+    "overdue": "Overdue",
+    "drafts": "Drafts to check",
+    "perMonth": "Collected per month (12 months)",
+    "byMethod": "By payment method (this month)",
+    "topServices": "Billed most (this month)",
+    "invoices_one": "{{count}} invoice",
+    "invoices_other": "{{count}} invoices"
   }
 }

@@ -14,11 +14,14 @@ export function ShareBars({
   title,
   rows,
   showShare = true,
+  formatValue = (value) => value.toLocaleString(),
 }: {
   title: string;
   rows: ShareRow[];
   // false when the rows are a top-N, not the whole (the % would mislead)
   showShare?: boolean;
+  // how the value is printed (money: "67,00 ₼")
+  formatValue?: (value: number) => string;
 }) {
   const total = rows.reduce((sum, row) => sum + row.count, 0);
   const max = Math.max(...rows.map((row) => row.count), 1);
@@ -41,7 +44,7 @@ export function ShareBars({
                 />
               </span>
               <span className={styles.shareValue}>
-                {row.count.toLocaleString()}
+                {formatValue(row.count)}
                 {showShare && <span className={styles.shareSub}> · {share}%</span>}
               </span>
             </li>

@@ -690,7 +690,9 @@
       "service_catalog.updated": "Qiymət siyahısı dəyişdi",
       "invoice.created": "Faktura yaradıldı",
       "invoice.issued": "Faktura təsdiqləndi",
-      "invoice.cancelled": "Faktura ləğv edildi"
+      "invoice.cancelled": "Faktura ləğv edildi",
+      "payment.received": "Ödəniş qəbul edildi",
+      "invoice.paid": "Faktura ödənildi"
     },
     "fields": {
       "firstName": "ad",
@@ -779,7 +781,10 @@
       "invoiceNumber": "Faktura",
       "total": "Cəmi",
       "dueDate": "Son tarix",
-      "cancelReason": "Səbəb"
+      "cancelReason": "Səbəb",
+      "amount": "Məbləğ",
+      "method": "Üsul",
+      "balance": "Qalıq"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -908,7 +913,11 @@
     "invoice": {
       "created": "{{name}} ({{mrn}}) vizitinə {{number}} fakturası ({{total}} AZN) qaralama kimi yaradıldı",
       "issued": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasını ({{total}} AZN) təsdiqlədi, son tarix {{dueDate}}",
-      "cancelled": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasını ləğv etdi: {{reason}}"
+      "cancelled": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasını ləğv etdi: {{reason}}",
+      "paid": "{{name}} ({{mrn}}) üçün {{number}} fakturası tam ödənildi ({{total}} AZN)"
+    },
+    "payment": {
+      "received": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasına {{amount}} AZN ({{method}}) ödəniş qəbul etdi"
     }
   },
   "permissionCatalog": {
@@ -1482,7 +1491,8 @@
     "tabs": {
       "clinical": "Klinik xülasə",
       "appointments": "Qəbullar",
-      "medical": "Tibbi tarixçə"
+      "medical": "Tibbi tarixçə",
+      "invoices": "Fakturalar"
     }
   },
   "clinical": {
@@ -2593,7 +2603,8 @@
     "sections": {
       "patient": "Pasiyent",
       "lines": "Xidmətlər",
-      "dates": "Tarixlər"
+      "dates": "Tarixlər",
+      "payments": "Ödənişlər"
     },
     "fields": {
       "patient": "Pasiyent",
@@ -2635,6 +2646,54 @@
       "QUANTITY_TOO_HIGH": "Bir xidmətdən ən çox 99 ədəd.",
       "NO_ITEMS": "Təsdiqdən əvvəl ən azı bir xidmət əlavə edin.",
       "HAS_PAYMENTS": "Bu fakturada ödəniş var — ləğv edilə bilməz."
+    },
+    "methods": {
+      "CASH": "Nağd",
+      "CARD": "Kart",
+      "BANK_TRANSFER": "Bank köçürməsi"
+    },
+    "payment": {
+      "open": "Ödəniş qəbul et",
+      "title": "{{number}} üçün ödəniş",
+      "amount": "Məbləğ",
+      "method": "Üsul",
+      "slip": "Kart çekinin nömrəsi",
+      "transfer": "Köçürmənin nömrəsi",
+      "optional": "(istəyə bağlı)",
+      "submit": "{{amount}} qəbul et",
+      "partial": "Qismən ödəniş — {{rest}} qalacaq",
+      "alreadyPaid": "{{total}} məbləğdən {{paid}} artıq ödənilib",
+      "taken": "{{amount}} qəbul edildi — {{balance}} qalır",
+      "paidInFull": "{{number}} tam ödənildi — qəbz pasiyentin e-poçtuna göndərilir",
+      "tooMuch": "Cəmi {{balance}} qalıb"
+    },
+    "printInvoice": "Fakturanı çap et",
+    "printReceipt": "Qəbzi çap et",
+    "print": {
+      "invoice": "Hesab-faktura",
+      "receipt": "Qəbz",
+      "thanks": "MedFlow-u seçdiyiniz üçün təşəkkür edirik."
+    },
+    "patientTab": {
+      "emptyTitle": "Faktura yoxdur",
+      "emptyText": "Pasiyentin vizitləri bağlandıqca fakturalar burada görünür.",
+      "owed": "Ödənilməli qalıq: {{amount}}"
     }
+  },
+  "revenue": {
+    "title": "Gəlir",
+    "openInvoices": "Fakturaları aç",
+    "collected": "Bu ay yığılan",
+    "sameAsBefore": "keçən ayla eyni",
+    "moreThanBefore": "keçən aydan {{amount}} çox",
+    "lessThanBefore": "keçən aydan {{amount}} az",
+    "outstanding": "Ödənilməli qalıq",
+    "overdue": "Gecikən",
+    "drafts": "Yoxlanılacaq qaralamalar",
+    "perMonth": "Aylar üzrə yığılan (12 ay)",
+    "byMethod": "Ödəniş üsulları (bu ay)",
+    "topServices": "Ən çox hesablanan (bu ay)",
+    "invoices_one": "{{count}} faktura",
+    "invoices_other": "{{count}} faktura"
   }
 }

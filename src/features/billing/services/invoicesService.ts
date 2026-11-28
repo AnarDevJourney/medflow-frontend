@@ -19,6 +19,18 @@ export interface InvoiceItem {
   lineTotal: string;
 }
 
+export type PaymentMethod = "CASH" | "CARD" | "BANK_TRANSFER";
+export const PAYMENT_METHODS: PaymentMethod[] = ["CASH", "CARD", "BANK_TRANSFER"];
+
+export interface Payment {
+  id: string;
+  amount: string;
+  method: PaymentMethod;
+  reference: string | null;
+  receivedByName: string;
+  paidAt: string;
+}
+
 // Money fields are exact decimals as text ("72.00")
 export interface Invoice {
   id: string;
@@ -46,6 +58,8 @@ export interface Invoice {
   createdAt: string;
   updatedAt: string;
   items: InvoiceItem[];
+  // oldest first
+  payments: Payment[];
 }
 
 export type InvoiceCounts = Record<InvoiceFilter, number>;
@@ -122,5 +136,45 @@ export async function issueInvoice(id: string): Promise<Invoice> {
 // A draft or an issued invoice without payments
 export async function cancelInvoice(id: string, reason: string): Promise<Invoice> {
   const { data } = await api.patch<Invoice>(`/invoices/${id}/cancel`, { reason });
+  return data;
+}
+
+// Desk or accountant; at most the balance (422 AMOUNT_EXCEEDS_BALANCE)
+export async function payInvoice(
+  id: string,
+  body: { amount: number; method: PaymentMethod; reference?: string | null },
+): Promise<Invoice> {
+  const { data } = await api.post<Invoice>(`/invoices/${id}/payments`, body);
+  return data;
+}
+
+export interface RevenueStats {
+  from: string;
+  to: string;
+  collected: string;
+  collectedPrevious: string;
+  paymentCount: number;
+  byMethod: Record<PaymentMethod, string>;
+  invoiced: string;
+  issuedCount: number;
+  outstanding: { amount: string; count: number };
+  overdue: { amount: string; count: number };
+  drafts: { amount: string; count: number };
+  monthly: { month: string; amount: string }[];
+  daily: { date: string; amount: string }[];
+  topServices: {
+    code: string;
+    name: string;
+    nameAz: string | null;
+    nameRu: string | null;
+    count: number;
+    amount: string;
+  }[];
+}
+
+export async function getRevenue(from?: string, to?: string): Promise<RevenueStats> {
+  const { data } = await api.get<RevenueStats>("/billing/stats", {
+    params: { from, to },
+  });
   return data;
 }

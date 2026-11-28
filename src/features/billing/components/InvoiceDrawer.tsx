@@ -1,12 +1,14 @@
 import {
   CheckOutlined,
   DeleteOutlined,
+  DollarOutlined,
+  PrinterOutlined,
   FileTextOutlined,
   PlusOutlined,
   StopOutlined,
 } from "@ant-design/icons";
 import { Alert, App, Button, InputNumber, Select, Skeleton, Tooltip } from "antd";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
@@ -26,7 +28,9 @@ import type { Invoice } from "../services/invoicesService";
 import { decimalSeparator, formatMoney, serviceName } from "../utils/money";
 import styles from "./Billing.module.css";
 import { CancelInvoiceModal } from "./CancelInvoiceModal";
+import { InvoicePrint } from "./InvoicePrint";
 import { InvoiceStatusBadge } from "./InvoiceStatusBadge";
+import { PaymentModal } from "./PaymentModal";
 
 // One invoice (DOC 9.1 "invoice drawer"). A DRAFT is edited right here by
 // the accountant: lines, quantities, discount; then issued. Issued ones
@@ -49,6 +53,15 @@ export function InvoiceDrawer({
   const draft = invoice?.status === "DRAFT";
   const editable = manage && draft;
   const [cancelling, setCancelling] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [printing, setPrinting] = useState(false);
+  const stopPrinting = useCallback(() => setPrinting(false), []);
+  const payable =
+    can("payments.create") &&
+    invoice !== undefined &&
+    (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID");
+  const printable =
+    invoice !== undefined && invoice.status !== "DRAFT" && invoice.status !== "CANCELLED";
   const money = (v: string) => formatMoney(v, i18n.language);
 
   // The server's rule (discount above subtotal, switched-off service …)
@@ -96,11 +109,29 @@ export function InvoiceDrawer({
       size={680}
       actions={
         invoice &&
-        (canCancel || editable) && (
+        (canCancel || editable || payable || printable) && (
           <>
+            {printable && (
+              <Button icon={<PrinterOutlined />} onClick={() => setPrinting(true)}>
+                {t(
+                  invoice.status === "PAID"
+                    ? "invoices.printReceipt"
+                    : "invoices.printInvoice",
+                )}
+              </Button>
+            )}
             {canCancel && (
               <Button danger icon={<StopOutlined />} onClick={() => setCancelling(true)}>
                 {t("invoices.cancel")}
+              </Button>
+            )}
+            {payable && (
+              <Button
+                type="primary"
+                icon={<DollarOutlined />}
+                onClick={() => setPaying(true)}
+              >
+                {t("invoices.payment.open")}
               </Button>
             )}
             {editable && (
@@ -311,6 +342,29 @@ export function InvoiceDrawer({
             )}
           </div>
 
+          {invoice.payments.length > 0 && (
+            <DetailSection title={t("invoices.sections.payments")}>
+              <ul className={styles.paymentList}>
+                {invoice.payments.map((pay) => (
+                  <li key={pay.id}>
+                    <span className={styles.paymentMethod}>
+                      {t(`invoices.methods.${pay.method}`)}
+                      {pay.reference && (
+                        <span className={styles.muted}> · {pay.reference}</span>
+                      )}
+                    </span>
+                    <span className={styles.muted}>
+                      {formatDateTime(pay.paidAt)} · {pay.receivedByName}
+                    </span>
+                    <span className={`${styles.num} ${styles.strong}`}>
+                      {money(pay.amount)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </DetailSection>
+          )}
+
           {invoice.issuedAt && (
             <DetailSection title={t("invoices.sections.dates")}>
               <DetailList
@@ -335,6 +389,13 @@ export function InvoiceDrawer({
           )}
         </div>
       )}
+      {invoice && (
+        <PaymentModal
+          invoice={paying ? invoice : null}
+          onClose={() => setPaying(false)}
+        />
+      )}
+      {invoice && printing && <InvoicePrint invoice={invoice} onDone={stopPrinting} />}
       {invoice && (
         <CancelInvoiceModal
           invoice={cancelling ? invoice : null}

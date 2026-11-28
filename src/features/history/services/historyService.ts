@@ -155,6 +155,8 @@ export const EVENT_TYPES = [
   "invoice.created",
   "invoice.issued",
   "invoice.cancelled",
+  "payment.received",
+  "invoice.paid",
 ];
 export const ENTITY_TYPES = [
   "USER",

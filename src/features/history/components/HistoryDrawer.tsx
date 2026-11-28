@@ -107,6 +107,11 @@ export function HistoryDrawer({
             defaultValue: String(value),
           }),
         };
+      case "method":
+        return {
+          label: t("history.meta.method"),
+          value: t(`invoices.methods.${String(value)}`, { defaultValue: String(value) }),
+        };
       case "dueDate":
         return { label: t("history.meta.dueDate"), value: formatDay(String(value)) };
       case "cancelReason":
@@ -147,6 +152,8 @@ export function HistoryDrawer({
       case "price":
       case "previousPrice":
       case "total":
+      case "amount":
+      case "balance":
         return {
           label: t(`history.meta.${key}`),
           value: `${String(value)} AZN`,

@@ -6,6 +6,7 @@ import {
   CheckCircleOutlined,
   ClusterOutlined,
   ContainerOutlined,
+  DollarOutlined,
   EditOutlined,
   ExperimentOutlined,
   FieldTimeOutlined,
@@ -81,6 +82,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "invoice.created": { icon: <FileTextOutlined />, tone: "primary" },
   "invoice.issued": { icon: <FileTextOutlined />, tone: "success" },
   "invoice.cancelled": { icon: <FileTextOutlined />, tone: "danger" },
+  "payment.received": { icon: <DollarOutlined />, tone: "success" },
+  "invoice.paid": { icon: <CheckCircleOutlined />, tone: "success" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };
