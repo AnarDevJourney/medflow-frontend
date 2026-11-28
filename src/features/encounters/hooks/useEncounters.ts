@@ -5,6 +5,7 @@ import {
   addDiagnosis,
   cancelPrescription,
   closeEncounter,
+  createLabOrders,
   createPrescription,
   frequentIcd10,
   frequentMedications,
@@ -167,5 +168,24 @@ export function useEncounterActions() {
       void queryClient.invalidateQueries({ queryKey: ["medications", "frequent"] });
     },
   });
-  return { start, update, close, vitals, addDx, updateDx, removeDx, addRx, cancelRx };
+  const addLab = useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: { id: string } & Parameters<typeof createLabOrders>[1]) =>
+      createLabOrders(id, body),
+    onSuccess: store,
+  });
+  return {
+    start,
+    update,
+    close,
+    vitals,
+    addDx,
+    updateDx,
+    removeDx,
+    addRx,
+    cancelRx,
+    addLab,
+  };
 }

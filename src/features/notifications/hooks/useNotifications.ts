@@ -62,6 +62,7 @@ export function useNotificationText() {
     (
       n: Pick<NotificationItem, "type" | "title" | "message"> & {
         params?: NotificationItem["params"];
+        isUrgent?: boolean;
       },
     ) => {
       // Times arrive as ISO and are shown in clinic time
@@ -70,12 +71,23 @@ export function useNotificationText() {
         ...p,
         startsAt: p.startsAt ? formatDateTime(p.startsAt) : "",
         previousStartsAt: p.previousStartsAt ? formatDateTime(p.previousStartsAt) : "",
+        // lab tests in the viewer's language
+        test: p.testCode
+          ? t(`lab.testNames.${p.testCode}`, { defaultValue: p.test ?? "" })
+          : p.test,
       };
       return {
-        title: t(`notificationTypes.${n.type}.title`, {
-          ...values,
-          defaultValue: n.title,
-        }),
+        // urgent ones may have their own title ("Urgent lab order")
+        title: t(
+          [
+            `notificationTypes.${n.type}.title${n.isUrgent ? "Urgent" : ""}`,
+            `notificationTypes.${n.type}.title`,
+          ],
+          {
+            ...values,
+            defaultValue: n.title,
+          },
+        ),
         message: t(`notificationTypes.${n.type}.message`, {
           ...values,
           defaultValue: n.message,

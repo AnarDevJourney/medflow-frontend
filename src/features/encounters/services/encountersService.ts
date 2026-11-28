@@ -1,4 +1,5 @@
 import { api } from "@lib/api/client";
+import type { LabOrder, LabPriority } from "@features/lab/services/labService";
 import type { AppointmentType } from "@features/appointments/services/appointmentsService";
 
 export type EncounterStatus = "OPEN" | "CLOSED";
@@ -32,6 +33,8 @@ export interface Encounter {
   diagnoses: Diagnosis[];
   // newest first, cancelled ones too
   prescriptions: Prescription[];
+  // newest first, cancelled ones too
+  labOrders: LabOrder[];
 }
 
 export const VITAL_KEYS = [
@@ -309,5 +312,14 @@ export async function frequentMedications(): Promise<(Medication & { uses: numbe
   const { data } = await api.get<(Medication & { uses: number })[]>(
     "/medications/frequent",
   );
+  return data;
+}
+
+// One order per test, same priority and notes
+export async function createLabOrders(
+  id: string,
+  body: { testCodes: string[]; priority: LabPriority; clinicalNotes?: string | null },
+): Promise<Encounter> {
+  const { data } = await api.post<Encounter>(`/encounters/${id}/lab-orders`, body);
   return data;
 }

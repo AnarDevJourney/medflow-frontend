@@ -35,6 +35,7 @@ import { ConditionStatus } from "@models/enums";
 import { PATHS, patientPath } from "@router/paths";
 import { CloseVisitModal } from "../components/CloseVisitModal";
 import { DiagnosesCard } from "../components/DiagnosesCard";
+import { LabOrdersCard } from "../components/LabOrdersCard";
 import { PrescriptionsCard } from "../components/PrescriptionsCard";
 import styles from "../components/Encounter.module.css";
 import { EncounterStatusBadge } from "../components/EncounterStatusBadge";
@@ -344,6 +345,13 @@ export function EncounterPage() {
             encounter={encounter}
             patient={patient}
             editable={editable && can("prescriptions.manage")}
+          />
+          <LabOrdersCard
+            encounterId={encounter.id}
+            orders={encounter.labOrders}
+            editable={editable && can("lab_orders.manage")}
+            visitOpen={encounter.status === "OPEN"}
+            myId={me?.id}
           />
         </div>
 

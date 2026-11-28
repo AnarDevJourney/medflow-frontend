@@ -145,6 +145,10 @@ export const EVENT_TYPES = [
   "diagnosis.removed",
   "prescription.created",
   "prescription.cancelled",
+  "lab_order.created",
+  "lab_order.sample_collected",
+  "lab_order.completed",
+  "lab_order.cancelled",
   "icd10.updated",
 ];
 export const ENTITY_TYPES = [

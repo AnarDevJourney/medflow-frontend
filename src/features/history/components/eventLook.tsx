@@ -7,6 +7,7 @@ import {
   ClusterOutlined,
   ContainerOutlined,
   EditOutlined,
+  ExperimentOutlined,
   FieldTimeOutlined,
   HeartOutlined,
   HistoryOutlined,
@@ -69,6 +70,10 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "diagnosis.removed": { icon: <SolutionOutlined />, tone: "danger" },
   "prescription.created": { icon: <ContainerOutlined />, tone: "primary" },
   "prescription.cancelled": { icon: <ContainerOutlined />, tone: "danger" },
+  "lab_order.created": { icon: <ExperimentOutlined />, tone: "primary" },
+  "lab_order.sample_collected": { icon: <ExperimentOutlined />, tone: "primary" },
+  "lab_order.completed": { icon: <ExperimentOutlined />, tone: "success" },
+  "lab_order.cancelled": { icon: <ExperimentOutlined />, tone: "danger" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };

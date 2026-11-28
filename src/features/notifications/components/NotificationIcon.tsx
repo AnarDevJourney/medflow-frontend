@@ -1,5 +1,7 @@
 import {
   BellOutlined,
+  ExperimentOutlined,
+  FileDoneOutlined,
   FieldTimeOutlined,
   LoginOutlined,
   SafetyOutlined,
@@ -20,6 +22,8 @@ const BY_TYPE: Record<string, ReactNode> = {
   APPOINTMENT_CANCELLED: <StopOutlined />,
   APPOINTMENT_CHECKED_IN: <LoginOutlined />,
   APPOINTMENT_NO_SHOW: <UserDeleteOutlined />,
+  LAB_ORDER_CREATED: <ExperimentOutlined />,
+  LAB_RESULT_READY: <FileDoneOutlined />,
 };
 
 // Round icon per notification type; urgent ones in the warning color

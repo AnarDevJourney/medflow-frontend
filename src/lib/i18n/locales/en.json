@@ -402,6 +402,18 @@
       "title": "Patient did not come",
       "message": "{{name}} ({{mrn}}), {{startsAt}}",
       "label": "No-show"
+    },
+    "LAB_ORDER_CREATED": {
+      "title": "New lab order",
+      "titleUrgent": "Urgent lab order",
+      "message": "{{test}} for {{name}} ({{mrn}}), ordered by {{doctor}}",
+      "label": "Lab order"
+    },
+    "LAB_RESULT_READY": {
+      "title": "Lab result ready",
+      "titleUrgent": "Abnormal lab result",
+      "message": "{{test}} of {{name}} ({{mrn}}) is ready",
+      "label": "Lab result"
     }
   },
   "profile": {
@@ -662,7 +674,11 @@
       "diagnosis.removed": "Diagnosis removed",
       "icd10.updated": "Diagnosis catalogue changed",
       "prescription.created": "Prescription written",
-      "prescription.cancelled": "Prescription cancelled"
+      "prescription.cancelled": "Prescription cancelled",
+      "lab_order.created": "Lab test ordered",
+      "lab_order.sample_collected": "Lab sample collected",
+      "lab_order.completed": "Lab result entered",
+      "lab_order.cancelled": "Lab order cancelled"
     },
     "fields": {
       "firstName": "first name",
@@ -740,7 +756,9 @@
       "recordedAt": "Measured at",
       "itemCount": "Drugs",
       "allergyWarningAcknowledged": "Allergy warning",
-      "confirmedByDoctor": "Confirmed by the doctor"
+      "confirmedByDoctor": "Confirmed by the doctor",
+      "priority": "Priority",
+      "completedAt": "Result at"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -852,6 +870,12 @@
       "created": "{{actor}} wrote a prescription in the visit of {{name}} ({{mrn}})",
       "createdWithWarning": "{{actor}} wrote a prescription in the visit of {{name}} ({{mrn}}), confirming an allergy warning",
       "cancelled": "{{actor}} cancelled a prescription in the visit of {{name}} ({{mrn}})"
+    },
+    "labOrder": {
+      "created": "{{actor}} ordered a lab test in the visit of {{name}} ({{mrn}})",
+      "sampleCollected": "{{actor}} collected a lab sample of {{name}} ({{mrn}})",
+      "completed": "{{actor}} entered a lab result of {{name}} ({{mrn}})",
+      "cancelled": "{{actor}} cancelled a lab order in the visit of {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -2222,6 +2246,127 @@
       "verified": "Checked translation",
       "auto": "Machine translation, not checked",
       "missing": "No translation"
+    }
+  },
+  "lab": {
+    "status": {
+      "ORDERED": "Ordered",
+      "SAMPLE_COLLECTED": "Sample taken",
+      "COMPLETED": "Result ready",
+      "CANCELLED": "Cancelled"
+    },
+    "priority": {
+      "ROUTINE": "Routine",
+      "URGENT": "Urgent"
+    },
+    "abnormal": "Abnormal",
+    "normal": "Normal",
+    "flag": {
+      "LOW": "Low",
+      "HIGH": "High"
+    },
+    "sample": {
+      "BLOOD": "Blood",
+      "URINE": "Urine",
+      "STOOL": "Stool",
+      "SWAB": "Swab",
+      "OTHER": "Other"
+    },
+    "category": {
+      "HEMATOLOGY": "Hematology",
+      "BIOCHEMISTRY": "Biochemistry",
+      "URINALYSIS": "Urinalysis",
+      "IMMUNOLOGY": "Immunology",
+      "MICROBIOLOGY": "Microbiology"
+    },
+    "clinicalNotes": "Reason for the test",
+    "optional": "(optional)",
+    "completedBy": "Result {{time}} · {{name}}",
+    "result": {
+      "title": "Enter the result",
+      "save": "Save result",
+      "saved": "Result saved — the doctor is notified",
+      "savedAbnormal": "Abnormal result saved — the doctor gets an urgent notification",
+      "parameter": "Parameter",
+      "value": "Value",
+      "unit": "Unit",
+      "range": "Normal range",
+      "values": "Measured values",
+      "summary": "Comment",
+      "summaryPlaceholder": "Anything the doctor should know",
+      "report": "Report",
+      "reportPlaceholder": "Write the result of the test",
+      "reportRequired": "Write the result",
+      "missing": "Enter every value ({{codes}})",
+      "abnormal": "Outside the normal range",
+      "abnormalSuggested": "suggested from the values",
+      "changed": "This order was already updated by someone else. The board is refreshed."
+    },
+    "queue": {
+      "title": "Lab queue",
+      "subtitle": "Orders of the department — urgent ones first. Updates live.",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "columns": {
+        "ordered": "Waiting for a sample",
+        "orderedHint": "Take the sample",
+        "collected": "Waiting for a result",
+        "collectedHint": "Enter the values",
+        "done": "Done today",
+        "doneHint": "Results sent to doctors"
+      },
+      "empty": {
+        "ordered": "No new orders",
+        "collected": "No samples waiting",
+        "done": "Nothing finished yet today"
+      },
+      "collect": "Sample taken",
+      "enterResult": "Enter result",
+      "view": "View",
+      "collected": "Sample marked as taken",
+      "alreadyMoved": "Someone already moved this order. The board is refreshed.",
+      "collectedAt": "sample {{time}} · {{name}}",
+      "doneAt": "done {{time}}"
+    },
+    "order": {
+      "title": "Order lab tests",
+      "description": "Pick the tests. The department’s nurses get them on the lab queue at once.",
+      "submit": "Order",
+      "alreadyOrdered": "Already ordered in this visit",
+      "priority": "Priority",
+      "urgentNote": "Urgent orders go to the top of the queue and nurses get an urgent notification.",
+      "notesPlaceholder": "Why the test is needed, what to look for",
+      "ordered_one": "{{count}} test ordered",
+      "ordered_other": "{{count}} tests ordered",
+      "submitCount_one": "Order {{count}} test",
+      "submitCount_other": "Order {{count}} tests",
+      "turnaround_one": "~{{count}} hour",
+      "turnaround_other": "~{{count}} hours"
+    },
+    "card": {
+      "title": "Lab tests",
+      "order": "Order tests",
+      "empty": "No lab tests in this visit.",
+      "emptyEditable": "No lab tests yet. Order them when needed — results appear here.",
+      "cancel": "Cancel order",
+      "cancelConfirm": "Cancel this lab order?",
+      "cancelled": "Lab order cancelled",
+      "cancelFor": "Cancel {{name}}",
+      "orderedAt": "ordered {{time}}",
+      "pending_one": "{{count}} result is still pending — it will appear here, also after the visit is closed.",
+      "pending_other": "{{count}} results are still pending — they will appear here, also after the visit is closed."
+    },
+    "testNames": {
+      "CBC": "Complete blood count",
+      "HGB": "Hemoglobin",
+      "GLU": "Fasting blood glucose",
+      "HBA1C": "HbA1c",
+      "LIPID": "Lipid panel",
+      "CREA": "Creatinine",
+      "ALT": "ALT",
+      "TSH": "TSH",
+      "CRP": "C-reactive protein",
+      "UA": "Urinalysis"
     }
   }
 }

@@ -64,6 +64,10 @@ export function useNotificationSocket() {
 
     socket.on("notification", (n: NotificationItem) => {
       void queryClient.invalidateQueries({ queryKey: notificationsKey });
+      // A lab result arrived: an open visit page shows it at once
+      if (n.type.startsWith("LAB_")) {
+        void queryClient.invalidateQueries({ queryKey: ["encounters"] });
+      }
       const { title, message } = handlers.current.text(n);
       handlers.current.notification.open({
         title,
@@ -76,6 +80,10 @@ export function useNotificationSocket() {
     // An appointment changed somewhere: lists and calendars refetch
     socket.on("appointments:changed", () => {
       void queryClient.invalidateQueries({ queryKey: ["appointments"] });
+    });
+    // A lab order changed: open lab queues refetch
+    socket.on("lab-queue:updated", () => {
+      void queryClient.invalidateQueries({ queryKey: ["lab", "queue"] });
     });
     socket.on("notification:count", ({ count }: { count: number }) =>
       dispatch(setUnreadCount(count)),

@@ -402,6 +402,18 @@
       "title": "Pasiyent gəlmədi",
       "message": "{{name}} ({{mrn}}), {{startsAt}}",
       "label": "Gəlmədi"
+    },
+    "LAB_ORDER_CREATED": {
+      "title": "Yeni analiz sifarişi",
+      "titleUrgent": "Təcili analiz sifarişi",
+      "message": "{{name}} ({{mrn}}) üçün {{test}}, həkim: {{doctor}}",
+      "label": "Analiz sifarişi"
+    },
+    "LAB_RESULT_READY": {
+      "title": "Analiz nəticəsi hazırdır",
+      "titleUrgent": "Normadan kənar analiz nəticəsi",
+      "message": "{{name}} ({{mrn}}): {{test}} hazırdır",
+      "label": "Analiz nəticəsi"
     }
   },
   "profile": {
@@ -662,7 +674,11 @@
       "diagnosis.removed": "Diaqnoz silindi",
       "icd10.updated": "Diaqnoz kataloqu dəyişdi",
       "prescription.created": "Resept yazıldı",
-      "prescription.cancelled": "Resept ləğv edildi"
+      "prescription.cancelled": "Resept ləğv edildi",
+      "lab_order.created": "Analiz sifariş edildi",
+      "lab_order.sample_collected": "Analiz nümunəsi götürüldü",
+      "lab_order.completed": "Analiz nəticəsi yazıldı",
+      "lab_order.cancelled": "Analiz sifarişi ləğv edildi"
     },
     "fields": {
       "firstName": "ad",
@@ -740,7 +756,9 @@
       "recordedAt": "Ölçülüb",
       "itemCount": "Dərman sayı",
       "allergyWarningAcknowledged": "Allergiya xəbərdarlığı",
-      "confirmedByDoctor": "Həkim təsdiqləyib"
+      "confirmedByDoctor": "Həkim təsdiqləyib",
+      "priority": "Prioritet",
+      "completedAt": "Nəticə vaxtı"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -852,6 +870,12 @@
       "created": "{{actor}} {{name}} ({{mrn}}) vizitində resept yazdı",
       "createdWithWarning": "{{actor}} {{name}} ({{mrn}}) vizitində allergiya xəbərdarlığını təsdiqləyərək resept yazdı",
       "cancelled": "{{actor}} {{name}} ({{mrn}}) vizitində resepti ləğv etdi"
+    },
+    "labOrder": {
+      "created": "{{actor}} {{name}} ({{mrn}}) vizitində analiz sifariş etdi",
+      "sampleCollected": "{{actor}} {{name}} ({{mrn}}) üçün analiz nümunəsi götürdü",
+      "completed": "{{actor}} {{name}} ({{mrn}}) üçün analiz nəticəsini yazdı",
+      "cancelled": "{{actor}} {{name}} ({{mrn}}) vizitində analiz sifarişini ləğv etdi"
     }
   },
   "permissionCatalog": {
@@ -2222,6 +2246,127 @@
       "verified": "Yoxlanılmış tərcümə",
       "auto": "Avtomatik tərcümə, yoxlanılmayıb",
       "missing": "Tərcümə yoxdur"
+    }
+  },
+  "lab": {
+    "status": {
+      "ORDERED": "Sifariş edilib",
+      "SAMPLE_COLLECTED": "Nümunə götürülüb",
+      "COMPLETED": "Nəticə hazırdır",
+      "CANCELLED": "Ləğv edilib"
+    },
+    "priority": {
+      "ROUTINE": "Adi",
+      "URGENT": "Təcili"
+    },
+    "abnormal": "Normadan kənar",
+    "normal": "Normada",
+    "flag": {
+      "LOW": "Aşağı",
+      "HIGH": "Yüksək"
+    },
+    "sample": {
+      "BLOOD": "Qan",
+      "URINE": "Sidik",
+      "STOOL": "Nəcis",
+      "SWAB": "Yaxma",
+      "OTHER": "Digər"
+    },
+    "category": {
+      "HEMATOLOGY": "Hematologiya",
+      "BIOCHEMISTRY": "Biokimya",
+      "URINALYSIS": "Sidik analizi",
+      "IMMUNOLOGY": "İmmunologiya",
+      "MICROBIOLOGY": "Mikrobiologiya"
+    },
+    "clinicalNotes": "Analizin səbəbi",
+    "optional": "(istəyə bağlı)",
+    "completedBy": "Nəticə {{time}} · {{name}}",
+    "result": {
+      "title": "Nəticəni yaz",
+      "save": "Nəticəni saxla",
+      "saved": "Nəticə saxlanıldı — həkimə bildiriş getdi",
+      "savedAbnormal": "Normadan kənar nəticə saxlanıldı — həkimə təcili bildiriş getdi",
+      "parameter": "Göstərici",
+      "value": "Dəyər",
+      "unit": "Vahid",
+      "range": "Norma",
+      "values": "Ölçülən dəyərlər",
+      "summary": "Şərh",
+      "summaryPlaceholder": "Həkimin bilməli olduğu hər şey",
+      "report": "Nəticə",
+      "reportPlaceholder": "Analizin nəticəsini yazın",
+      "reportRequired": "Nəticəni yazın",
+      "missing": "Bütün dəyərləri yazın ({{codes}})",
+      "abnormal": "Normadan kənardır",
+      "abnormalSuggested": "dəyərlərə görə təklif olunur",
+      "changed": "Bu sifarişi artıq başqası yeniləyib. Lövhə yeniləndi."
+    },
+    "queue": {
+      "title": "Analiz növbəsi",
+      "subtitle": "Şöbənin sifarişləri — təcililər yuxarıda. Canlı yenilənir.",
+      "department": "Şöbə",
+      "allDepartments": "Bütün şöbələr",
+      "columns": {
+        "ordered": "Nümunə gözləyir",
+        "orderedHint": "Nümunəni götürün",
+        "collected": "Nəticə gözləyir",
+        "collectedHint": "Dəyərləri yazın",
+        "done": "Bu gün tamamlanan",
+        "doneHint": "Nəticələr həkimlərə göndərildi"
+      },
+      "empty": {
+        "ordered": "Yeni sifariş yoxdur",
+        "collected": "Gözləyən nümunə yoxdur",
+        "done": "Bu gün hələ tamamlanan yoxdur"
+      },
+      "collect": "Nümunə götürüldü",
+      "enterResult": "Nəticəni yaz",
+      "view": "Bax",
+      "collected": "Nümunə götürülmüş kimi qeyd edildi",
+      "alreadyMoved": "Bu sifarişi artıq başqası dəyişib. Lövhə yeniləndi.",
+      "collectedAt": "nümunə {{time}} · {{name}}",
+      "doneAt": "tamamlandı {{time}}"
+    },
+    "order": {
+      "title": "Analiz sifariş et",
+      "description": "Testləri seçin. Şöbənin tibb bacıları onları dərhal analiz növbəsində görür.",
+      "submit": "Sifariş et",
+      "alreadyOrdered": "Bu vizitdə artıq sifariş edilib",
+      "priority": "Prioritet",
+      "urgentNote": "Təcili sifarişlər növbənin yuxarısına düşür və tibb bacılarına təcili bildiriş gedir.",
+      "notesPlaceholder": "Analiz niyə lazımdır, nəyə diqqət etməli",
+      "ordered_one": "{{count}} analiz sifariş edildi",
+      "ordered_other": "{{count}} analiz sifariş edildi",
+      "submitCount_one": "{{count}} analiz sifariş et",
+      "submitCount_other": "{{count}} analiz sifariş et",
+      "turnaround_one": "~{{count}} saat",
+      "turnaround_other": "~{{count}} saat"
+    },
+    "card": {
+      "title": "Analizlər",
+      "order": "Analiz sifariş et",
+      "empty": "Bu vizitdə analiz yoxdur.",
+      "emptyEditable": "Hələ analiz yoxdur. Lazım olanda sifariş edin — nəticələr burada görünəcək.",
+      "cancel": "Sifarişi ləğv et",
+      "cancelConfirm": "Bu analiz sifarişi ləğv edilsin?",
+      "cancelled": "Analiz sifarişi ləğv edildi",
+      "cancelFor": "{{name}} ləğv et",
+      "orderedAt": "sifariş {{time}}",
+      "pending_one": "{{count}} nəticə hələ gözlənilir — vizit bağlansa da burada görünəcək.",
+      "pending_other": "{{count}} nəticə hələ gözlənilir — vizit bağlansa da burada görünəcək."
+    },
+    "testNames": {
+      "CBC": "Ümumi qan analizi",
+      "HGB": "Hemoqlobin",
+      "GLU": "Acqarına qan şəkəri",
+      "HBA1C": "HbA1c",
+      "LIPID": "Lipid profili",
+      "CREA": "Kreatinin",
+      "ALT": "ALT",
+      "TSH": "TSH",
+      "CRP": "C-reaktiv zülal",
+      "UA": "Ümumi sidik analizi"
     }
   }
 }

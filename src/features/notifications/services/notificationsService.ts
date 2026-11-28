@@ -37,6 +37,8 @@ export const NOTIFICATION_TYPES = [
   "APPOINTMENT_CANCELLED",
   "APPOINTMENT_CHECKED_IN",
   "APPOINTMENT_NO_SHOW",
+  "LAB_ORDER_CREATED",
+  "LAB_RESULT_READY",
 ];
 
 // Own notifications only (notification-history-service)

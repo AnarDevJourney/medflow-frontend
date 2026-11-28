@@ -121,6 +121,7 @@ export function HistoryDrawer({
       case "startedAt":
       case "closedAt":
       case "recordedAt":
+      case "completedAt":
         return {
           label: t(`history.meta.${key}`),
           value: formatDateTime(String(value)),
@@ -136,6 +137,11 @@ export function HistoryDrawer({
           value: t(`appointments.types.${String(value)}`, {
             defaultValue: String(value),
           }),
+        };
+      case "priority":
+        return {
+          label: t("history.meta.priority"),
+          value: t(`lab.priority.${String(value)}`, { defaultValue: String(value) }),
         };
       case "allergyWarningAcknowledged":
         return value === true

@@ -8,6 +8,7 @@ import { ResetPasswordPage } from "@features/auth/pages/ResetPasswordPage";
 import { AppointmentsPage } from "@features/appointments/pages/AppointmentsPage";
 import { TodayPage } from "@features/appointments/pages/TodayPage";
 import { ComingSoonPage } from "@features/coming-soon/pages/ComingSoonPage";
+import { LabQueuePage } from "@features/lab/pages/LabQueuePage";
 import { DashboardPage } from "@features/dashboard/pages/DashboardPage";
 import { DepartmentsPage } from "@features/departments/pages/DepartmentsPage";
 import { Icd10CatalogPage } from "@features/icd10/pages/Icd10CatalogPage";
@@ -40,6 +41,7 @@ const BUILT = new Set([
   "history",
   "permissions",
   "icd10",
+  "lab-queue",
 ]);
 
 // Signed-in pages need the same permission as their nav entry (and the backend)
@@ -82,6 +84,7 @@ export const router = createBrowserRouter([
       { path: PATHS.patients, element: gated("patients", <PatientsPage />) },
       { path: PATHS.patient, element: gated("patients", <PatientDetailPage />) },
       { path: PATHS.today, element: gated("today", <TodayPage />) },
+      { path: PATHS.labQueue, element: gated("lab-queue", <LabQueuePage />) },
       {
         path: PATHS.encounter,
         element: (
