@@ -9,6 +9,7 @@ import {
   EditOutlined,
   ExperimentOutlined,
   FieldTimeOutlined,
+  FileTextOutlined,
   HeartOutlined,
   HistoryOutlined,
   IdcardOutlined,
@@ -18,6 +19,7 @@ import {
   MedicineBoxOutlined,
   SafetyCertificateOutlined,
   SafetyOutlined,
+  TagsOutlined,
   PlayCircleOutlined,
   ScheduleOutlined,
   SolutionOutlined,
@@ -74,6 +76,9 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "lab_order.sample_collected": { icon: <ExperimentOutlined />, tone: "primary" },
   "lab_order.completed": { icon: <ExperimentOutlined />, tone: "success" },
   "lab_order.cancelled": { icon: <ExperimentOutlined />, tone: "danger" },
+  "service_catalog.created": { icon: <TagsOutlined />, tone: "primary" },
+  "service_catalog.updated": { icon: <TagsOutlined />, tone: "warning" },
+  "invoice.created": { icon: <FileTextOutlined />, tone: "primary" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };

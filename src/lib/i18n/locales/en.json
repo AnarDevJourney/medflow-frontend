@@ -414,6 +414,11 @@
       "titleUrgent": "Abnormal lab result",
       "message": "{{test}} of {{name}} ({{mrn}}) is ready",
       "label": "Lab result"
+    },
+    "INVOICE_CREATED": {
+      "title": "New invoice draft",
+      "message": "{{number}} for {{name}} ({{mrn}}): {{total}} AZN",
+      "label": "Invoice draft"
     }
   },
   "profile": {
@@ -610,7 +615,9 @@
       "PATIENT": "Patient",
       "APPOINTMENT": "Appointment",
       "ENCOUNTER": "Visit",
-      "ICD10_CODE": "Diagnosis code"
+      "ICD10_CODE": "Diagnosis code",
+      "SERVICE": "Price-list service",
+      "INVOICE": "Invoice"
     },
     "emailStatus": {
       "QUEUED": "Queued",
@@ -678,7 +685,10 @@
       "lab_order.created": "Lab test ordered",
       "lab_order.sample_collected": "Lab sample collected",
       "lab_order.completed": "Lab result entered",
-      "lab_order.cancelled": "Lab order cancelled"
+      "lab_order.cancelled": "Lab order cancelled",
+      "service_catalog.created": "Service added",
+      "service_catalog.updated": "Price list changed",
+      "invoice.created": "Invoice drafted"
     },
     "fields": {
       "firstName": "first name",
@@ -720,7 +730,10 @@
       "titleRu": "Russian name",
       "synonyms": "synonyms",
       "titleAzVerified": "Azerbaijani name checked",
-      "titleRuVerified": "Russian name checked"
+      "titleRuVerified": "Russian name checked",
+      "price": "price",
+      "nameAz": "Azerbaijani name",
+      "nameRu": "Russian name"
     },
     "actorSection": "Performed by",
     "detailsSection": "Details",
@@ -754,11 +767,15 @@
       "closedAt": "Closed",
       "labTestCount": "Lab tests",
       "recordedAt": "Measured at",
-      "itemCount": "Drugs",
+      "itemCount": "Items",
       "allergyWarningAcknowledged": "Allergy warning",
       "confirmedByDoctor": "Confirmed by the doctor",
       "priority": "Priority",
-      "completedAt": "Result at"
+      "completedAt": "Result at",
+      "price": "Price",
+      "previousPrice": "Previous price",
+      "invoiceNumber": "Invoice",
+      "total": "Total"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -876,6 +893,16 @@
       "sampleCollected": "{{actor}} collected a lab sample of {{name}} ({{mrn}})",
       "completed": "{{actor}} entered a lab result of {{name}} ({{mrn}})",
       "cancelled": "{{actor}} cancelled a lab order in the visit of {{name}} ({{mrn}})"
+    },
+    "service": {
+      "created": "{{actor}} added {{code}} ({{name}}) to the price list at {{price}} AZN",
+      "priceChanged": "{{actor}} changed the price of {{code}} ({{name}}) from {{previousPrice}} to {{price}} AZN",
+      "updated": "{{actor}} updated {{code}} ({{name}}) in the price list",
+      "activated": "{{actor}} switched {{code}} ({{name}}) on in the price list",
+      "deactivated": "{{actor}} switched {{code}} ({{name}}) off in the price list"
+    },
+    "invoice": {
+      "created": "Invoice {{number}} ({{total}} AZN) was drafted for the visit of {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -2446,5 +2473,71 @@
       "tooltipAbnormal_one": "{{count}} abnormal",
       "tooltipAbnormal_other": "{{count}} abnormal"
     }
+  },
+  "prices": {
+    "title": "Price list",
+    "subtitle": "Prices of visits, lab tests and other services (AZN). Invoices keep the price they were made with.",
+    "addButton": "Add service",
+    "search": "Search by code or name",
+    "allCategories": "All categories",
+    "allStatuses": "All statuses",
+    "categories": {
+      "CONSULTATION": "Consultation",
+      "LAB_TEST": "Lab test",
+      "OTHER": "Other service"
+    },
+    "status": {
+      "active": "Offered",
+      "inactive": "Switched off"
+    },
+    "columns": {
+      "service": "Service",
+      "category": "Category",
+      "price": "Price",
+      "status": "Status",
+      "updated": "Last change"
+    },
+    "fallback": "Default",
+    "fallbackHint": "Automatic billing uses this price when nothing more specific exists. It can’t be switched off.",
+    "edit": "Edit",
+    "editPrice": "Click to change the price",
+    "editPriceFor": "Change the price of {{name}}",
+    "priceSaved": "{{code}}: new price {{price}}",
+    "saved": "Service saved",
+    "created": "{{code}} added to the price list",
+    "deactivate": "Switch off",
+    "reactivate": "Switch on",
+    "deactivated": "Service switched off",
+    "reactivated": "Service switched on",
+    "deactivateTitle": "Switch off {{code}}?",
+    "deactivateText": "It will not be added to new invoices. Invoices already made keep it.",
+    "reactivateTitle": "Switch on {{code}}?",
+    "reactivateText": "New invoices can use it again.",
+    "createTitle": "New service",
+    "createText": "The code decides the category: CONSULT-…, FOLLOWUP-…, CHECKUP-… are visits, LAB-… lab tests, anything else other services.",
+    "editTitle": "Edit service",
+    "editText": "The code can’t change — invoices refer to it.",
+    "fields": {
+      "code": "Code",
+      "price": "Price",
+      "name": "Name (English)",
+      "nameAz": "Name in Azerbaijani",
+      "nameRu": "Name in Russian"
+    },
+    "codeHint": "Latin capitals, digits, dashes: ECHO, CONSULT-DERM, LAB-FER",
+    "categoryHint": "Category:",
+    "codeRequired": "Enter a code",
+    "codeInvalid": "Only capitals, digits and single dashes",
+    "codeTaken": "A service with this code already exists",
+    "nameRequired": "Enter the name",
+    "priceRequired": "Enter the price",
+    "snapshotNote": "A new price applies to new invoices only.",
+    "missingText": "They bill the general consultation price (CONSULT-DEFAULT). Add their own:",
+    "noMatchTitle": "No matching services",
+    "noMatchText": "Try another search or clear the filters.",
+    "emptyTitle": "The price list is empty",
+    "emptyText": "Add the first service.",
+    "missingTitle_one": "{{count}} department has no consultation price of its own",
+    "missingTitle_other": "{{count}} departments have no consultation price of their own"
   }
 }

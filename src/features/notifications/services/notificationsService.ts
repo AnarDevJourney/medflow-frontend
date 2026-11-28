@@ -39,6 +39,7 @@ export const NOTIFICATION_TYPES = [
   "APPOINTMENT_NO_SHOW",
   "LAB_ORDER_CREATED",
   "LAB_RESULT_READY",
+  "INVOICE_CREATED",
 ];
 
 // Own notifications only (notification-history-service)

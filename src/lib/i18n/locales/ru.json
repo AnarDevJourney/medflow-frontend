@@ -414,6 +414,11 @@
       "titleUrgent": "Результат анализа вне нормы",
       "message": "{{test}}: {{name}} ({{mrn}}) — готово",
       "label": "Результат анализа"
+    },
+    "INVOICE_CREATED": {
+      "title": "Новый черновик счёта",
+      "message": "{{number}} для {{name}} ({{mrn}}): {{total}} AZN",
+      "label": "Черновик счёта"
     }
   },
   "profile": {
@@ -610,7 +615,9 @@
       "PATIENT": "Пациент",
       "APPOINTMENT": "Приём",
       "ENCOUNTER": "Визит",
-      "ICD10_CODE": "Код диагноза"
+      "ICD10_CODE": "Код диагноза",
+      "SERVICE": "Услуга прайс-листа",
+      "INVOICE": "Счёт"
     },
     "emailStatus": {
       "QUEUED": "В очереди",
@@ -678,7 +685,10 @@
       "lab_order.created": "Анализ назначен",
       "lab_order.sample_collected": "Образец взят",
       "lab_order.completed": "Результат анализа внесён",
-      "lab_order.cancelled": "Заказ анализа отменён"
+      "lab_order.cancelled": "Заказ анализа отменён",
+      "service_catalog.created": "Услуга добавлена",
+      "service_catalog.updated": "Прайс-лист изменён",
+      "invoice.created": "Счёт создан"
     },
     "fields": {
       "firstName": "имя",
@@ -720,7 +730,10 @@
       "titleRu": "название на русском",
       "synonyms": "синонимы",
       "titleAzVerified": "проверка азербайджанского названия",
-      "titleRuVerified": "проверка русского названия"
+      "titleRuVerified": "проверка русского названия",
+      "price": "цена",
+      "nameAz": "название (азерб.)",
+      "nameRu": "название (рус.)"
     },
     "actorSection": "Кто выполнил",
     "detailsSection": "Подробности",
@@ -754,11 +767,15 @@
       "closedAt": "Завершение",
       "labTestCount": "Лабораторные анализы",
       "recordedAt": "Измерено",
-      "itemCount": "Препаратов",
+      "itemCount": "Позиций",
       "allergyWarningAcknowledged": "Предупреждение об аллергии",
       "confirmedByDoctor": "Подтверждено врачом",
       "priority": "Приоритет",
-      "completedAt": "Время результата"
+      "completedAt": "Время результата",
+      "price": "Цена",
+      "previousPrice": "Прежняя цена",
+      "invoiceNumber": "Счёт",
+      "total": "Итого"
     },
     "via": {
       "RESET": "Сброс по ссылке из письма",
@@ -876,6 +893,16 @@
       "sampleCollected": "{{actor}} взял(а) образец для анализа пациента {{name}} ({{mrn}})",
       "completed": "{{actor}} внёс(ла) результат анализа пациента {{name}} ({{mrn}})",
       "cancelled": "{{actor}} отменил(а) заказ анализа в визите пациента {{name}} ({{mrn}})"
+    },
+    "service": {
+      "created": "{{actor}} добавил(а) {{code}} ({{name}}) в прайс-лист по цене {{price}} AZN",
+      "priceChanged": "{{actor}} изменил(а) цену {{code}} ({{name}}) с {{previousPrice}} на {{price}} AZN",
+      "updated": "{{actor}} изменил(а) {{code}} ({{name}}) в прайс-листе",
+      "activated": "{{actor}} включил(а) {{code}} ({{name}}) в прайс-листе",
+      "deactivated": "{{actor}} отключил(а) {{code}} ({{name}}) в прайс-листе"
+    },
+    "invoice": {
+      "created": "Для визита {{name}} ({{mrn}}) создан черновик счёта {{number}} ({{total}} AZN)"
     }
   },
   "permissionCatalog": {
@@ -2528,5 +2555,73 @@
       "tooltipAbnormal_many": "{{count}} вне нормы",
       "tooltipAbnormal_other": "{{count}} вне нормы"
     }
+  },
+  "prices": {
+    "title": "Прайс-лист",
+    "subtitle": "Цены приёмов, анализов и других услуг (AZN). Счета сохраняют цену на момент создания.",
+    "addButton": "Добавить услугу",
+    "search": "Поиск по коду или названию",
+    "allCategories": "Все категории",
+    "allStatuses": "Все статусы",
+    "categories": {
+      "CONSULTATION": "Приём",
+      "LAB_TEST": "Анализ",
+      "OTHER": "Другая услуга"
+    },
+    "status": {
+      "active": "Оказывается",
+      "inactive": "Отключена"
+    },
+    "columns": {
+      "service": "Услуга",
+      "category": "Категория",
+      "price": "Цена",
+      "status": "Статус",
+      "updated": "Изменено"
+    },
+    "fallback": "Общая",
+    "fallbackHint": "Автоматический счёт берёт эту цену, если нет более точной. Её нельзя отключить.",
+    "edit": "Изменить",
+    "editPrice": "Нажмите, чтобы изменить цену",
+    "editPriceFor": "Изменить цену {{name}}",
+    "priceSaved": "{{code}}: новая цена {{price}}",
+    "saved": "Услуга сохранена",
+    "created": "{{code}} добавлена в прайс-лист",
+    "deactivate": "Отключить",
+    "reactivate": "Включить",
+    "deactivated": "Услуга отключена",
+    "reactivated": "Услуга включена",
+    "deactivateTitle": "Отключить {{code}}?",
+    "deactivateText": "В новые счета она не попадёт. В уже созданных останется.",
+    "reactivateTitle": "Включить {{code}}?",
+    "reactivateText": "Новые счета снова смогут её использовать.",
+    "createTitle": "Новая услуга",
+    "createText": "Категорию задаёт код: CONSULT-…, FOLLOWUP-…, CHECKUP-… — приёмы, LAB-… — анализы, остальное — другие услуги.",
+    "editTitle": "Изменить услугу",
+    "editText": "Код изменить нельзя — на него ссылаются счета.",
+    "fields": {
+      "code": "Код",
+      "price": "Цена",
+      "name": "Название (англ.)",
+      "nameAz": "Название по-азербайджански",
+      "nameRu": "Название по-русски"
+    },
+    "codeHint": "Латинские заглавные, цифры, дефис: ECHO, CONSULT-DERM, LAB-FER",
+    "categoryHint": "Категория:",
+    "codeRequired": "Введите код",
+    "codeInvalid": "Только заглавные буквы, цифры и одиночные дефисы",
+    "codeTaken": "Услуга с таким кодом уже есть",
+    "nameRequired": "Введите название",
+    "priceRequired": "Введите цену",
+    "snapshotNote": "Новая цена действует только для новых счетов.",
+    "missingText": "Для них действует общая цена консультации (CONSULT-DEFAULT). Добавьте свою:",
+    "noMatchTitle": "Нет подходящих услуг",
+    "noMatchText": "Измените поиск или сбросьте фильтры.",
+    "emptyTitle": "Прайс-лист пуст",
+    "emptyText": "Добавьте первую услугу.",
+    "missingTitle_one": "У {{count}} отделения нет своей цены консультации",
+    "missingTitle_few": "У {{count}} отделений нет своей цены консультации",
+    "missingTitle_many": "У {{count}} отделений нет своей цены консультации",
+    "missingTitle_other": "У {{count}} отделений нет своей цены консультации"
   }
 }

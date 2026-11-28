@@ -150,6 +150,9 @@ export const EVENT_TYPES = [
   "lab_order.completed",
   "lab_order.cancelled",
   "icd10.updated",
+  "service_catalog.created",
+  "service_catalog.updated",
+  "invoice.created",
 ];
 export const ENTITY_TYPES = [
   "USER",
@@ -160,6 +163,8 @@ export const ENTITY_TYPES = [
   "APPOINTMENT",
   "ENCOUNTER",
   "ICD10_CODE",
+  "SERVICE",
+  "INVOICE",
 ];
 export const EMAIL_TEMPLATES = [
   "staff-invite",

@@ -107,6 +107,8 @@ export function HistoryDrawer({
             defaultValue: String(value),
           }),
         };
+      case "invoiceNumber":
+        return { label: t("history.meta.invoiceNumber"), value: String(value) };
       case "code":
         return { label: t("history.meta.code"), value: String(value) };
       case "doctorName":
@@ -138,6 +140,15 @@ export function HistoryDrawer({
             defaultValue: String(value),
           }),
         };
+      case "price":
+      case "previousPrice":
+      case "total":
+        return {
+          label: t(`history.meta.${key}`),
+          value: `${String(value)} AZN`,
+        };
+      case "currency":
+        return null;
       case "priority":
         return {
           label: t("history.meta.priority"),

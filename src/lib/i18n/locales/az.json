@@ -414,6 +414,11 @@
       "titleUrgent": "Normadan kənar analiz nəticəsi",
       "message": "{{name}} ({{mrn}}): {{test}} hazırdır",
       "label": "Analiz nəticəsi"
+    },
+    "INVOICE_CREATED": {
+      "title": "Yeni faktura qaralaması",
+      "message": "{{name}} ({{mrn}}) üçün {{number}}: {{total}} AZN",
+      "label": "Faktura qaralaması"
     }
   },
   "profile": {
@@ -610,7 +615,9 @@
       "PATIENT": "Pasiyent",
       "APPOINTMENT": "Qəbul",
       "ENCOUNTER": "Vizit",
-      "ICD10_CODE": "Diaqnoz kodu"
+      "ICD10_CODE": "Diaqnoz kodu",
+      "SERVICE": "Qiymət siyahısı xidməti",
+      "INVOICE": "Faktura"
     },
     "emailStatus": {
       "QUEUED": "Növbədə",
@@ -678,7 +685,10 @@
       "lab_order.created": "Analiz sifariş edildi",
       "lab_order.sample_collected": "Analiz nümunəsi götürüldü",
       "lab_order.completed": "Analiz nəticəsi yazıldı",
-      "lab_order.cancelled": "Analiz sifarişi ləğv edildi"
+      "lab_order.cancelled": "Analiz sifarişi ləğv edildi",
+      "service_catalog.created": "Xidmət əlavə edildi",
+      "service_catalog.updated": "Qiymət siyahısı dəyişdi",
+      "invoice.created": "Faktura yaradıldı"
     },
     "fields": {
       "firstName": "ad",
@@ -720,7 +730,10 @@
       "titleRu": "rusca ad",
       "synonyms": "sinonimlər",
       "titleAzVerified": "azərbaycanca ad yoxlanılıb",
-      "titleRuVerified": "rusca ad yoxlanılıb"
+      "titleRuVerified": "rusca ad yoxlanılıb",
+      "price": "qiymət",
+      "nameAz": "azərbaycanca ad",
+      "nameRu": "rusca ad"
     },
     "actorSection": "Əməliyyatı edən",
     "detailsSection": "Təfərrüatlar",
@@ -754,11 +767,15 @@
       "closedAt": "Bağlanma vaxtı",
       "labTestCount": "Lab analizləri",
       "recordedAt": "Ölçülüb",
-      "itemCount": "Dərman sayı",
+      "itemCount": "Say",
       "allergyWarningAcknowledged": "Allergiya xəbərdarlığı",
       "confirmedByDoctor": "Həkim təsdiqləyib",
       "priority": "Prioritet",
-      "completedAt": "Nəticə vaxtı"
+      "completedAt": "Nəticə vaxtı",
+      "price": "Qiymət",
+      "previousPrice": "Əvvəlki qiymət",
+      "invoiceNumber": "Faktura",
+      "total": "Cəmi"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -876,6 +893,16 @@
       "sampleCollected": "{{actor}} {{name}} ({{mrn}}) üçün analiz nümunəsi götürdü",
       "completed": "{{actor}} {{name}} ({{mrn}}) üçün analiz nəticəsini yazdı",
       "cancelled": "{{actor}} {{name}} ({{mrn}}) vizitində analiz sifarişini ləğv etdi"
+    },
+    "service": {
+      "created": "{{actor}} {{code}} ({{name}}) xidmətini {{price}} AZN qiymətlə siyahıya əlavə etdi",
+      "priceChanged": "{{actor}} {{code}} ({{name}}) qiymətini {{previousPrice}} AZN-dən {{price}} AZN-ə dəyişdi",
+      "updated": "{{actor}} qiymət siyahısında {{code}} ({{name}}) xidmətini yenilədi",
+      "activated": "{{actor}} {{code}} ({{name}}) xidmətini yandırdı",
+      "deactivated": "{{actor}} {{code}} ({{name}}) xidmətini söndürdü"
+    },
+    "invoice": {
+      "created": "{{name}} ({{mrn}}) vizitinə {{number}} fakturası ({{total}} AZN) qaralama kimi yaradıldı"
     }
   },
   "permissionCatalog": {
@@ -2446,5 +2473,71 @@
       "tooltipAbnormal_one": "{{count}} normadan kənar",
       "tooltipAbnormal_other": "{{count}} normadan kənar"
     }
+  },
+  "prices": {
+    "title": "Qiymət siyahısı",
+    "subtitle": "Qəbulların, analizlərin və digər xidmətlərin qiymətləri (AZN). Fakturalar yarandıqları qiyməti saxlayır.",
+    "addButton": "Xidmət əlavə et",
+    "search": "Kod və ya ad ilə axtarın",
+    "allCategories": "Bütün kateqoriyalar",
+    "allStatuses": "Bütün statuslar",
+    "categories": {
+      "CONSULTATION": "Qəbul",
+      "LAB_TEST": "Analiz",
+      "OTHER": "Digər xidmət"
+    },
+    "status": {
+      "active": "Göstərilir",
+      "inactive": "Söndürülüb"
+    },
+    "columns": {
+      "service": "Xidmət",
+      "category": "Kateqoriya",
+      "price": "Qiymət",
+      "status": "Status",
+      "updated": "Son dəyişiklik"
+    },
+    "fallback": "Ümumi",
+    "fallbackHint": "Daha dəqiq qiymət olmayanda avtomatik faktura bu qiyməti istifadə edir. Söndürülə bilməz.",
+    "edit": "Redaktə et",
+    "editPrice": "Qiyməti dəyişmək üçün klikləyin",
+    "editPriceFor": "{{name}} qiymətini dəyiş",
+    "priceSaved": "{{code}}: yeni qiymət {{price}}",
+    "saved": "Xidmət saxlanıldı",
+    "created": "{{code}} qiymət siyahısına əlavə edildi",
+    "deactivate": "Söndür",
+    "reactivate": "Yandır",
+    "deactivated": "Xidmət söndürüldü",
+    "reactivated": "Xidmət yandırıldı",
+    "deactivateTitle": "{{code}} söndürülsün?",
+    "deactivateText": "Yeni fakturalara əlavə olunmayacaq. Artıq yaranmış fakturalarda qalır.",
+    "reactivateTitle": "{{code}} yandırılsın?",
+    "reactivateText": "Yeni fakturalar onu yenidən istifadə edə bilər.",
+    "createTitle": "Yeni xidmət",
+    "createText": "Kateqoriyanı kod təyin edir: CONSULT-…, FOLLOWUP-…, CHECKUP-… qəbul, LAB-… analiz, qalanları digər xidmətdir.",
+    "editTitle": "Xidməti redaktə et",
+    "editText": "Kod dəyişdirilə bilməz — fakturalar ona istinad edir.",
+    "fields": {
+      "code": "Kod",
+      "price": "Qiymət",
+      "name": "Ad (ingiliscə)",
+      "nameAz": "Azərbaycanca ad",
+      "nameRu": "Rusca ad"
+    },
+    "codeHint": "Latın böyük hərfləri, rəqəmlər, tire: ECHO, CONSULT-DERM, LAB-FER",
+    "categoryHint": "Kateqoriya:",
+    "codeRequired": "Kodu yazın",
+    "codeInvalid": "Yalnız böyük hərflər, rəqəmlər və tək tire",
+    "codeTaken": "Bu kodla xidmət artıq var",
+    "nameRequired": "Adı yazın",
+    "priceRequired": "Qiyməti yazın",
+    "snapshotNote": "Yeni qiymət yalnız yeni fakturalara tətbiq olunur.",
+    "missingText": "Onlara ümumi konsultasiya qiyməti (CONSULT-DEFAULT) tətbiq olunur. Öz qiymətlərini əlavə edin:",
+    "noMatchTitle": "Uyğun xidmət yoxdur",
+    "noMatchText": "Başqa axtarış edin və ya filtrləri təmizləyin.",
+    "emptyTitle": "Qiymət siyahısı boşdur",
+    "emptyText": "İlk xidməti əlavə edin.",
+    "missingTitle_one": "{{count}} şöbənin öz konsultasiya qiyməti yoxdur",
+    "missingTitle_other": "{{count}} şöbənin öz konsultasiya qiyməti yoxdur"
   }
 }
