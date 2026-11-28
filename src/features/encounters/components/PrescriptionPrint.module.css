@@ -1,0 +1,135 @@
+/* The printed prescription: A5-ish, black on white, whatever the theme */
+.root {
+  display: none;
+}
+
+@media print {
+  :global(body > :not([data-print-root])) {
+    display: none;
+  }
+
+  :global(body) {
+    background: #fff;
+  }
+
+  @page {
+    size: A5;
+    margin: 14mm 12mm;
+  }
+
+  .root {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-size: 11pt;
+    line-height: 1.45;
+    font-family: inherit;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 8pt;
+    border-bottom: 1.5pt solid #000;
+  }
+
+  .brand {
+    font-size: 16pt;
+    font-weight: 700;
+  }
+
+  .dept,
+  .date {
+    font-size: 9.5pt;
+  }
+
+  .headRight {
+    text-align: right;
+  }
+
+  .title {
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .patient {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt 18pt;
+    margin: 10pt 0 12pt;
+  }
+
+  .patient dt,
+  .label {
+    font-size: 8.5pt;
+    color: #444;
+  }
+
+  .patient dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .items {
+    margin: 0;
+    padding-left: 16pt;
+  }
+
+  .item {
+    margin-bottom: 9pt;
+    break-inside: avoid;
+  }
+
+  .local,
+  .form {
+    font-weight: 400;
+  }
+
+  .how {
+    font-size: 10pt;
+  }
+
+  .instructions {
+    font-size: 10pt;
+    font-style: italic;
+  }
+
+  .notes {
+    margin-top: 10pt;
+    padding-top: 6pt;
+    border-top: 0.75pt dashed #888;
+  }
+
+  .notes p {
+    margin: 2pt 0 0;
+    white-space: pre-line;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 28pt;
+  }
+
+  .doctor {
+    font-weight: 600;
+  }
+
+  .sign {
+    width: 45%;
+    text-align: center;
+  }
+
+  .signLine {
+    border-bottom: 0.75pt solid #000;
+    height: 22pt;
+    margin-bottom: 3pt;
+  }
+}

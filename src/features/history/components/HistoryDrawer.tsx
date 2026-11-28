@@ -137,6 +137,13 @@ export function HistoryDrawer({
             defaultValue: String(value),
           }),
         };
+      case "allergyWarningAcknowledged":
+        return value === true
+          ? {
+              label: t("history.meta.allergyWarningAcknowledged"),
+              value: t("history.meta.confirmedByDoctor"),
+            }
+          : null;
       case "reason":
         return {
           label: t("history.meta.reason"),

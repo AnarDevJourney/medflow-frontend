@@ -5,6 +5,7 @@ import {
   CarryOutOutlined,
   CheckCircleOutlined,
   ClusterOutlined,
+  ContainerOutlined,
   EditOutlined,
   FieldTimeOutlined,
   HeartOutlined,
@@ -66,6 +67,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "vitals.recorded": { icon: <HeartOutlined />, tone: "primary" },
   "diagnosis.added": { icon: <SolutionOutlined />, tone: "primary" },
   "diagnosis.removed": { icon: <SolutionOutlined />, tone: "danger" },
+  "prescription.created": { icon: <ContainerOutlined />, tone: "primary" },
+  "prescription.cancelled": { icon: <ContainerOutlined />, tone: "danger" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };

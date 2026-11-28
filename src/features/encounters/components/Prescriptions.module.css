@@ -1,0 +1,512 @@
+.count {
+  margin-left: var(--space-2);
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-hover);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Tags ──────────────────────────────────────────────── */
+.tag,
+.tagMuted,
+.tagDashed {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.tag {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.tagMuted {
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+
+.tagDashed {
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+}
+
+.lineInn {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* ─── Card list ─────────────────────────────────────────── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rx {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.rxHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.rxSymbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.rxMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rxDate {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rxDoctor {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.rxBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.statusCancelled,
+.override {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.statusCancelled {
+  background: var(--color-hover);
+  color: var(--color-muted);
+}
+
+.override {
+  background: color-mix(in srgb, var(--color-warning) 14%, var(--color-card));
+  color: var(--color-warning);
+}
+
+.rxActions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.rxItems {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rx;
+}
+
+.rxItem {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 24px);
+  border-bottom: 1px solid var(--color-border);
+  counter-increment: rx;
+}
+
+.rxItem:last-child {
+  border-bottom: 0;
+}
+
+.rxItem::before {
+  content: counter(rx) ".";
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+
+.rxItemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.rxDrug {
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.rxHow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.rxHow > span[aria-hidden] {
+  color: var(--color-muted);
+}
+
+.rxInstructions {
+  margin: 2px 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.rxNotes {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.rx[data-cancelled] .rxItems,
+.rx[data-cancelled] .rxNotes {
+  opacity: 0.55;
+}
+
+.rx[data-cancelled] .rxDrug {
+  text-decoration: line-through;
+}
+
+/* ─── Search options ────────────────────────────────────── */
+.search {
+  width: 100%;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.optionIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.optionTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionForm {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.optionMeta {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionTrailing {
+  margin-left: auto;
+  color: var(--color-muted);
+}
+
+/* ─── Write modal ───────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.allergyStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-error) 8%, var(--color-card));
+}
+
+.allergyStripTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.allergyStripList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.allergyStripList li {
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-error) 30%, transparent);
+  border-radius: 999px;
+  background: var(--color-card);
+}
+
+.allergyStripList li span {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.allergyStripList li[data-severity="SEVERE"] {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.noDrugAllergies {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.emptyLines {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.lineHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.lineNo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.lineName {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.lineTitle {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lineFields {
+  display: grid;
+  grid-template-columns:
+    minmax(110px, 0.9fr) minmax(170px, 1.6fr) minmax(130px, 1fr)
+    minmax(110px, 0.8fr);
+  gap: var(--space-3);
+}
+
+.lineField,
+.notesField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.days {
+  width: 100%;
+}
+
+.fieldError {
+  color: var(--color-error);
+  font-size: var(--font-size-xs);
+}
+
+/* ─── Allergy warning ───────────────────────────────────── */
+.warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.matches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-error) 35%, transparent);
+  border-left: 3px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-error) 6%, var(--color-card));
+}
+
+.match[data-severity="MILD"] {
+  border-left-color: var(--color-warning);
+}
+
+.matchHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.matchDrug,
+.matchAllergen {
+  font-weight: 600;
+}
+
+.matchArrow {
+  color: var(--color-muted);
+}
+
+.matchSeverity {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-error);
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.matchSeverity[data-severity="MILD"] {
+  color: var(--color-warning);
+  border-color: color-mix(in srgb, var(--color-warning) 40%, transparent);
+}
+
+.matchWhy {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 720px) {
+  .lineFields {
+    grid-template-columns: 1fr 1fr;
+  }
+}

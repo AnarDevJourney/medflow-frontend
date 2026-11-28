@@ -3,12 +3,16 @@ import { appointmentsKey } from "@features/appointments/hooks/useAppointments";
 import { useDebouncedValue } from "@hooks/useDebouncedValue";
 import {
   addDiagnosis,
+  cancelPrescription,
   closeEncounter,
+  createPrescription,
   frequentIcd10,
+  frequentMedications,
   getEncounter,
   recordVitals,
   removeDiagnosis,
   searchIcd10,
+  searchMedications,
   startEncounter,
   updateDiagnosis,
   updateEncounter,
@@ -16,6 +20,7 @@ import {
   type Encounter,
   type EncounterNotes,
   type NewDiagnosis,
+  type NewPrescription,
   type VitalValues,
 } from "../services/encountersService";
 
@@ -48,6 +53,28 @@ export function useFrequentIcd10(enabled: boolean) {
   return useQuery({
     queryKey: ["icd10", "frequent"],
     queryFn: frequentIcd10,
+    enabled,
+    staleTime: 60_000,
+  });
+}
+
+// Medication autocomplete, 250 ms after the last key
+export function useMedicationSearch(text: string, enabled: boolean) {
+  const search = useDebouncedValue(text.trim(), 250);
+  return useQuery({
+    queryKey: ["medications", search],
+    queryFn: () => searchMedications(search),
+    enabled: enabled && search.length > 0,
+    staleTime: 5 * 60_000,
+    placeholderData: (previous) => previous,
+  });
+}
+
+// The doctor's most prescribed drugs (shown before anything is typed)
+export function useFrequentMedications(enabled: boolean) {
+  return useQuery({
+    queryKey: ["medications", "frequent"],
+    queryFn: frequentMedications,
     enabled,
     staleTime: 60_000,
   });
@@ -124,5 +151,21 @@ export function useEncounterActions() {
       removeDiagnosis(id, diagnosisId),
     onSuccess: store,
   });
-  return { start, update, close, vitals, addDx, updateDx, removeDx };
+  const addRx = useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & NewPrescription) =>
+      createPrescription(id, body),
+    onSuccess: (encounter) => {
+      store(encounter);
+      void queryClient.invalidateQueries({ queryKey: ["medications", "frequent"] });
+    },
+  });
+  const cancelRx = useMutation({
+    mutationFn: ({ id, prescriptionId }: { id: string; prescriptionId: string }) =>
+      cancelPrescription(id, prescriptionId),
+    onSuccess: (encounter) => {
+      store(encounter);
+      void queryClient.invalidateQueries({ queryKey: ["medications", "frequent"] });
+    },
+  });
+  return { start, update, close, vitals, addDx, updateDx, removeDx, addRx, cancelRx };
 }

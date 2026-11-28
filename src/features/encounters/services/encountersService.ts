@@ -30,6 +30,8 @@ export interface Encounter {
   vitals: VitalSigns[];
   // primary first, then in the order added
   diagnoses: Diagnosis[];
+  // newest first, cancelled ones too
+  prescriptions: Prescription[];
 }
 
 export const VITAL_KEYS = [
@@ -86,6 +88,111 @@ export interface Icd10Code {
   isActive: boolean;
   updatedAt: string | null;
   updatedByName: string | null;
+}
+
+export type MedicationForm =
+  | "TABLET"
+  | "CAPSULE"
+  | "SYRUP"
+  | "SUSPENSION"
+  | "SOLUTION"
+  | "POWDER"
+  | "INJECTION"
+  | "DROPS"
+  | "EYE_DROPS"
+  | "NASAL_SPRAY"
+  | "INHALER"
+  | "NEBULIZER"
+  | "CREAM"
+  | "OINTMENT"
+  | "GEL"
+  | "SUPPOSITORY";
+
+export const MEDICATION_ROUTES = [
+  "ORAL",
+  "IV",
+  "IM",
+  "SC",
+  "TOPICAL",
+  "INHALATION",
+  "OTHER",
+] as const;
+export type MedicationRoute = (typeof MEDICATION_ROUTES)[number];
+
+// A drug of the catalogue in one form; the defaults fill a new line
+export interface Medication {
+  id: string;
+  // international name ("Amoxicillin"), printed on the prescription
+  name: string;
+  nameAz: string | null;
+  nameRu: string | null;
+  brandNames: string[];
+  drugClass: string;
+  allergyGroups: string[];
+  form: MedicationForm;
+  defaultDosage: string | null;
+  defaultRoute: MedicationRoute;
+  // null = as needed
+  defaultTimesPerDay: number | null;
+  defaultDurationDays: number | null;
+  isActive: boolean;
+}
+
+export type PrescriptionStatus = "ACTIVE" | "COMPLETED" | "CANCELLED";
+
+export interface PrescriptionItem {
+  id: string;
+  // null = typed by hand
+  medicationId: string | null;
+  medicationName: string;
+  medicationNameAz: string | null;
+  medicationNameRu: string | null;
+  drugClass: string | null;
+  form: MedicationForm | null;
+  dosage: string;
+  frequency: string;
+  route: MedicationRoute;
+  durationDays: number;
+  instructions: string | null;
+}
+
+export interface Prescription {
+  id: string;
+  status: PrescriptionStatus;
+  notes: string | null;
+  // the doctor confirmed an allergy warning (audit)
+  allergyWarningAcknowledged: boolean;
+  doctorId: string;
+  doctorName: string;
+  createdAt: string;
+  cancelledAt: string | null;
+  items: PrescriptionItem[];
+}
+
+export interface NewPrescriptionItem {
+  medicationId?: string;
+  medicationName?: string;
+  dosage: string;
+  frequency: string;
+  route?: MedicationRoute;
+  durationDays: number;
+  instructions?: string | null;
+}
+
+export interface NewPrescription {
+  items: NewPrescriptionItem[];
+  notes?: string | null;
+  acknowledgeAllergyWarning?: boolean;
+}
+
+// 422 ALLERGY_WARNING details.matches
+export interface AllergyMatch {
+  medication: string;
+  allergen: string;
+  severity: "MILD" | "MODERATE" | "SEVERE";
+  reaction: string | null;
+  reason: "NAME" | "GROUP";
+  group: string | null;
 }
 
 // The doctor's notes; null clears a field
@@ -168,5 +275,39 @@ export async function searchIcd10(search: string): Promise<Icd10Code[]> {
 // What the signed-in doctor diagnosed most in the last year
 export async function frequentIcd10(): Promise<(Icd10Code & { uses: number })[]> {
   const { data } = await api.get<(Icd10Code & { uses: number })[]>("/icd10/frequent");
+  return data;
+}
+
+// Checked against the patient's drug allergies first: a match answers
+// 422 ALLERGY_WARNING {matches} until resent with acknowledgeAllergyWarning
+export async function createPrescription(
+  id: string,
+  body: NewPrescription,
+): Promise<Encounter> {
+  const { data } = await api.post<Encounter>(`/encounters/${id}/prescriptions`, body);
+  return data;
+}
+
+export async function cancelPrescription(
+  id: string,
+  prescriptionId: string,
+): Promise<Encounter> {
+  const { data } = await api.patch<Encounter>(
+    `/encounters/${id}/prescriptions/${prescriptionId}/cancel`,
+  );
+  return data;
+}
+
+// Any name, brand or a close spelling; active drugs only; top 20
+export async function searchMedications(search: string): Promise<Medication[]> {
+  const { data } = await api.get<Medication[]>("/medications", { params: { search } });
+  return data;
+}
+
+// What the signed-in doctor prescribed most in the last year
+export async function frequentMedications(): Promise<(Medication & { uses: number })[]> {
+  const { data } = await api.get<(Medication & { uses: number })[]>(
+    "/medications/frequent",
+  );
   return data;
 }
