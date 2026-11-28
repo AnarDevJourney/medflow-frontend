@@ -688,7 +688,9 @@
       "lab_order.cancelled": "Analiz sifarişi ləğv edildi",
       "service_catalog.created": "Xidmət əlavə edildi",
       "service_catalog.updated": "Qiymət siyahısı dəyişdi",
-      "invoice.created": "Faktura yaradıldı"
+      "invoice.created": "Faktura yaradıldı",
+      "invoice.issued": "Faktura təsdiqləndi",
+      "invoice.cancelled": "Faktura ləğv edildi"
     },
     "fields": {
       "firstName": "ad",
@@ -775,7 +777,9 @@
       "price": "Qiymət",
       "previousPrice": "Əvvəlki qiymət",
       "invoiceNumber": "Faktura",
-      "total": "Cəmi"
+      "total": "Cəmi",
+      "dueDate": "Son tarix",
+      "cancelReason": "Səbəb"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -902,7 +906,9 @@
       "deactivated": "{{actor}} {{code}} ({{name}}) xidmətini söndürdü"
     },
     "invoice": {
-      "created": "{{name}} ({{mrn}}) vizitinə {{number}} fakturası ({{total}} AZN) qaralama kimi yaradıldı"
+      "created": "{{name}} ({{mrn}}) vizitinə {{number}} fakturası ({{total}} AZN) qaralama kimi yaradıldı",
+      "issued": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasını ({{total}} AZN) təsdiqlədi, son tarix {{dueDate}}",
+      "cancelled": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasını ləğv etdi: {{reason}}"
     }
   },
   "permissionCatalog": {
@@ -2539,5 +2545,96 @@
     "emptyText": "İlk xidməti əlavə edin.",
     "missingTitle_one": "{{count}} şöbənin öz konsultasiya qiyməti yoxdur",
     "missingTitle_other": "{{count}} şöbənin öz konsultasiya qiyməti yoxdur"
+  },
+  "invoices": {
+    "title": "Hesab-fakturalar",
+    "subtitle": "Qaralamalar bağlanan vizitlərdən avtomatik yaranır. Yoxlayın, təsdiqləyin, ödənişi qəbul edin.",
+    "tabs": {
+      "all": "Hamısı",
+      "DRAFT": "Qaralamalar",
+      "UNPAID": "Ödəniləcək",
+      "OVERDUE": "Gecikən",
+      "PAID": "Ödənilib",
+      "CANCELLED": "Ləğv edilib"
+    },
+    "status": {
+      "DRAFT": "Qaralama",
+      "ISSUED": "Təsdiqlənib",
+      "PARTIALLY_PAID": "Qismən ödənilib",
+      "PAID": "Ödənilib",
+      "CANCELLED": "Ləğv edilib"
+    },
+    "overdue": "Gecikib",
+    "columns": {
+      "number": "Faktura",
+      "patient": "Pasiyent",
+      "visit": "Vizit",
+      "total": "Cəmi",
+      "balance": "Qalıq",
+      "status": "Status",
+      "dueDate": "Son tarix",
+      "createdAt": "Yaradılıb"
+    },
+    "search": "Nömrə, pasiyent və ya MRN",
+    "noMatchTitle": "Uyğun faktura yoxdur",
+    "noMatchText": "Başqa axtarış və ya dövr seçin.",
+    "empty": {
+      "all": "Hələ faktura yoxdur",
+      "DRAFT": "Yoxlanılacaq qaralama yoxdur",
+      "UNPAID": "Ödəniləcək faktura yoxdur",
+      "OVERDUE": "Gecikən faktura yoxdur",
+      "PAID": "Hələ ödənilmiş faktura yoxdur",
+      "CANCELLED": "Ləğv edilmiş faktura yoxdur"
+    },
+    "emptyText": "Həkimlər vizitləri bağladıqca fakturalar burada görünür.",
+    "drawerTitle": "Faktura",
+    "createdOn": "{{date}} yaradılıb",
+    "draftNote": "Qaralama — xidmətləri, sayları və ya endirimi dəyişin, sonra təsdiqləyin. Təsdiqdən sonra dəyişmək olmur.",
+    "sections": {
+      "patient": "Pasiyent",
+      "lines": "Xidmətlər",
+      "dates": "Tarixlər"
+    },
+    "fields": {
+      "patient": "Pasiyent",
+      "email": "E-poçt",
+      "visit": "Vizit",
+      "service": "Xidmət",
+      "quantity": "Say",
+      "unitPrice": "Qiymət",
+      "lineTotal": "Məbləğ",
+      "subtotal": "Aralıq cəm",
+      "discount": "Endirim",
+      "total": "Cəmi",
+      "paid": "Ödənilib",
+      "balance": "Qalıq",
+      "issuedAt": "Təsdiq",
+      "dueDate": "Son tarix"
+    },
+    "noLines": "Bu fakturada xidmət yoxdur.",
+    "addServicePlaceholder": "Qiymət siyahısından xidmət əlavə edin",
+    "addLine": "Əlavə et",
+    "removeLine": "Sətri sil",
+    "removeLineFor": "{{name}} sil",
+    "quantityFor": "{{name}} sayı",
+    "issue": "Fakturanı təsdiqlə",
+    "issueTitle": "{{number}} təsdiqlənsin?",
+    "issueText": "Cəmi {{total}}. Təsdiqdən sonra faktura dəyişmir və 14 gün ərzində ödənilməlidir.",
+    "issued": "{{number}} təsdiqləndi — son tarix {{date}}",
+    "cancel": "Fakturanı ləğv et",
+    "cancelTitle": "{{number}} ləğv edilsin?",
+    "cancelText": "Faktura siyahıda ləğv edilmiş kimi qalır. Səbəbi yazın — onunla birlikdə saxlanılır.",
+    "cancelReason": "Səbəb",
+    "cancelPlaceholder": "məs. vizit pulsuz idi, iki dəfə hesablanıb",
+    "cancelReasonRequired": "Səbəbi yazın (ən azı 3 simvol)",
+    "cancelledToast": "{{number}} ləğv edildi",
+    "cancelledOn": "{{date}} ləğv edilib",
+    "reasons": {
+      "DISCOUNT_TOO_HIGH": "Endirim aralıq cəmdən çox ola bilməz.",
+      "SERVICE_INACTIVE": "Bu xidmət qiymət siyahısında söndürülüb.",
+      "QUANTITY_TOO_HIGH": "Bir xidmətdən ən çox 99 ədəd.",
+      "NO_ITEMS": "Təsdiqdən əvvəl ən azı bir xidmət əlavə edin.",
+      "HAS_PAYMENTS": "Bu fakturada ödəniş var — ləğv edilə bilməz."
+    }
   }
 }

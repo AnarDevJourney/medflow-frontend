@@ -9,6 +9,10 @@ export function formatMoney(value: string | number, language: string) {
   return `${amount < 0 ? "−" : ""}${grouped}${comma ? "," : "."}${cents}\u00a0₼`;
 }
 
+// Decimal separator of number inputs in the viewer's language
+export const decimalSeparator = (language: string) =>
+  language.startsWith("az") || language.startsWith("ru") ? "," : ".";
+
 type Names = { name: string; nameAz: string | null; nameRu: string | null };
 
 // The service in the viewer's language (the English name otherwise)

@@ -153,6 +153,8 @@ export const EVENT_TYPES = [
   "service_catalog.created",
   "service_catalog.updated",
   "invoice.created",
+  "invoice.issued",
+  "invoice.cancelled",
 ];
 export const ENTITY_TYPES = [
   "USER",

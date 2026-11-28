@@ -688,7 +688,9 @@
       "lab_order.cancelled": "Lab order cancelled",
       "service_catalog.created": "Service added",
       "service_catalog.updated": "Price list changed",
-      "invoice.created": "Invoice drafted"
+      "invoice.created": "Invoice drafted",
+      "invoice.issued": "Invoice issued",
+      "invoice.cancelled": "Invoice cancelled"
     },
     "fields": {
       "firstName": "first name",
@@ -775,7 +777,9 @@
       "price": "Price",
       "previousPrice": "Previous price",
       "invoiceNumber": "Invoice",
-      "total": "Total"
+      "total": "Total",
+      "dueDate": "Due",
+      "cancelReason": "Reason"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -902,7 +906,9 @@
       "deactivated": "{{actor}} switched {{code}} ({{name}}) off in the price list"
     },
     "invoice": {
-      "created": "Invoice {{number}} ({{total}} AZN) was drafted for the visit of {{name}} ({{mrn}})"
+      "created": "Invoice {{number}} ({{total}} AZN) was drafted for the visit of {{name}} ({{mrn}})",
+      "issued": "{{actor}} issued invoice {{number}} ({{total}} AZN) to {{name}} ({{mrn}}), due {{dueDate}}",
+      "cancelled": "{{actor}} cancelled invoice {{number}} of {{name}} ({{mrn}}): {{reason}}"
     }
   },
   "permissionCatalog": {
@@ -2539,5 +2545,96 @@
     "emptyText": "Add the first service.",
     "missingTitle_one": "{{count}} department has no consultation price of its own",
     "missingTitle_other": "{{count}} departments have no consultation price of their own"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "subtitle": "Drafts are made automatically from closed visits. Check them, issue them, collect the payment.",
+    "tabs": {
+      "all": "All",
+      "DRAFT": "Drafts",
+      "UNPAID": "To collect",
+      "OVERDUE": "Overdue",
+      "PAID": "Paid",
+      "CANCELLED": "Cancelled"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "ISSUED": "Issued",
+      "PARTIALLY_PAID": "Partly paid",
+      "PAID": "Paid",
+      "CANCELLED": "Cancelled"
+    },
+    "overdue": "Overdue",
+    "columns": {
+      "number": "Invoice",
+      "patient": "Patient",
+      "visit": "Visit",
+      "total": "Total",
+      "balance": "To pay",
+      "status": "Status",
+      "dueDate": "Due",
+      "createdAt": "Created"
+    },
+    "search": "Number, patient or MRN",
+    "noMatchTitle": "No matching invoices",
+    "noMatchText": "Try another search or period.",
+    "empty": {
+      "all": "No invoices yet",
+      "DRAFT": "No drafts to check",
+      "UNPAID": "Nothing to collect",
+      "OVERDUE": "Nothing overdue",
+      "PAID": "No paid invoices yet",
+      "CANCELLED": "No cancelled invoices"
+    },
+    "emptyText": "Invoices appear here when doctors close visits.",
+    "drawerTitle": "Invoice",
+    "createdOn": "Created {{date}}",
+    "draftNote": "Draft — change lines, quantities or the discount, then issue it. After issuing it can’t be changed.",
+    "sections": {
+      "patient": "Patient",
+      "lines": "Services",
+      "dates": "Dates"
+    },
+    "fields": {
+      "patient": "Patient",
+      "email": "Email",
+      "visit": "Visit",
+      "service": "Service",
+      "quantity": "Qty",
+      "unitPrice": "Price",
+      "lineTotal": "Amount",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "To pay",
+      "issuedAt": "Issued",
+      "dueDate": "Due"
+    },
+    "noLines": "No services on this invoice.",
+    "addServicePlaceholder": "Add a service from the price list",
+    "addLine": "Add",
+    "removeLine": "Remove line",
+    "removeLineFor": "Remove {{name}}",
+    "quantityFor": "Quantity of {{name}}",
+    "issue": "Issue invoice",
+    "issueTitle": "Issue {{number}}?",
+    "issueText": "Total {{total}}. After issuing the invoice is frozen and has to be paid within 14 days.",
+    "issued": "{{number}} issued — due {{date}}",
+    "cancel": "Cancel invoice",
+    "cancelTitle": "Cancel {{number}}?",
+    "cancelText": "The invoice stays in the list as cancelled. Write why — it is kept with it.",
+    "cancelReason": "Reason",
+    "cancelPlaceholder": "e.g. visit was free of charge, billed twice",
+    "cancelReasonRequired": "Write the reason (at least 3 characters)",
+    "cancelledToast": "{{number}} cancelled",
+    "cancelledOn": "Cancelled {{date}}",
+    "reasons": {
+      "DISCOUNT_TOO_HIGH": "The discount can’t be more than the subtotal.",
+      "SERVICE_INACTIVE": "This service is switched off in the price list.",
+      "QUANTITY_TOO_HIGH": "At most 99 of one service.",
+      "NO_ITEMS": "Add at least one service before issuing.",
+      "HAS_PAYMENTS": "This invoice has payments — it can’t be cancelled."
+    }
   }
 }

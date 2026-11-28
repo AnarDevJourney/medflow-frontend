@@ -79,6 +79,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "service_catalog.created": { icon: <TagsOutlined />, tone: "primary" },
   "service_catalog.updated": { icon: <TagsOutlined />, tone: "warning" },
   "invoice.created": { icon: <FileTextOutlined />, tone: "primary" },
+  "invoice.issued": { icon: <FileTextOutlined />, tone: "success" },
+  "invoice.cancelled": { icon: <FileTextOutlined />, tone: "danger" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };

@@ -688,7 +688,9 @@
       "lab_order.cancelled": "Заказ анализа отменён",
       "service_catalog.created": "Услуга добавлена",
       "service_catalog.updated": "Прайс-лист изменён",
-      "invoice.created": "Счёт создан"
+      "invoice.created": "Счёт создан",
+      "invoice.issued": "Счёт выставлен",
+      "invoice.cancelled": "Счёт отменён"
     },
     "fields": {
       "firstName": "имя",
@@ -775,7 +777,9 @@
       "price": "Цена",
       "previousPrice": "Прежняя цена",
       "invoiceNumber": "Счёт",
-      "total": "Итого"
+      "total": "Итого",
+      "dueDate": "Срок",
+      "cancelReason": "Причина"
     },
     "via": {
       "RESET": "Сброс по ссылке из письма",
@@ -902,7 +906,9 @@
       "deactivated": "{{actor}} отключил(а) {{code}} ({{name}}) в прайс-листе"
     },
     "invoice": {
-      "created": "Для визита {{name}} ({{mrn}}) создан черновик счёта {{number}} ({{total}} AZN)"
+      "created": "Для визита {{name}} ({{mrn}}) создан черновик счёта {{number}} ({{total}} AZN)",
+      "issued": "{{actor}} выставил(а) счёт {{number}} ({{total}} AZN) пациенту {{name}} ({{mrn}}), срок {{dueDate}}",
+      "cancelled": "{{actor}} отменил(а) счёт {{number}} пациента {{name}} ({{mrn}}): {{reason}}"
     }
   },
   "permissionCatalog": {
@@ -2623,5 +2629,96 @@
     "missingTitle_few": "У {{count}} отделений нет своей цены консультации",
     "missingTitle_many": "У {{count}} отделений нет своей цены консультации",
     "missingTitle_other": "У {{count}} отделений нет своей цены консультации"
+  },
+  "invoices": {
+    "title": "Счета",
+    "subtitle": "Черновики создаются автоматически из завершённых визитов. Проверьте, выставьте, примите оплату.",
+    "tabs": {
+      "all": "Все",
+      "DRAFT": "Черновики",
+      "UNPAID": "К оплате",
+      "OVERDUE": "Просрочены",
+      "PAID": "Оплачены",
+      "CANCELLED": "Отменены"
+    },
+    "status": {
+      "DRAFT": "Черновик",
+      "ISSUED": "Выставлен",
+      "PARTIALLY_PAID": "Оплачен частично",
+      "PAID": "Оплачен",
+      "CANCELLED": "Отменён"
+    },
+    "overdue": "Просрочен",
+    "columns": {
+      "number": "Счёт",
+      "patient": "Пациент",
+      "visit": "Визит",
+      "total": "Итого",
+      "balance": "К оплате",
+      "status": "Статус",
+      "dueDate": "Срок",
+      "createdAt": "Создан"
+    },
+    "search": "Номер, пациент или мед. карта",
+    "noMatchTitle": "Нет подходящих счетов",
+    "noMatchText": "Измените поиск или период.",
+    "empty": {
+      "all": "Счетов пока нет",
+      "DRAFT": "Нет черновиков для проверки",
+      "UNPAID": "Нечего взыскивать",
+      "OVERDUE": "Просроченных нет",
+      "PAID": "Оплаченных счетов пока нет",
+      "CANCELLED": "Отменённых счетов нет"
+    },
+    "emptyText": "Счета появляются здесь, когда врачи завершают визиты.",
+    "drawerTitle": "Счёт",
+    "createdOn": "Создан {{date}}",
+    "draftNote": "Черновик — измените услуги, количество или скидку, затем выставьте счёт. После выставления изменить нельзя.",
+    "sections": {
+      "patient": "Пациент",
+      "lines": "Услуги",
+      "dates": "Даты"
+    },
+    "fields": {
+      "patient": "Пациент",
+      "email": "Эл. почта",
+      "visit": "Визит",
+      "service": "Услуга",
+      "quantity": "Кол-во",
+      "unitPrice": "Цена",
+      "lineTotal": "Сумма",
+      "subtotal": "Промежуточный итог",
+      "discount": "Скидка",
+      "total": "Итого",
+      "paid": "Оплачено",
+      "balance": "К оплате",
+      "issuedAt": "Выставлен",
+      "dueDate": "Срок оплаты"
+    },
+    "noLines": "В счёте нет услуг.",
+    "addServicePlaceholder": "Добавить услугу из прайс-листа",
+    "addLine": "Добавить",
+    "removeLine": "Удалить строку",
+    "removeLineFor": "Удалить {{name}}",
+    "quantityFor": "Количество {{name}}",
+    "issue": "Выставить счёт",
+    "issueTitle": "Выставить {{number}}?",
+    "issueText": "Итого {{total}}. После выставления счёт не меняется и должен быть оплачен в течение 14 дней.",
+    "issued": "{{number}} выставлен — срок {{date}}",
+    "cancel": "Отменить счёт",
+    "cancelTitle": "Отменить {{number}}?",
+    "cancelText": "Счёт останется в списке как отменённый. Укажите причину — она сохранится.",
+    "cancelReason": "Причина",
+    "cancelPlaceholder": "напр. визит бесплатный, выставлен дважды",
+    "cancelReasonRequired": "Укажите причину (минимум 3 символа)",
+    "cancelledToast": "{{number}} отменён",
+    "cancelledOn": "Отменён {{date}}",
+    "reasons": {
+      "DISCOUNT_TOO_HIGH": "Скидка не может быть больше промежуточного итога.",
+      "SERVICE_INACTIVE": "Эта услуга отключена в прайс-листе.",
+      "QUANTITY_TOO_HIGH": "Не более 99 единиц одной услуги.",
+      "NO_ITEMS": "Добавьте хотя бы одну услугу перед выставлением.",
+      "HAS_PAYMENTS": "По счёту есть оплаты — его нельзя отменить."
+    }
   }
 }

@@ -14,6 +14,7 @@ import {
   SERVICE_CODE,
   type CatalogService,
 } from "../services/billingService";
+import { decimalSeparator } from "../utils/money";
 import { CategoryTag } from "./CategoryTag";
 import styles from "./Billing.module.css";
 
@@ -51,7 +52,7 @@ export function ServiceModal({
   preset?: ServicePreset;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { message } = App.useApp();
   const errorMessage = useErrorMessage();
   const { create, update } = useCatalogActions();
@@ -192,6 +193,7 @@ export function ServiceModal({
                   step={0.5}
                   inputMode="decimal"
                   suffix="₼"
+                  decimalSeparator={decimalSeparator(i18n.language)}
                   autoFocus={editing}
                   className={styles.fullWidth}
                 />

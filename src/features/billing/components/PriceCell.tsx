@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { useCatalogActions } from "../hooks/useCatalog";
 import type { CatalogService } from "../services/billingService";
-import { formatMoney } from "../utils/money";
+import { decimalSeparator, formatMoney } from "../utils/money";
 import styles from "./Billing.module.css";
 
 // The price, editable in place (DOC 9.1 "editable table"): click → number
@@ -77,6 +77,7 @@ export function PriceCell({
         step={0.5}
         inputMode="decimal"
         suffix="₼"
+        decimalSeparator={decimalSeparator(i18n.language)}
         onChange={(v) => setValue(v)}
         onPressEnter={save}
         onBlur={save}
