@@ -1448,7 +1448,8 @@
     },
     "tabs": {
       "clinical": "Klinik xülasə",
-      "appointments": "Qəbullar"
+      "appointments": "Qəbullar",
+      "medical": "Tibbi tarixçə"
     }
   },
   "clinical": {
@@ -2367,6 +2368,83 @@
       "TSH": "TSH",
       "CRP": "C-reaktiv zülal",
       "UA": "Ümumi sidik analizi"
+    }
+  },
+  "records": {
+    "timeline": {
+      "title": "Vizitlər",
+      "none": "Hələ vizit yoxdur.",
+      "noDiagnosis": "Diaqnoz yoxdur",
+      "diagnoses_one": "{{count}} diaqnoz",
+      "diagnoses_other": "{{count}} diaqnoz",
+      "prescriptions_one": "{{count}} resept",
+      "prescriptions_other": "{{count}} resept",
+      "labs_one": "{{count}} analiz",
+      "labs_other": "{{count}} analiz",
+      "abnormal_one": "{{count}} normadan kənar",
+      "abnormal_other": "{{count}} normadan kənar"
+    },
+    "medications": {
+      "title": "Hazırda qəbul edir",
+      "none": "Davam edən resept yoxdur.",
+      "since": "{{date}} – {{end}} · {{doctor}}",
+      "daysLeft_one": "{{count}} gün qalıb",
+      "daysLeft_other": "{{count}} gün qalıb"
+    },
+    "vitals": {
+      "title": "Vital göstəricilərin dinamikası",
+      "none": "Hələ ölçmə yoxdur.",
+      "bp": "Arterial təzyiq",
+      "sysShort": "Yuxarı",
+      "diaShort": "Aşağı"
+    },
+    "labs": {
+      "title": "Analiz nəticələrinin dinamikası",
+      "none": "Hələ analiz yoxdur.",
+      "latest": "Son",
+      "change": "Dəyişmə",
+      "trend": "Dinamika",
+      "once": "bir dəfə ölçülüb",
+      "waiting": "Nəticə gözlənilir",
+      "measured_one": "{{count}} dəfə",
+      "measured_other": "{{count}} dəfə"
+    },
+    "previous": {
+      "title": "Əvvəlki vizitlər",
+      "none": "Bu ilk vizitdir.",
+      "all": "Hamısı"
+    },
+    "top": {
+      "title": "Ən çox qoyulan diaqnozlar",
+      "period": {
+        "30": "30 gün",
+        "90": "90 gün",
+        "365": "1 il"
+      },
+      "visits": "Vizitlər",
+      "diagnoses": "Qoyulan diaqnozlar",
+      "listTitle": "Top 10 ICD-10 kodu",
+      "emptyTitle": "Bu dövrdə diaqnoz yoxdur",
+      "emptyText": "Vizitlərin diaqnozları burada görünəcək."
+    },
+    "lab": {
+      "title": "Laboratoriya",
+      "openQueue": "Analiz növbəsini aç",
+      "open": "Açıq sifarişlər",
+      "openSub": "{{ordered}} nümunə · {{collected}} nəticə gözləyir · {{urgent}} təcili",
+      "today": "Bu günkü nəticələr",
+      "turnaround": "Nəticəyə orta vaxt",
+      "abnormal": "Normadan kənar",
+      "last30short": "son 30 gün",
+      "perDay": "Gündəlik nəticələr (14 gün)",
+      "hoursMinutes": "{{h}} saat {{m}} dəq",
+      "minutes": "{{m}} dəq",
+      "last30_one": "30 gündə {{count}} nəticə",
+      "last30_other": "30 gündə {{count}} nəticə",
+      "tooltipDone_one": "{{count}} nəticə",
+      "tooltipDone_other": "{{count}} nəticə",
+      "tooltipAbnormal_one": "{{count}} normadan kənar",
+      "tooltipAbnormal_other": "{{count}} normadan kənar"
     }
   }
 }

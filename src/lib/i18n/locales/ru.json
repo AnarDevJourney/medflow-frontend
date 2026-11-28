@@ -1470,7 +1470,8 @@
     },
     "tabs": {
       "clinical": "Клиническая сводка",
-      "appointments": "Приёмы"
+      "appointments": "Приёмы",
+      "medical": "История болезни"
     }
   },
   "clinical": {
@@ -2431,6 +2432,101 @@
       "TSH": "ТТГ",
       "CRP": "С-реактивный белок",
       "UA": "Общий анализ мочи"
+    }
+  },
+  "records": {
+    "timeline": {
+      "title": "Визиты",
+      "none": "Визитов пока нет.",
+      "noDiagnosis": "Без диагноза",
+      "diagnoses_one": "{{count}} диагноз",
+      "diagnoses_few": "{{count}} диагноза",
+      "diagnoses_many": "{{count}} диагнозов",
+      "diagnoses_other": "{{count}} диагноза",
+      "prescriptions_one": "{{count}} рецепт",
+      "prescriptions_few": "{{count}} рецепта",
+      "prescriptions_many": "{{count}} рецептов",
+      "prescriptions_other": "{{count}} рецепта",
+      "labs_one": "{{count}} анализ",
+      "labs_few": "{{count}} анализа",
+      "labs_many": "{{count}} анализов",
+      "labs_other": "{{count}} анализа",
+      "abnormal_one": "{{count}} вне нормы",
+      "abnormal_few": "{{count}} вне нормы",
+      "abnormal_many": "{{count}} вне нормы",
+      "abnormal_other": "{{count}} вне нормы"
+    },
+    "medications": {
+      "title": "Принимает сейчас",
+      "none": "Действующих рецептов нет.",
+      "since": "{{date}} – {{end}} · {{doctor}}",
+      "daysLeft_one": "остался {{count}} день",
+      "daysLeft_few": "осталось {{count}} дня",
+      "daysLeft_many": "осталось {{count}} дней",
+      "daysLeft_other": "осталось {{count}} дня"
+    },
+    "vitals": {
+      "title": "Динамика показателей",
+      "none": "Измерений пока нет.",
+      "bp": "Артериальное давление",
+      "sysShort": "Сист.",
+      "diaShort": "Диаст."
+    },
+    "labs": {
+      "title": "Динамика анализов",
+      "none": "Анализов пока нет.",
+      "latest": "Последний",
+      "change": "Изменение",
+      "trend": "Динамика",
+      "once": "одно измерение",
+      "waiting": "Ожидают результата",
+      "measured_one": "{{count}} раз",
+      "measured_few": "{{count}} раза",
+      "measured_many": "{{count}} раз",
+      "measured_other": "{{count}} раза"
+    },
+    "previous": {
+      "title": "Предыдущие визиты",
+      "none": "Это первый визит.",
+      "all": "Все"
+    },
+    "top": {
+      "title": "Частые диагнозы",
+      "period": {
+        "30": "30 дней",
+        "90": "90 дней",
+        "365": "1 год"
+      },
+      "visits": "Визиты",
+      "diagnoses": "Поставлено диагнозов",
+      "listTitle": "Топ-10 кодов МКБ-10",
+      "emptyTitle": "За период диагнозов нет",
+      "emptyText": "Здесь появятся диагнозы визитов."
+    },
+    "lab": {
+      "title": "Лаборатория",
+      "openQueue": "Открыть очередь",
+      "open": "Открытые заказы",
+      "openSub": "{{ordered}} ждут забора · {{collected}} — результата · {{urgent}} срочных",
+      "today": "Результаты сегодня",
+      "turnaround": "Среднее время до результата",
+      "abnormal": "Вне нормы",
+      "last30short": "за 30 дней",
+      "perDay": "Результаты по дням (14 дней)",
+      "hoursMinutes": "{{h}} ч {{m}} мин",
+      "minutes": "{{m}} мин",
+      "last30_one": "{{count}} результат за 30 дней",
+      "last30_few": "{{count}} результата за 30 дней",
+      "last30_many": "{{count}} результатов за 30 дней",
+      "last30_other": "{{count}} результата за 30 дней",
+      "tooltipDone_one": "{{count}} результат",
+      "tooltipDone_few": "{{count}} результата",
+      "tooltipDone_many": "{{count}} результатов",
+      "tooltipDone_other": "{{count}} результата",
+      "tooltipAbnormal_one": "{{count}} вне нормы",
+      "tooltipAbnormal_few": "{{count}} вне нормы",
+      "tooltipAbnormal_many": "{{count}} вне нормы",
+      "tooltipAbnormal_other": "{{count}} вне нормы"
     }
   }
 }

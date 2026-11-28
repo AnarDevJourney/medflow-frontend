@@ -1,0 +1,461 @@
+/* Two-series trend colors, validated with the dataviz validator on both
+   surfaces (light #fcfcfb-ish card, dark #111c1f) */
+.tab,
+.trend,
+.labs {
+  --trend-1: #2a78d6;
+  --trend-2: #eb6834;
+}
+
+:global(html[data-theme="dark"]) .tab,
+:global(html[data-theme="dark"]) .trend,
+:global(html[data-theme="dark"]) .labs {
+  --trend-1: #3987e5;
+  --trend-2: #d95926;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tabTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .tabTop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.count {
+  margin-left: var(--space-2);
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-hover);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.subheading {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.code {
+  flex-shrink: 0;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-hover);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.chip,
+.chipDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-hover);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.chipDanger {
+  background: color-mix(in srgb, var(--color-error) 12%, var(--color-card));
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+/* ─── Visits ────────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visit + .visit {
+  border-top: 1px solid var(--color-border);
+}
+
+.visitLink {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  transition: background var(--motion-fast) var(--ease-out);
+}
+
+.visitLink:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.visitLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.visitDate {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 96px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline[data-compact] .visitDate {
+  width: 84px;
+}
+
+.visitDay {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.visitTime {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.visitBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.visitDx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.visitDxName {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.timeline[data-compact] .visitDxName {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.visitComplaint {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.visitChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.visitArrow {
+  align-self: center;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* ─── Medications ───────────────────────────────────────── */
+.meds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.med + .med {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.medHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.medName {
+  font-weight: 600;
+}
+
+.medLeft {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.medLeft[data-soon] {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.medHow {
+  font-size: var(--font-size-sm);
+}
+
+.medMeta {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* ─── Trend charts ──────────────────────────────────────── */
+.trendGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.trendHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.trendTitle {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.trendLatest {
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.trendUnit {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  list-style: none;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.tooltip {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
+  font-size: var(--font-size-sm);
+}
+
+.tooltipLabel {
+  margin-bottom: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tooltipValue {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ─── Lab results ───────────────────────────────────────── */
+.labs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.labTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.labTable th,
+.labTable td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.labTable .num {
+  text-align: right;
+}
+
+.labTable thead th {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.labTable tbody th {
+  font-weight: 400;
+}
+
+.labTable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.labName {
+  margin-right: var(--space-2);
+  font-weight: 500;
+}
+
+.labCode,
+.labUnit,
+.labDelta {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.labWhen {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.labValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.labTable tr[data-flag] .labValue {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.sparkCell {
+  width: 140px;
+}
+
+.reports {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-sm);
+  list-style: none;
+}
+
+.reports li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.reportHead {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.waiting ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  font-size: var(--font-size-sm);
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .sparkCell {
+    display: none;
+  }
+}

@@ -32,6 +32,7 @@ import { AllergyBanner } from "../components/clinical/AllergyBanner";
 import { BookAppointmentModal } from "@features/appointments/components/BookAppointmentModal";
 import { PatientAppointmentsTab } from "@features/appointments/components/PatientAppointmentsTab";
 import { useAppointments } from "@features/appointments/hooks/useAppointments";
+import { MedicalHistoryTab } from "@features/records/components/MedicalHistoryTab";
 import { ClinicalTab } from "../components/clinical/ClinicalTab";
 import { PatientHero } from "../components/detail/PatientHero";
 import { PatientOverview } from "../components/detail/PatientOverview";
@@ -41,7 +42,7 @@ import { useConfirmPatientAction } from "../hooks/useConfirmPatientAction";
 import { usePatient } from "../hooks/usePatients";
 import { ageOf, bloodTypeLabel } from "../utils/patient";
 
-type TabKey = "overview" | "clinical" | "appointments" | "history";
+type TabKey = "overview" | "clinical" | "medical" | "appointments" | "history";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -66,6 +67,7 @@ export function PatientDetailPage() {
   const canChangeStatus = can("patients.deactivate");
   const showHistory = can("history.patient_read");
   const showClinical = can("patients.clinical_read");
+  const showMedical = can("records.read");
   const showAppointments = can("appointments.read");
   const canBook = can("appointments.book") && can("appointments.availability");
   const [booking, setBooking] = useState(false);
@@ -205,6 +207,15 @@ export function PatientDetailPage() {
                 canManage={can("patients.clinical_manage")}
               />
             ),
+          },
+        ]
+      : []),
+    ...(showMedical
+      ? [
+          {
+            key: "medical",
+            label: t("patientDetail.tabs.medical"),
+            children: <MedicalHistoryTab patientId={patient.id} />,
           },
         ]
       : []),

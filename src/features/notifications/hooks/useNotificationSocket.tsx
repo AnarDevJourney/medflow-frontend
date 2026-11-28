@@ -81,9 +81,10 @@ export function useNotificationSocket() {
     socket.on("appointments:changed", () => {
       void queryClient.invalidateQueries({ queryKey: ["appointments"] });
     });
-    // A lab order changed: open lab queues refetch
+    // A lab order changed: open lab queues and lab statistics refetch
     socket.on("lab-queue:updated", () => {
       void queryClient.invalidateQueries({ queryKey: ["lab", "queue"] });
+      void queryClient.invalidateQueries({ queryKey: ["lab", "stats"] });
     });
     socket.on("notification:count", ({ count }: { count: number }) =>
       dispatch(setUnreadCount(count)),

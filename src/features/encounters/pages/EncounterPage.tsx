@@ -32,6 +32,7 @@ import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { formatDateTime, toClinicTime } from "@lib/dayjs";
 import { ConditionStatus } from "@models/enums";
+import { PreviousVisitsCard } from "@features/records/components/PreviousVisitsCard";
 import { PATHS, patientPath } from "@router/paths";
 import { CloseVisitModal } from "../components/CloseVisitModal";
 import { DiagnosesCard } from "../components/DiagnosesCard";
@@ -356,6 +357,12 @@ export function EncounterPage() {
         </div>
 
         <aside className={styles.side}>
+          {can("records.read") && (
+            <PreviousVisitsCard
+              patientId={encounter.patientId}
+              encounterId={encounter.id}
+            />
+          )}
           {appointment && (
             <InfoCard icon={<FileTextOutlined />} title={t("encounters.reason.title")}>
               {appointment.reason ? (

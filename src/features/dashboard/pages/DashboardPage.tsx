@@ -7,6 +7,8 @@ import { AppointmentStatsCard } from "@features/appointments/components/stats/Ap
 import { DoctorStatsCard } from "@features/appointments/components/stats/DoctorStatsCard";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
 import { PatientStatsCard } from "@features/patients/components/stats/PatientStatsCard";
+import { LabStatsCard } from "@features/records/components/LabStatsCard";
+import { TopDiagnosesCard } from "@features/records/components/TopDiagnosesCard";
 import { useCan } from "@features/permissions/hooks/usePermissions";
 import { toClinicTime } from "@lib/dayjs";
 import styles from "./DashboardPage.module.css";
@@ -45,6 +47,8 @@ export function DashboardPage() {
       {can("appointments.stats_own") && <DoctorStatsCard />}
       {can("appointments.stats") && <AppointmentStatsCard />}
       {can("patients.stats") && <PatientStatsCard />}
+      {can("records.stats") && <TopDiagnosesCard />}
+      {can("lab.stats") && <LabStatsCard />}
 
       <section>
         <h2 className={styles.heading}>{t("dashboard.quickAccess")}</h2>

@@ -31,7 +31,7 @@ export function LabResultTable({ order }: { order: LabOrder }) {
                   <span className={styles.paramName}>
                     {parameterName(r, i18n.language)}
                   </span>
-                  {parameterName(r, i18n.language) !== r.parameterCode && (
+                  {parameterName(r, i18n.language).toUpperCase() !== r.parameterCode && (
                     <span className={styles.paramCode}>{r.parameterCode}</span>
                   )}
                 </th>

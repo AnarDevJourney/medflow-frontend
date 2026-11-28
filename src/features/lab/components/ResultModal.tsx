@@ -130,7 +130,7 @@ export function ResultModal({
                     <span className={styles.paramName}>
                       {parameterName(p, i18n.language)}
                     </span>
-                    {parameterName(p, i18n.language) !== p.code && (
+                    {parameterName(p, i18n.language).toUpperCase() !== p.code && (
                       <span className={styles.paramCode}>{p.code}</span>
                     )}
                   </label>
