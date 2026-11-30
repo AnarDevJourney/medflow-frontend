@@ -61,6 +61,8 @@ export interface LabOrder {
   sampleCollectedAt: string | null;
   sampleCollectedByName: string | null;
   resultSummary: string | null;
+  // file-service id of the analyser report (PDF / image)
+  resultFileId: string | null;
   isAbnormal: boolean | null;
   completedAt: string | null;
   completedByName: string | null;
@@ -80,6 +82,7 @@ export interface LabResultInput {
   values?: { parameterCode: string; value: number }[];
   resultSummary?: string | null;
   isAbnormal?: boolean;
+  resultFileId?: string;
 }
 
 export async function listLabTests(): Promise<LabTest[]> {
@@ -103,6 +106,17 @@ export async function collectSample(id: string): Promise<LabOrder> {
 
 export async function enterResult(id: string, body: LabResultInput): Promise<LabOrder> {
   const { data } = await api.patch<LabOrder>(`/lab-orders/${id}/result`, body);
+  return data;
+}
+
+// Attach / replace / remove (null) the report of a COMPLETED order
+export async function setResultFile(
+  id: string,
+  resultFileId: string | null,
+): Promise<LabOrder> {
+  const { data } = await api.patch<LabOrder>(`/lab-orders/${id}/result-file`, {
+    resultFileId,
+  });
   return data;
 }
 

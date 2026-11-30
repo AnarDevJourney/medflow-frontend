@@ -1,8 +1,24 @@
-import { FileImageOutlined, FileOutlined, FilePdfOutlined } from "@ant-design/icons";
+import {
+  FileExcelOutlined,
+  FileImageOutlined,
+  FileOutlined,
+  FilePdfOutlined,
+  FileWordOutlined,
+} from "@ant-design/icons";
 import { kindOf } from "../utils/fileRules";
 import styles from "./Files.module.css";
 
-// Small tinted tile for a file type: PDF red, images teal, the rest grey
+const ICONS = {
+  pdf: FilePdfOutlined,
+  image: FileImageOutlined,
+  photo: FileImageOutlined,
+  word: FileWordOutlined,
+  excel: FileExcelOutlined,
+  other: FileOutlined,
+};
+
+// Small tinted tile for a file type: PDF red, images teal, Word blue,
+// Excel green, the rest grey
 export function FileTypeIcon({
   mimeType,
   size = "md",
@@ -11,15 +27,14 @@ export function FileTypeIcon({
   size?: "sm" | "md";
 }) {
   const kind = kindOf(mimeType);
-  const Icon =
-    kind === "pdf"
-      ? FilePdfOutlined
-      : kind === "image"
-        ? FileImageOutlined
-        : FileOutlined;
+  const Icon = ICONS[kind];
   return (
     <span
-      className={[styles.typeIcon, styles[kind], size === "sm" && styles.typeIconSm]
+      className={[
+        styles.typeIcon,
+        styles[kind === "photo" ? "image" : kind],
+        size === "sm" && styles.typeIconSm,
+      ]
         .filter(Boolean)
         .join(" ")}
       aria-hidden="true"

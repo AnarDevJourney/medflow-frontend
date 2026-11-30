@@ -39,7 +39,7 @@ export async function logout(): Promise<void> {
 }
 
 export async function updateProfile(
-  change: Partial<Pick<CurrentUser, "firstName" | "lastName">>,
+  change: Partial<Pick<CurrentUser, "firstName" | "lastName" | "avatarFileId">>,
 ): Promise<CurrentUser> {
   const { data } = await api.patch<CurrentUser>("/auth/me", change);
   return data;

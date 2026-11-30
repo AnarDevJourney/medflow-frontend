@@ -77,7 +77,12 @@ export function StaffHero({
       <div className={styles.heroBand} aria-hidden="true" />
       <div className={styles.heroBody}>
         <div className={styles.heroAvatar}>
-          <UserAvatar firstName={staff.firstName} lastName={staff.lastName} size={88} />
+          <UserAvatar
+            firstName={staff.firstName}
+            lastName={staff.lastName}
+            fileId={staff.avatarFileId}
+            size={88}
+          />
         </div>
         <div className={styles.heroText}>
           <h1 className={styles.heroName}>

@@ -25,6 +25,12 @@ export interface FileListProps {
   emptyDescription?: string;
   // e.g. an upload button in the empty state
   emptyAction?: React.ReactNode;
+  // grid of cards (pages) or one column (side panels)
+  layout?: "grid" | "list";
+  // tag lab-result files in a mixed list
+  showCategory?: boolean;
+  // smaller empty state (side panels)
+  compactEmpty?: boolean;
 }
 
 // Files of one owner as cards: thumbnail, name, size · who · when, and
@@ -35,6 +41,9 @@ export function FileList({
   emptyTitle,
   emptyDescription,
   emptyAction,
+  layout = "grid",
+  showCategory,
+  compactEmpty,
 }: FileListProps) {
   const { t, i18n } = useTranslation();
   const { modal, message } = App.useApp();
@@ -72,8 +81,8 @@ export function FileList({
 
   if (files.isPending) {
     return (
-      <div className={styles.grid}>
-        {Array.from({ length: 3 }, (_, i) => (
+      <div className={layout === "list" ? styles.list : styles.grid}>
+        {Array.from({ length: layout === "list" ? 2 : 3 }, (_, i) => (
           <div key={i} className={styles.card}>
             <Skeleton.Node active className={styles.thumbSkeleton} />
             <Skeleton
@@ -100,6 +109,7 @@ export function FileList({
   if (items.length === 0) {
     return (
       <EmptyState
+        compact={compactEmpty}
         icon={<PaperClipOutlined />}
         title={emptyTitle ?? t("files.list.empty")}
         description={emptyDescription}
@@ -112,7 +122,10 @@ export function FileList({
 
   return (
     <>
-      <ul className={styles.grid} aria-label={t("files.list.label")}>
+      <ul
+        className={layout === "list" ? styles.list : styles.grid}
+        aria-label={t("files.list.label")}
+      >
         {items.map((file, index) => (
           <li key={file.id} className={styles.card}>
             <button
@@ -123,8 +136,15 @@ export function FileList({
             >
               <FileThumb file={file} />
               <span className={styles.cardText}>
-                <span className={styles.fileName} title={file.originalName}>
-                  {file.originalName}
+                <span className={styles.cardTitle}>
+                  <span className={styles.fileName} title={file.originalName}>
+                    {file.originalName}
+                  </span>
+                  {showCategory && file.category === "LAB_RESULT" && (
+                    <span className={styles.categoryTag}>
+                      {t("files.categories.short.LAB_RESULT")}
+                    </span>
+                  )}
                 </span>
                 {file.description && (
                   <span className={styles.cardDescription} title={file.description}>

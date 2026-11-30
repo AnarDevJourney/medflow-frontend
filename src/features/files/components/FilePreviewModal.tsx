@@ -18,7 +18,13 @@ import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { useLastDefined } from "@hooks/useLastDefined";
 import { useFileBlob } from "../hooks/useFileBlob";
 import type { FileItem } from "../services/filesService";
-import { formatBytes, kindOf } from "../utils/fileRules";
+import {
+  extensionOf,
+  fileTypeLabel,
+  formatBytes,
+  isPreviewable,
+  kindOf,
+} from "../utils/fileRules";
 import { FileTypeIcon } from "./FileTypeIcon";
 import styles from "./FilePreview.module.css";
 
@@ -53,8 +59,10 @@ export function FilePreviewModal({
   const current = open ? files[index] : undefined;
   const file = useLastDefined(current);
   const [attempt, setAttempt] = useState(0);
+  // HEIC, TIFF, DOCX, XLSX: browsers cannot show them — nothing is fetched
+  const previewable = file ? isPreviewable(file.mimeType) : false;
   const blob = useFileBlob(
-    open && file ? file.id : null,
+    open && file && previewable ? file.id : null,
     attempt,
     file && kindOf(file.mimeType) === "pdf" ? "url" : "blob",
   );
@@ -244,7 +252,32 @@ export function FilePreviewModal({
               </>
             )}
 
-            {(blob.status === "loading" || blob.status === "idle") && (
+            {!previewable && (
+              <div className={styles.unsupported}>
+                <FileTypeIcon mimeType={file.mimeType} />
+                <span className={styles.unsupportedTitle}>
+                  {t("files.preview.unsupported", {
+                    type:
+                      extensionOf(file.originalName).toUpperCase() ||
+                      fileTypeLabel(file.mimeType),
+                  })}
+                </span>
+                <span className={styles.unsupportedText}>
+                  {t(
+                    `files.preview.unsupportedHint.${kind === "photo" ? "photo" : "office"}`,
+                  )}
+                </span>
+                <Button
+                  type="primary"
+                  icon={<DownloadOutlined />}
+                  onClick={() => onDownload(file)}
+                >
+                  {t("files.actions.download")}
+                </Button>
+              </div>
+            )}
+
+            {previewable && (blob.status === "loading" || blob.status === "idle") && (
               <div className={styles.loading}>
                 {blob.status === "loading" && blob.progress !== null ? (
                   <Progress type="circle" size={64} percent={blob.progress} />

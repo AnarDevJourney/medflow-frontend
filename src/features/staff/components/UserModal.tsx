@@ -102,7 +102,12 @@ export function UserModal({
       {user && (
         <>
           <div className={styles.head}>
-            <UserAvatar firstName={user.firstName} lastName={user.lastName} size={56} />
+            <UserAvatar
+              firstName={user.firstName}
+              lastName={user.lastName}
+              fileId={user.avatarFileId}
+              size={56}
+            />
             <div className={styles.headText}>
               <span className={styles.headName}>
                 {user.firstName} {user.lastName}

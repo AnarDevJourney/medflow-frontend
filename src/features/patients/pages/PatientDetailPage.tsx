@@ -33,6 +33,7 @@ import { BookAppointmentModal } from "@features/appointments/components/BookAppo
 import { PatientAppointmentsTab } from "@features/appointments/components/PatientAppointmentsTab";
 import { useAppointments } from "@features/appointments/hooks/useAppointments";
 import { PatientInvoicesTab } from "@features/billing/components/PatientInvoicesTab";
+import { PatientDocumentsTab } from "@features/files";
 import { MedicalHistoryTab } from "@features/records/components/MedicalHistoryTab";
 import { ClinicalTab } from "../components/clinical/ClinicalTab";
 import { PatientHero } from "../components/detail/PatientHero";
@@ -44,14 +45,19 @@ import { usePatient } from "../hooks/usePatients";
 import { ageOf, bloodTypeLabel } from "../utils/patient";
 
 type TabKey =
-  "overview" | "clinical" | "medical" | "appointments" | "invoices" | "history";
+  | "overview"
+  | "clinical"
+  | "medical"
+  | "appointments"
+  | "documents"
+  | "invoices"
+  | "history";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // /patients/:id — everything about one patient. Today: demographics, the
 // clinical summary (allergy banner + allergies / conditions tab, clinical
-// readers only) and the history; later phases add appointments, visits, lab results, documents and
-// invoices as tabs. The open tab lives in ?tab= so links and reloads keep it.
+// readers only) and the history; appointments, medical history, documents (files) and invoices are tabs too. The open tab lives in ?tab= so links and reloads keep it.
 export function PatientDetailPage() {
   const { t } = useTranslation();
   const errorMessage = useErrorMessage();
@@ -71,6 +77,7 @@ export function PatientDetailPage() {
   const showClinical = can("patients.clinical_read");
   const showMedical = can("records.read");
   const showInvoices = can("invoices.read");
+  const showDocuments = can(["files.patient_documents", "files.lab_results"]);
   const showAppointments = can("appointments.read");
   const canBook = can("appointments.book") && can("appointments.availability");
   const [booking, setBooking] = useState(false);
@@ -231,6 +238,20 @@ export function PatientDetailPage() {
               <PatientAppointmentsTab
                 patientId={patient.id}
                 onBook={canBook && patient.isActive ? () => setBooking(true) : undefined}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...(showDocuments
+      ? [
+          {
+            key: "documents",
+            label: t("patientDetail.tabs.documents"),
+            children: (
+              <PatientDocumentsTab
+                patientId={patient.id}
+                patientActive={patient.isActive}
               />
             ),
           },

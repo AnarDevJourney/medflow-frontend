@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { encountersKey } from "@features/encounters/hooks/useEncounters";
 import {
   cancelLabOrder,
+  setResultFile,
   collectSample,
   enterResult,
   getLabQueue,
@@ -43,5 +44,10 @@ export function useLabActions() {
     onSuccess: refresh,
   });
   const cancel = useMutation({ mutationFn: cancelLabOrder, onSuccess: refresh });
-  return { collect, result, cancel };
+  const resultFile = useMutation({
+    mutationFn: ({ id, fileId }: { id: string; fileId: string | null }) =>
+      setResultFile(id, fileId),
+    onSuccess: refresh,
+  });
+  return { collect, result, cancel, resultFile };
 }

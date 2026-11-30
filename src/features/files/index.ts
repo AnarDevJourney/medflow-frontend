@@ -5,7 +5,17 @@ export { FileList, type FileListProps } from "./components/FileList";
 export { FilePreviewModal } from "./components/FilePreviewModal";
 export { FileThumb } from "./components/FileThumb";
 export { FileTypeIcon } from "./components/FileTypeIcon";
-export { useFiles, useDeleteFile, useDownloadFile, filesKey } from "./hooks/useFiles";
+export { AttachedFile } from "./components/AttachedFile";
+export { UploadFilesModal } from "./components/UploadFilesModal";
+export { PatientDocumentsTab } from "./components/PatientDocumentsTab";
+export { PatientFilesCard } from "./components/PatientFilesCard";
+export {
+  useFile,
+  useFiles,
+  useDeleteFile,
+  useDownloadFile,
+  filesKey,
+} from "./hooks/useFiles";
 export { useFileUpload } from "./hooks/useFileUpload";
 export * from "./services/filesService";
 export { formatBytes, CATEGORY_RULES as FILE_RULES } from "./utils/fileRules";

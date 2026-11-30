@@ -447,7 +447,16 @@
     "workTitle": "İş profili",
     "workText": "Həmkarlarınız sizi əməkdaşlar siyahısında belə görür.",
     "workSetByAdmin": "Şöbə, vəzifə və lisenziyanı administrator təyin edir.",
-    "bioHint": "Həmkarlarınız üçün bir neçə söz: təcrübə, dillər, maraqlar."
+    "bioHint": "Həmkarlarınız üçün bir neçə söz: təcrübə, dillər, maraqlar.",
+    "photo": {
+      "add": "Şəkil əlavə et",
+      "change": "Şəkli dəyiş",
+      "remove": "Şəkli sil",
+      "removeTitle": "Şəkliniz silinsin?",
+      "saved": "Şəkil yeniləndi",
+      "removed": "Şəkil silindi",
+      "hint": "JPG, PNG və ya WEBP, {{max}}-a qədər. Həmkarlarınız onu adınızın yanında görür."
+    }
   },
   "staff": {
     "accountSection": "Hesab",
@@ -1512,7 +1521,8 @@
       "clinical": "Klinik xülasə",
       "appointments": "Qəbullar",
       "medical": "Tibbi tarixçə",
-      "invoices": "Fakturalar"
+      "invoices": "Fakturalar",
+      "documents": "Sənədlər"
     }
   },
   "clinical": {
@@ -2431,6 +2441,13 @@
       "TSH": "TSH",
       "CRP": "C-reaktiv zülal",
       "UA": "Ümumi sidik analizi"
+    },
+    "report": {
+      "title": "Analizator hesabatı",
+      "drop": "Analizatorun PDF-ini və ya şəklini bura sürükləyin və ya klikləyin",
+      "attached": "Hesabat əlavə olundu",
+      "removed": "Hesabat çıxarıldı",
+      "listTitle": "Analizator hesabatları"
     }
   },
   "records": {
@@ -2720,7 +2737,10 @@
     "categories": {
       "PATIENT_DOCUMENT": "Pasiyent sənədi",
       "LAB_RESULT": "Analiz nəticəsi faylı",
-      "AVATAR": "Profil şəkli"
+      "AVATAR": "Profil şəkli",
+      "short": {
+        "LAB_RESULT": "Analiz"
+      }
     },
     "uploader": {
       "title": "Faylları bura sürükləyin və ya seçmək üçün klikləyin",
@@ -2787,7 +2807,12 @@
       "previous": "Əvvəlki fayl",
       "next": "Növbəti fayl",
       "loading": "Fayl açılır…",
-      "error": "Fayl açılmadı"
+      "error": "Fayl açılmadı",
+      "unsupported": "Brauzer {{type}} faylını göstərə bilmir",
+      "unsupportedHint": {
+        "photo": "Endirin — telefon və ya kompüterdəki şəkil proqramı onu açır.",
+        "office": "Endirin və Word / Excel-də (və ya uyğun proqramda) açın."
+      }
     },
     "dev": {
       "title": "Fayllar — sınaq səhifəsi",
@@ -2802,6 +2827,40 @@
       "uploadTitle": "Yükləmə",
       "filesTitle": "Yüklənmiş fayllar",
       "noPatient": "Əvvəlcə pasiyent seçin"
+    },
+    "attached": {
+      "unavailable": "Fayl əlçatan deyil",
+      "remove": "Çıxar"
+    },
+    "upload": {
+      "note": "Təsvir",
+      "optional": "(istəyə bağlı)",
+      "notePlaceholder": "məs. X klinikasından göndəriş məktubu",
+      "done": "Hazırdır",
+      "waiting": "Yüklənir…"
+    },
+    "patientTab": {
+      "upload": "Sənəd yüklə",
+      "all": "Hamısı",
+      "documents": "Sənədlər",
+      "labResults": "Analiz hesabatları",
+      "search": "Ad və ya təsvirə görə axtarın",
+      "noMatch": "Axtarışa uyğun heç nə tapılmadı",
+      "empty": {
+        "all": "Hələ sənəd yoxdur",
+        "PATIENT_DOCUMENT": "Hələ sənəd yoxdur",
+        "LAB_RESULT": "Hələ analiz hesabatı faylı yoxdur"
+      },
+      "emptyText": "Göndəriş məktubları, kənar analiz nəticələri, skanlar — yükləyin ki, pasiyenti müalicə edən hər kəs aça bilsin.",
+      "emptyLabText": "Laboratoriyanın əlavə etdiyi analizator hesabatları burada görünür.",
+      "uploadTitle": "Sənəd yüklə",
+      "uploadText": "PDF, şəkil, Word və ya Excel faylı. Pasiyentin qeydinə əlavə olunur."
+    },
+    "card": {
+      "title": "Sənədlər",
+      "add": "Sənəd yüklə",
+      "all": "Hamısı ({{count}})",
+      "empty": "Sənəd yoxdur"
     }
   }
 }

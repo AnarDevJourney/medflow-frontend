@@ -131,7 +131,12 @@ export function StaffPage() {
         sortable: true,
         render: (_, s) => (
           <span className={styles.person}>
-            <UserAvatar firstName={s.firstName} lastName={s.lastName} size={28} />
+            <UserAvatar
+              firstName={s.firstName}
+              lastName={s.lastName}
+              fileId={s.avatarFileId}
+              size={28}
+            />
             <span className={styles.personText}>
               <span className={styles.personName}>
                 {s.firstName} {s.lastName}

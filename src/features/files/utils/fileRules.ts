@@ -4,12 +4,34 @@ const MB = 1024 * 1024;
 
 // Same rules as file-service (file-rules.ts): checked here first for a
 // quick answer, the server decides anyway (and reads the real type).
+export const DOCX_MIME =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+export const XLSX_MIME =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
 export const MIME_EXTENSIONS: Record<string, readonly string[]> = {
   "application/pdf": ["pdf"],
   "image/jpeg": ["jpg", "jpeg"],
   "image/png": ["png"],
   "image/webp": ["webp"],
+  "image/heic": ["heic", "heif"],
+  "image/heif": ["heif", "heic"],
+  "image/tiff": ["tiff", "tif"],
+  [DOCX_MIME]: ["docx"],
+  [XLSX_MIME]: ["xlsx"],
 };
+
+const DOCUMENT_MIMES = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "image/tiff",
+  DOCX_MIME,
+  XLSX_MIME,
+];
 
 export interface CategoryRule {
   mimes: readonly string[];
@@ -18,14 +40,14 @@ export interface CategoryRule {
 
 export const CATEGORY_RULES: Record<FileCategory, CategoryRule> = {
   PATIENT_DOCUMENT: {
-    mimes: ["application/pdf", "image/jpeg", "image/png", "image/webp"],
-    maxBytes: 20 * MB,
+    mimes: DOCUMENT_MIMES,
+    maxBytes: 100 * MB,
   },
   LAB_RESULT: {
-    mimes: ["application/pdf", "image/jpeg", "image/png", "image/webp"],
-    maxBytes: 20 * MB,
+    mimes: DOCUMENT_MIMES,
+    maxBytes: 100 * MB,
   },
-  AVATAR: { mimes: ["image/jpeg", "image/png", "image/webp"], maxBytes: 2 * MB },
+  AVATAR: { mimes: ["image/jpeg", "image/png", "image/webp"], maxBytes: 5 * MB },
 };
 
 // <input accept>: types and extensions (some systems report no type)
@@ -39,11 +61,17 @@ export const extensionOf = (name: string) => {
   return dot < 0 ? "" : name.slice(dot + 1).toLowerCase();
 };
 
-// The browser's type, or one guessed from the extension when it gives none
+// The browser's type when it is one we know, else one guessed from the
+// extension (Windows often reports nothing — or octet-stream — for HEIC)
 export function mimeOf(file: File): string {
-  if (file.type) return file.type === "image/jpg" ? "image/jpeg" : file.type;
+  const type = file.type === "image/jpg" ? "image/jpeg" : file.type;
+  if (type in MIME_EXTENSIONS) return type;
   const ext = extensionOf(file.name);
-  return Object.keys(MIME_EXTENSIONS).find((m) => MIME_EXTENSIONS[m].includes(ext)) ?? "";
+  return (
+    Object.keys(MIME_EXTENSIONS).find((m) => MIME_EXTENSIONS[m][0] === ext) ??
+    Object.keys(MIME_EXTENSIONS).find((m) => MIME_EXTENSIONS[m].includes(ext)) ??
+    type
+  );
 }
 
 export type FileProblem = "type" | "size" | "empty" | "extension";
@@ -58,20 +86,34 @@ export function checkFile(file: File, category: FileCategory): FileProblem | nul
   return null;
 }
 
-// Short labels of the allowed types: "PDF, JPG, PNG, WEBP"
+// Short labels of the allowed types: "PDF, JPG, PNG, WEBP, HEIC, TIFF, …"
 export const typeLabels = (category: FileCategory) =>
-  CATEGORY_RULES[category].mimes
-    .map((m) => MIME_EXTENSIONS[m][0].toUpperCase())
-    .join(", ");
+  [
+    ...new Set(
+      CATEGORY_RULES[category].mimes.map((m) => MIME_EXTENSIONS[m][0].toUpperCase()),
+    ),
+  ].join(", ");
 
-export type FileKind = "pdf" | "image" | "other";
+// pdf / image: shown in the viewer · photo: an image browsers cannot draw
+// (HEIC, TIFF — download to open) · word / excel / other: download only
+export type FileKind = "pdf" | "image" | "photo" | "word" | "excel" | "other";
 
-export const kindOf = (mimeType: string): FileKind =>
-  mimeType === "application/pdf"
-    ? "pdf"
-    : mimeType.startsWith("image/")
-      ? "image"
-      : "other";
+const VIEWABLE_IMAGES = ["image/jpeg", "image/png", "image/webp"];
+
+export const kindOf = (mimeType: string): FileKind => {
+  if (mimeType === "application/pdf") return "pdf";
+  if (VIEWABLE_IMAGES.includes(mimeType)) return "image";
+  if (mimeType.startsWith("image/")) return "photo";
+  if (mimeType === DOCX_MIME) return "word";
+  if (mimeType === XLSX_MIME) return "excel";
+  return "other";
+};
+
+// The viewer can show it in the browser
+export const isPreviewable = (mimeType: string) => {
+  const kind = kindOf(mimeType);
+  return kind === "pdf" || kind === "image";
+};
 
 // 1 KB = 1024 B; one decimal below 10
 export function formatBytes(bytes: number, locale: string): string {
@@ -82,7 +124,7 @@ export function formatBytes(bytes: number, locale: string): string {
     value /= 1024;
     unit++;
   }
-  const digits = unit === 0 || value >= 10 ? 0 : 1;
+  const digits = unit === 0 || value >= 10 || Number.isInteger(value) ? 0 : 1;
   return `${value.toLocaleString(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits })} ${units[unit]}`;
 }
 

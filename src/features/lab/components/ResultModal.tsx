@@ -5,10 +5,12 @@ import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
 import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
+import { deleteFile } from "@features/files";
 import { useLabActions, useLabTests } from "../hooks/useLab";
 import type { LabOrder } from "../services/labService";
 import { flagOf, orderTestName, parameterName, rangeText } from "../utils";
 import styles from "./Lab.module.css";
+import { LabReportField } from "./LabReportField";
 
 // The nurse enters the result: a value per parameter (flagged against its
 // range while typing) or, for a text-only test, the report. "Outside the
@@ -32,6 +34,10 @@ export function ResultModal({
   const [abnormal, setAbnormal] = useState<boolean | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // the analyser report uploaded in this dialog (dropped again if the
+  // dialog closes without saving)
+  const [reportId, setReportId] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
   const params = tests.data?.find((x) => x.code === order?.testCode)?.parameters ?? [];
   const textOnly = tests.data !== undefined && params.length === 0;
@@ -39,9 +45,17 @@ export function ResultModal({
   const suggested = flags.some((f) => f !== null);
   const isAbnormal = abnormal ?? suggested;
   const missing = params.filter((p) => values[p.code] == null).map((p) => p.code);
-  const dirty = Object.values(values).some((v) => v != null) || summary.trim().length > 0;
+  const dirty =
+    Object.values(values).some((v) => v != null) ||
+    summary.trim().length > 0 ||
+    reportId !== null;
+
+  const dropReport = (id: string) => void deleteFile(id).catch(() => undefined);
 
   const reset = () => {
+    if (reportId && !saved) dropReport(reportId);
+    setReportId(null);
+    setSaved(false);
     setValues({});
     setSummary("");
     setAbnormal(null);
@@ -61,11 +75,13 @@ export function ResultModal({
         values: params.map((p) => ({ parameterCode: p.code, value: values[p.code]! })),
         resultSummary: summary.trim() || null,
         isAbnormal,
+        resultFileId: reportId ?? undefined,
       },
       {
-        onSuccess: (saved) => {
+        onSuccess: (order) => {
+          setSaved(true);
           void message.success(
-            t(saved.isAbnormal ? "lab.result.savedAbnormal" : "lab.result.saved"),
+            t(order.isAbnormal ? "lab.result.savedAbnormal" : "lab.result.saved"),
           );
           onClose();
         },
@@ -195,6 +211,17 @@ export function ResultModal({
             <span className={styles.hint}> — {t("lab.result.abnormalSuggested")}</span>
           )}
         </Checkbox>
+        {order && (
+          <LabReportField
+            orderId={order.id}
+            fileId={reportId}
+            onUploaded={(file) => setReportId(file.id)}
+            onRemove={() => {
+              if (reportId) dropReport(reportId);
+              setReportId(null);
+            }}
+          />
+        )}
         {error && <Alert type="error" showIcon title={error} />}
       </div>
     </AppModal>

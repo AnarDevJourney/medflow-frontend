@@ -1,6 +1,7 @@
 import { ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import { Line, LineChart, ReferenceArea, ResponsiveContainer, YAxis } from "recharts";
+import { AttachedFile } from "@features/files";
 import { LabStatusBadge } from "@features/lab/components/LabBadges";
 import type { LabOrder, LabResult } from "@features/lab/services/labService";
 import { orderTestName, parameterName, rangeText } from "@features/lab/utils";
@@ -24,6 +25,8 @@ export function LabTrends({ orders }: { orders: LabOrder[] }) {
   const done = orders.filter((o) => o.status === "COMPLETED");
   const waiting = orders.filter((o) => o.status !== "COMPLETED");
   const reports = done.filter((o) => o.results.length === 0 && o.resultSummary);
+  // analyser printouts (PDF / image) attached by the lab
+  const files = done.filter((o) => o.resultFileId);
 
   // the same parameter (HGB in CBC and in HGB) is one measure
   const byCode = new Map<string, (LabResult & { at: string })[]>();
@@ -162,6 +165,23 @@ export function LabTrends({ orders }: { orders: LabOrder[] }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {files.length > 0 && (
+        <div className={styles.labFiles}>
+          <span className={styles.subheading}>{t("lab.report.listTitle")}</span>
+          <ul>
+            {files.map((o) => (
+              <li key={o.id}>
+                <span className={styles.reportHead}>
+                  {orderTestName(o, i18n.language)} ·{" "}
+                  {formatDate(o.completedAt ?? o.createdAt)}
+                </span>
+                <AttachedFile fileId={o.resultFileId!} />
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {waiting.length > 0 && (

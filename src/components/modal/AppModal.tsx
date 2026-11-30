@@ -173,7 +173,7 @@ export function AppModal({
       destroyOnHidden
       closable={closable && !busy}
       keyboard={closable && !busy}
-      maskClosable={maskClosable ?? !onSubmit}
+      mask={{ closable: maskClosable ?? !onSubmit }}
       afterClose={afterClose}
       className={className}
       styles={SLOT_STYLES}

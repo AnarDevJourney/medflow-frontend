@@ -447,7 +447,16 @@
     "workTitle": "Work profile",
     "workText": "How colleagues see you in the staff directory.",
     "workSetByAdmin": "Department, title and licence are set by an administrator.",
-    "bioHint": "A few words for colleagues: experience, languages, interests."
+    "bioHint": "A few words for colleagues: experience, languages, interests.",
+    "photo": {
+      "add": "Add photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "removeTitle": "Remove your photo?",
+      "saved": "Photo updated",
+      "removed": "Photo removed",
+      "hint": "JPG, PNG or WEBP, up to {{max}}. Colleagues see it next to your name."
+    }
   },
   "staff": {
     "accountSection": "Account",
@@ -1512,7 +1521,8 @@
       "clinical": "Clinical summary",
       "appointments": "Appointments",
       "medical": "Medical history",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "documents": "Documents"
     }
   },
   "clinical": {
@@ -2431,6 +2441,13 @@
       "TSH": "TSH",
       "CRP": "C-reactive protein",
       "UA": "Urinalysis"
+    },
+    "report": {
+      "title": "Analyser report",
+      "drop": "Drop the analyser's PDF or photo here, or click",
+      "attached": "Report attached",
+      "removed": "Report removed",
+      "listTitle": "Analyser reports"
     }
   },
   "records": {
@@ -2720,7 +2737,10 @@
     "categories": {
       "PATIENT_DOCUMENT": "Patient document",
       "LAB_RESULT": "Lab result file",
-      "AVATAR": "Profile photo"
+      "AVATAR": "Profile photo",
+      "short": {
+        "LAB_RESULT": "Lab"
+      }
     },
     "uploader": {
       "title": "Drag files here or click to browse",
@@ -2787,7 +2807,12 @@
       "previous": "Previous file",
       "next": "Next file",
       "loading": "Opening the file…",
-      "error": "The file could not be opened"
+      "error": "The file could not be opened",
+      "unsupported": "The browser cannot show {{type}} files",
+      "unsupportedHint": {
+        "photo": "Download it — the Photos app on a phone or computer opens it.",
+        "office": "Download it and open it in Word / Excel (or a compatible app)."
+      }
     },
     "dev": {
       "title": "Files playground",
@@ -2802,6 +2827,40 @@
       "uploadTitle": "Upload",
       "filesTitle": "Uploaded files",
       "noPatient": "Pick a patient first"
+    },
+    "attached": {
+      "unavailable": "File not available",
+      "remove": "Remove"
+    },
+    "upload": {
+      "note": "Description",
+      "optional": "(optional)",
+      "notePlaceholder": "e.g. Referral letter from clinic X",
+      "done": "Done",
+      "waiting": "Uploading…"
+    },
+    "patientTab": {
+      "upload": "Upload documents",
+      "all": "All",
+      "documents": "Documents",
+      "labResults": "Lab reports",
+      "search": "Search by name or description",
+      "noMatch": "Nothing matches the search",
+      "empty": {
+        "all": "No documents yet",
+        "PATIENT_DOCUMENT": "No documents yet",
+        "LAB_RESULT": "No lab report files yet"
+      },
+      "emptyText": "Referral letters, outside test results, scans — upload them so everyone treating the patient can open them.",
+      "emptyLabText": "Analyser printouts attached by the lab appear here.",
+      "uploadTitle": "Upload documents",
+      "uploadText": "PDF, images, Word or Excel files. They are added to the patient's record."
+    },
+    "card": {
+      "title": "Documents",
+      "add": "Upload a document",
+      "all": "All {{count}}",
+      "empty": "No documents"
     }
   }
 }

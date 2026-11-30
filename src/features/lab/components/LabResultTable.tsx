@@ -1,12 +1,20 @@
 import { ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
+import { AttachedFile } from "@features/files";
 import type { LabOrder } from "../services/labService";
 import { parameterName, rangeText } from "../utils";
 import styles from "./Lab.module.css";
 
 // The values of a completed order: out-of-range ones marked with an arrow
 // and the word (screen readers, print), the range they were judged by
-export function LabResultTable({ order }: { order: LabOrder }) {
+export function LabResultTable({
+  order,
+  showReport = true,
+}: {
+  order: LabOrder;
+  // the analyser report chip (off where the caller manages it itself)
+  showReport?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   return (
     <div className={styles.result}>
@@ -53,6 +61,9 @@ export function LabResultTable({ order }: { order: LabOrder }) {
         </table>
       )}
       {order.resultSummary && <p className={styles.summary}>{order.resultSummary}</p>}
+      {showReport && order.resultFileId && (
+        <AttachedFile fileId={order.resultFileId} label={t("lab.report.title")} />
+      )}
     </div>
   );
 }

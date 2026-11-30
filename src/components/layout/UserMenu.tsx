@@ -34,7 +34,12 @@ export function UserMenu({
       popupRender={(menu) => (
         <div className={styles.popup}>
           <div className={styles.identity}>
-            <UserAvatar firstName={user.firstName} lastName={user.lastName} size={40} />
+            <UserAvatar
+              firstName={user.firstName}
+              lastName={user.lastName}
+              fileId={user.avatarFileId}
+              size={40}
+            />
             <div className={styles.identityText}>
               <span className={styles.name}>{name}</span>
               <span className={styles.email}>{user.email}</span>
@@ -68,7 +73,12 @@ export function UserMenu({
         className={styles.trigger}
         aria-label={t("profile.menuLabel", { name })}
       >
-        <UserAvatar firstName={user.firstName} lastName={user.lastName} size={32} />
+        <UserAvatar
+          firstName={user.firstName}
+          lastName={user.lastName}
+          fileId={user.avatarFileId}
+          size={32}
+        />
         <span className={styles.triggerName}>{user.firstName}</span>
         <DownOutlined className={styles.chevron} />
       </button>

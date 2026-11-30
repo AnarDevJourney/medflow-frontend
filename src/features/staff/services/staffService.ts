@@ -26,6 +26,8 @@ export interface StaffMember {
   phone: string | null;
   hireDate: string | null; // YYYY-MM-DD
   bio: string | null;
+  // profile photo (file-service id)
+  avatarFileId: string | null;
   createdAt: string;
   updatedAt: string;
 }

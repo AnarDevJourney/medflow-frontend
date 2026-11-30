@@ -26,6 +26,16 @@
   color: var(--color-primary);
 }
 
+.word {
+  background: color-mix(in srgb, var(--color-status-scheduled) 12%, transparent);
+  color: var(--color-status-scheduled);
+}
+
+.excel {
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  color: var(--color-success);
+}
+
 .other {
   background: var(--color-hover);
   color: var(--color-muted);
@@ -340,4 +350,157 @@
   display: flex;
   justify-content: flex-end;
   margin-top: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list .card {
+  padding: var(--space-2) var(--space-3);
+}
+
+.list .thumb {
+  width: 40px;
+  height: 40px;
+}
+
+.cardTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.categoryTag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* ─── Attached file chip ────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 4px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.chipMain {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1) 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.chipMain:hover .fileName {
+  color: var(--color-primary);
+}
+
+.chipMain:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chipText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.chipLabel {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.chipSize {
+  flex: none;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.chipMissing {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+.chipSkeleton {
+  width: 220px !important;
+}
+
+/* ─── Upload dialog ─────────────────────────────────────────── */
+.uploadModal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.noteField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 500;
+}
+
+.optional {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+/* ─── Patient documents tab / visit card ────────────────────── */
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.search {
+  width: 260px;
+  max-width: 100%;
+}
+
+.toolbarEnd {
+  margin-inline-start: auto;
+}
+
+.cardHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.more {
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
 }

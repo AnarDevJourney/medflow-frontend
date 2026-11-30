@@ -17,7 +17,13 @@ import {
 import { useTranslation } from "react-i18next";
 import { isActive, useFileUpload, type UploadItem } from "../hooks/useFileUpload";
 import type { FileCategory, FileItem } from "../services/filesService";
-import { acceptFor, CATEGORY_RULES, formatBytes, typeLabels } from "../utils/fileRules";
+import {
+  acceptFor,
+  CATEGORY_RULES,
+  formatBytes,
+  mimeOf,
+  typeLabels,
+} from "../utils/fileRules";
 import { FileTypeIcon } from "./FileTypeIcon";
 import styles from "./Files.module.css";
 
@@ -218,7 +224,7 @@ function UploadRow({
         .filter(Boolean)
         .join(" ")}
     >
-      <FileTypeIcon mimeType={item.file.type} />
+      <FileTypeIcon mimeType={mimeOf(item.file)} />
       <div className={styles.uploadBody}>
         <div className={styles.uploadTop}>
           <span className={styles.fileName} title={item.file.name}>

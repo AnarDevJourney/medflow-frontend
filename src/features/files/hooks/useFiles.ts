@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import {
   deleteFile,
   getDownloadUrl,
+  getFile,
   listFiles,
   updateFile,
   type FileQuery,
@@ -16,6 +17,16 @@ export function useFiles(query: FileQuery, enabled = true) {
     queryFn: () => listFiles(query),
     enabled,
     placeholderData: (previous) => previous,
+  });
+}
+
+// One file's metadata (e.g. a lab report linked by id)
+export function useFile(id: string | null | undefined) {
+  return useQuery({
+    queryKey: [...filesKey, "one", id],
+    queryFn: () => getFile(id!),
+    enabled: Boolean(id),
+    retry: false,
   });
 }
 
