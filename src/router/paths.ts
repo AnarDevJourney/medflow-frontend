@@ -26,6 +26,7 @@ export const PATHS = {
   history: "/history",
   notifications: "/notifications",
   devTable: "/dev/table", // dev builds only
+  devFiles: "/dev/files", // dev builds only
 } as const;
 
 // One patient's profile

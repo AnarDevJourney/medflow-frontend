@@ -10,6 +10,7 @@ import {
 } from "@components/drawer";
 import { RoleTag } from "@components/ui/RoleTag";
 import { UserAvatar } from "@components/ui/UserAvatar";
+import { fileTypeLabel, formatBytes } from "@features/files/utils/fileRules";
 import { UserStatusTag } from "@components/ui/UserStatusTag";
 import { useLastDefined } from "@hooks/useLastDefined";
 import { formatDateTime, formatDay, fromNow } from "@lib/dayjs";
@@ -33,7 +34,7 @@ export function HistoryDrawer({
   entry: HistoryEntry | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { eventLabel, summary, permissionLabel } = useHistoryText();
   const entry = useLastDefined(selected);
 
@@ -160,6 +161,21 @@ export function HistoryDrawer({
         };
       case "currency":
         return null;
+      case "category":
+        return {
+          label: t("history.meta.category"),
+          value: t(`files.categories.${String(value)}`, { defaultValue: String(value) }),
+        };
+      case "mimeType":
+        return {
+          label: t("history.meta.mimeType"),
+          value: fileTypeLabel(String(value)),
+        };
+      case "sizeBytes":
+        return {
+          label: t("history.meta.sizeBytes"),
+          value: formatBytes(Number(value), i18n.language),
+        };
       case "priority":
         return {
           label: t("history.meta.priority"),

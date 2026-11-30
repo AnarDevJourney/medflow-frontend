@@ -1,5 +1,7 @@
 import {
   AlertOutlined,
+  DeleteOutlined,
+  PaperClipOutlined,
   BookOutlined,
   CalendarOutlined,
   CarryOutOutlined,
@@ -85,6 +87,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "payment.received": { icon: <DollarOutlined />, tone: "success" },
   "invoice.paid": { icon: <CheckCircleOutlined />, tone: "success" },
   "icd10.updated": { icon: <BookOutlined />, tone: "primary" },
+  "file.uploaded": { icon: <PaperClipOutlined />, tone: "primary" },
+  "file.deleted": { icon: <DeleteOutlined />, tone: "danger" },
 };
 const DEFAULT_LOOK = { icon: <HistoryOutlined />, tone: "primary" as EventTone };
 

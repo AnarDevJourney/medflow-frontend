@@ -617,7 +617,8 @@
       "ENCOUNTER": "Vizit",
       "ICD10_CODE": "Diaqnoz kodu",
       "SERVICE": "Qiymət siyahısı xidməti",
-      "INVOICE": "Faktura"
+      "INVOICE": "Faktura",
+      "FILE": "Fayl"
     },
     "emailStatus": {
       "QUEUED": "Növbədə",
@@ -692,7 +693,9 @@
       "invoice.issued": "Faktura təsdiqləndi",
       "invoice.cancelled": "Faktura ləğv edildi",
       "payment.received": "Ödəniş qəbul edildi",
-      "invoice.paid": "Faktura ödənildi"
+      "invoice.paid": "Faktura ödənildi",
+      "file.uploaded": "Fayl yükləndi",
+      "file.deleted": "Fayl silindi"
     },
     "fields": {
       "firstName": "ad",
@@ -784,7 +787,10 @@
       "cancelReason": "Səbəb",
       "amount": "Məbləğ",
       "method": "Üsul",
-      "balance": "Qalıq"
+      "balance": "Qalıq",
+      "category": "Növ",
+      "mimeType": "Format",
+      "sizeBytes": "Ölçü"
     },
     "via": {
       "RESET": "Email linki ilə sıfırlama",
@@ -918,6 +924,20 @@
     },
     "payment": {
       "received": "{{actor}} {{name}} ({{mrn}}) üçün {{number}} fakturasına {{amount}} AZN ({{method}}) ödəniş qəbul etdi"
+    },
+    "file": {
+      "document": {
+        "uploaded": "{{actor}} {{name}} ({{mrn}}) üçün sənəd yüklədi",
+        "deleted": "{{actor}} {{name}} ({{mrn}}) sənədini sildi"
+      },
+      "labResult": {
+        "uploaded": "{{actor}} {{name}} ({{mrn}}) üçün analiz nəticəsi faylı əlavə etdi",
+        "deleted": "{{actor}} {{name}} ({{mrn}}) analiz nəticəsi faylını sildi"
+      },
+      "avatar": {
+        "uploaded": "{{actor}} profil şəkli yüklədi",
+        "deleted": "{{actor}} profil şəklini sildi"
+      }
     }
   },
   "permissionCatalog": {
@@ -2695,5 +2715,93 @@
     "topServices": "Ən çox hesablanan (bu ay)",
     "invoices_one": "{{count}} faktura",
     "invoices_other": "{{count}} faktura"
+  },
+  "files": {
+    "categories": {
+      "PATIENT_DOCUMENT": "Pasiyent sənədi",
+      "LAB_RESULT": "Analiz nəticəsi faylı",
+      "AVATAR": "Profil şəkli"
+    },
+    "uploader": {
+      "title": "Faylları bura sürükləyin və ya seçmək üçün klikləyin",
+      "titleOne": "Faylı bura sürükləyin və ya seçmək üçün klikləyin",
+      "release": "Yükləmək üçün buraxın",
+      "hint": "{{types}} · hər biri {{max}}-a qədər",
+      "cancel": "Yükləməni ləğv et",
+      "retry": "Yenidən cəhd et",
+      "dismiss": "Siyahıdan çıxar",
+      "clear": "Bitənləri təmizlə",
+      "progress": "{{name}} yüklənmə gedişi"
+    },
+    "status": {
+      "preparing": "Hazırlanır…",
+      "uploading": "Yüklənir… {{percent}}%",
+      "verifying": "Fayl yoxlanılır…",
+      "done": "Yükləndi",
+      "cancelled": "Ləğv edildi",
+      "error": "Alınmadı"
+    },
+    "problems": {
+      "type": "Bu fayl növünə icazə yoxdur. İcazəli: {{types}}",
+      "extension": "Faylın adı növünə uyğun deyil",
+      "empty": "Fayl boşdur",
+      "size": "Fayl {{max}}-dan böyükdür"
+    },
+    "storageErrors": {
+      "ABORTED": "Ləğv edildi",
+      "NETWORK": "Yükləmə zamanı bağlantı kəsildi",
+      "EXPIRED": "Yükləmə linkinin vaxtı bitdi — yenidən cəhd edin",
+      "REJECTED": "Yaddaş faylı qəbul etmədi — yenidən cəhd edin",
+      "TOO_LARGE": "Fayl yüklənərkən dəyişdi"
+    },
+    "reasons": {
+      "TYPE_MISMATCH": "Faylın məzmunu növünə uyğun deyil",
+      "SIZE_MISMATCH": "Yüklənən ölçü faylla uyğun gəlmir",
+      "PATIENT_INACTIVE": "Pasiyent deaktiv edilib",
+      "LAB_ORDER_CANCELLED": "Analiz sifarişi ləğv edilib"
+    },
+    "list": {
+      "empty": "Hələ fayl yoxdur",
+      "error": "Fayllar yüklənmədi",
+      "label": "Fayllar"
+    },
+    "actions": {
+      "preview": "Önizləmə",
+      "previewName": "{{name}} — önizləmə",
+      "download": "Endir",
+      "delete": "Sil"
+    },
+    "delete": {
+      "title": "Bu fayl silinsin?",
+      "text": "“{{name}}” qeyddən silinəcək. Tarixçədə onun olduğu barədə qeyd qalır.",
+      "confirm": "Sil",
+      "done": "Fayl silindi"
+    },
+    "preview": {
+      "counter": "{{current}} / {{total}}",
+      "zoomIn": "Böyüt",
+      "zoomOut": "Kiçilt",
+      "reset": "Əsl ölçü (100 %)",
+      "rotate": "Döndər",
+      "newTab": "Yeni tabda aç",
+      "previous": "Əvvəlki fayl",
+      "next": "Növbəti fayl",
+      "loading": "Fayl açılır…",
+      "error": "Fayl açılmadı"
+    },
+    "dev": {
+      "title": "Fayllar — sınaq səhifəsi",
+      "subtitle": "Yalnız development üçün: ümumi yükləmə komponenti, fayl siyahısı və önizləmə real file-service ilə.",
+      "patient": "Pasiyent",
+      "pickPatient": "Pasiyenti ad və ya MRN ilə axtarın",
+      "kind": "Nə yüklənir",
+      "document": "Pasiyent sənədi",
+      "avatar": "Mənim şəklim",
+      "note": "Təsvir (istəyə bağlı)",
+      "notePlaceholder": "məs. X klinikasından göndəriş məktubu",
+      "uploadTitle": "Yükləmə",
+      "filesTitle": "Yüklənmiş fayllar",
+      "noPatient": "Əvvəlcə pasiyent seçin"
+    }
   }
 }

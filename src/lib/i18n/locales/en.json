@@ -617,7 +617,8 @@
       "ENCOUNTER": "Visit",
       "ICD10_CODE": "Diagnosis code",
       "SERVICE": "Price-list service",
-      "INVOICE": "Invoice"
+      "INVOICE": "Invoice",
+      "FILE": "File"
     },
     "emailStatus": {
       "QUEUED": "Queued",
@@ -692,7 +693,9 @@
       "invoice.issued": "Invoice issued",
       "invoice.cancelled": "Invoice cancelled",
       "payment.received": "Payment received",
-      "invoice.paid": "Invoice paid"
+      "invoice.paid": "Invoice paid",
+      "file.uploaded": "File uploaded",
+      "file.deleted": "File deleted"
     },
     "fields": {
       "firstName": "first name",
@@ -784,7 +787,10 @@
       "cancelReason": "Reason",
       "amount": "Amount",
       "method": "Method",
-      "balance": "Still owed"
+      "balance": "Still owed",
+      "category": "Kind",
+      "mimeType": "Type",
+      "sizeBytes": "Size"
     },
     "via": {
       "RESET": "Reset with an email link",
@@ -918,6 +924,20 @@
     },
     "payment": {
       "received": "{{actor}} received {{amount}} AZN ({{method}}) for invoice {{number}} of {{name}} ({{mrn}})"
+    },
+    "file": {
+      "document": {
+        "uploaded": "{{actor}} uploaded a document for {{name}} ({{mrn}})",
+        "deleted": "{{actor}} deleted a document of {{name}} ({{mrn}})"
+      },
+      "labResult": {
+        "uploaded": "{{actor}} attached a lab result file for {{name}} ({{mrn}})",
+        "deleted": "{{actor}} deleted a lab result file of {{name}} ({{mrn}})"
+      },
+      "avatar": {
+        "uploaded": "{{actor}} uploaded a profile photo",
+        "deleted": "{{actor}} deleted a profile photo"
+      }
     }
   },
   "permissionCatalog": {
@@ -2695,5 +2715,93 @@
     "topServices": "Billed most (this month)",
     "invoices_one": "{{count}} invoice",
     "invoices_other": "{{count}} invoices"
+  },
+  "files": {
+    "categories": {
+      "PATIENT_DOCUMENT": "Patient document",
+      "LAB_RESULT": "Lab result file",
+      "AVATAR": "Profile photo"
+    },
+    "uploader": {
+      "title": "Drag files here or click to browse",
+      "titleOne": "Drag a file here or click to browse",
+      "release": "Drop to upload",
+      "hint": "{{types}} · up to {{max}} each",
+      "cancel": "Cancel upload",
+      "retry": "Try again",
+      "dismiss": "Remove from the list",
+      "clear": "Clear finished",
+      "progress": "Upload progress of {{name}}"
+    },
+    "status": {
+      "preparing": "Preparing…",
+      "uploading": "Uploading… {{percent}}%",
+      "verifying": "Checking the file…",
+      "done": "Uploaded",
+      "cancelled": "Cancelled",
+      "error": "Failed"
+    },
+    "problems": {
+      "type": "This file type is not allowed. Allowed: {{types}}",
+      "extension": "The file name does not match its type",
+      "empty": "The file is empty",
+      "size": "The file is larger than {{max}}"
+    },
+    "storageErrors": {
+      "ABORTED": "Cancelled",
+      "NETWORK": "The connection was lost during the upload",
+      "EXPIRED": "The upload link expired — try again",
+      "REJECTED": "The storage refused the file — try again",
+      "TOO_LARGE": "The file changed while it was being uploaded"
+    },
+    "reasons": {
+      "TYPE_MISMATCH": "The file content does not match its type",
+      "SIZE_MISMATCH": "The uploaded size does not match the file",
+      "PATIENT_INACTIVE": "The patient is deactivated",
+      "LAB_ORDER_CANCELLED": "The lab order is cancelled"
+    },
+    "list": {
+      "empty": "No files yet",
+      "error": "Files could not be loaded",
+      "label": "Files"
+    },
+    "actions": {
+      "preview": "Preview",
+      "previewName": "Preview {{name}}",
+      "download": "Download",
+      "delete": "Delete"
+    },
+    "delete": {
+      "title": "Delete this file?",
+      "text": "“{{name}}” will be removed from the record. The history keeps a note that it existed.",
+      "confirm": "Delete",
+      "done": "File deleted"
+    },
+    "preview": {
+      "counter": "{{current}} of {{total}}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Fit (100 %)",
+      "rotate": "Rotate",
+      "newTab": "Open in a new tab",
+      "previous": "Previous file",
+      "next": "Next file",
+      "loading": "Opening the file…",
+      "error": "The file could not be opened"
+    },
+    "dev": {
+      "title": "Files playground",
+      "subtitle": "Development only: the shared upload control, the file list and the viewer against the real file-service.",
+      "patient": "Patient",
+      "pickPatient": "Search a patient by name or MRN",
+      "kind": "What to upload",
+      "document": "Patient document",
+      "avatar": "My photo",
+      "note": "Description (optional)",
+      "notePlaceholder": "e.g. Referral letter from clinic X",
+      "uploadTitle": "Upload",
+      "filesTitle": "Uploaded files",
+      "noPatient": "Pick a patient first"
+    }
   }
 }

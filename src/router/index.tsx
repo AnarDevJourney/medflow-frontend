@@ -15,6 +15,7 @@ import { DashboardPage } from "@features/dashboard/pages/DashboardPage";
 import { DepartmentsPage } from "@features/departments/pages/DepartmentsPage";
 import { Icd10CatalogPage } from "@features/icd10/pages/Icd10CatalogPage";
 import { EncounterPage } from "@features/encounters/pages/EncounterPage";
+import { FilesDemoPage } from "@features/dev/pages/FilesDemoPage";
 import { TableDemoPage } from "@features/dev/pages/TableDemoPage";
 import { NotFoundPage } from "@features/errors/pages/NotFoundPage";
 import { HistoryPage } from "@features/history/pages/HistoryPage";
@@ -123,7 +124,10 @@ export const router = createBrowserRouter([
       })),
       // Component playgrounds — not part of production builds
       ...(import.meta.env.DEV
-        ? [{ path: PATHS.devTable, element: <TableDemoPage /> }]
+        ? [
+            { path: PATHS.devTable, element: <TableDemoPage /> },
+            { path: PATHS.devFiles, element: <FilesDemoPage /> },
+          ]
         : []),
       { path: "*", element: <NotFoundPage /> },
     ],
