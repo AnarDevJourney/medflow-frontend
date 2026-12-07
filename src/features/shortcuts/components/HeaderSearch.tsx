@@ -13,7 +13,12 @@ export function HeaderSearch() {
   const { openPalette } = useShortcuts();
   const can = useCan();
   return (
-    <button type="button" className={styles.trigger} onClick={openPalette}>
+    <button
+      type="button"
+      className={styles.trigger}
+      onClick={openPalette}
+      data-tour="header-search"
+    >
       <SearchOutlined className={styles.icon} />
       <span className={styles.text}>
         {t(

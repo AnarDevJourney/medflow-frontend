@@ -342,8 +342,536 @@
       "afternoon": "Good afternoon, {{name}}",
       "evening": "Good evening, {{name}}"
     },
-    "lead": "Your role's dashboard widgets — today's queue, lab orders, revenue — will appear here as each module is built.",
-    "quickAccess": "Quick access"
+    "lead": "Live numbers from every module you can access — pick a period, rearrange and resize the cards.",
+    "quickAccess": "Quick access",
+    "saveError": "The dashboard layout could not be saved",
+    "period": "Period",
+    "periods": {
+      "short": {
+        "7d": "7 days",
+        "30d": "30 days",
+        "90d": "90 days",
+        "365d": "12 months"
+      },
+      "long": {
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "90d": "Last 90 days",
+        "365d": "Last 12 months"
+      }
+    },
+    "now": "Right now",
+    "open": "Open the module",
+    "vsPrevious": "vs previous period",
+    "vsLastMonth": "vs last month",
+    "less": "Fewer",
+    "more": "More",
+    "other": "Other",
+    "unknown": "Not recorded",
+    "empty": {
+      "title": "Nothing to show yet",
+      "text": "There is no data for this period. Try a longer one."
+    },
+    "emptyAll": {
+      "title": "Your dashboard is empty",
+      "text": "Every card is hidden. Add the charts you want to see."
+    },
+    "edit": {
+      "start": "Customize",
+      "done": "Done",
+      "add": "Add widget",
+      "reset": "Reset layout",
+      "resetTitle": "Reset the dashboard?",
+      "resetText": "The default cards for your role come back in their default order and sizes. The period stays.",
+      "hint": "Drag a card by its handle to move it, pick its size, or hide it. Changes are saved at once.",
+      "move": "Move “{{name}}”",
+      "size": "Card size",
+      "hide": "Hide",
+      "hideNamed": "Hide “{{name}}”"
+    },
+    "sizes": {
+      "s": "Small (¼ width)",
+      "m": "Medium (⅓ width)",
+      "l": "Large (½ width)",
+      "xl": "Extra large (⅔ width)",
+      "full": "Full width",
+      "short": {
+        "s": "S",
+        "m": "M",
+        "l": "L",
+        "xl": "XL",
+        "full": "Full"
+      }
+    },
+    "gallery": {
+      "title": "Widgets",
+      "description": "{{shown}} of {{total}} widgets are on your dashboard. Added ones appear at the end.",
+      "search": "Search widgets",
+      "all": "All",
+      "add": "Add",
+      "added": "On dashboard"
+    },
+    "modules": {
+      "general": "General",
+      "appointments": "Appointments",
+      "patients": "Patients",
+      "clinical": "Clinical",
+      "lab": "Laboratory",
+      "billing": "Billing",
+      "staff": "Team",
+      "files": "Files",
+      "activity": "System activity"
+    },
+    "kinds": {
+      "kpi": "Key numbers",
+      "area": "Area chart",
+      "line": "Line chart",
+      "bar": "Bar chart",
+      "stacked": "Stacked bars",
+      "donut": "Donut",
+      "gauge": "Gauge",
+      "heatmap": "Heatmap",
+      "calendar": "Calendar heatmap",
+      "funnel": "Funnel",
+      "treemap": "Treemap",
+      "radar": "Radar",
+      "pyramid": "Pyramid",
+      "ranking": "Ranking",
+      "list": "List",
+      "histogram": "Histogram"
+    },
+    "units": {
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours_one": "{{count}} h",
+      "hours_other": "{{count}} h",
+      "hoursMinutes": "{{h}} h {{m}} min",
+      "days_one": "{{value}} day",
+      "days_other": "{{value}} days"
+    },
+    "kpi": {
+      "visits": "Appointments",
+      "completed": "Completed",
+      "noShowRate": "No-show rate",
+      "noShowCount_one": "{{count}} did not come",
+      "noShowCount_other": "{{count}} did not come",
+      "cancelRate": "Cancellation rate",
+      "cancelCount_one": "{{count}} cancelled",
+      "cancelCount_other": "{{count}} cancelled",
+      "avgWait": "Average wait",
+      "avgVisit": "visit takes {{value}}",
+      "activePatients": "Active patients",
+      "inactive_one": "{{count}} inactive",
+      "inactive_other": "{{count}} inactive",
+      "newThisMonth": "New this month",
+      "withAllergies": "With allergies",
+      "ofActive": "{{value}}% of active patients",
+      "chronic": "Active chronic conditions",
+      "resolved_one": "{{count}} resolved",
+      "resolved_other": "{{count}} resolved",
+      "encounters": "Visits",
+      "avgVisitLength": "Average visit length",
+      "patientsSeen_one": "{{count}} patient seen",
+      "patientsSeen_other": "{{count}} patients seen",
+      "prescriptions": "Prescriptions",
+      "overrides_one": "{{count}} given despite an allergy warning",
+      "overrides_other": "{{count}} given despite an allergy warning",
+      "noOverrides": "No allergy overrides",
+      "labOrders": "Lab orders",
+      "turnaround": "results in {{value}}",
+      "abnormal": "Abnormal results",
+      "followUp": "follow-up planned in {{value}}",
+      "collected": "Collected",
+      "invoiced": "Invoiced",
+      "avgInvoice": "average invoice {{value}}",
+      "outstanding": "Still owed",
+      "overdue": "Overdue",
+      "invoices_one": "{{count}} invoice",
+      "invoices_other": "{{count}} invoices"
+    },
+    "status": {
+      "upcoming": "Upcoming / in clinic"
+    },
+    "lateCancellations": "{{late}} of {{total}} cancellations came less than 24 hours before the visit.",
+    "heatCell_one": "{{day}}, {{hour}}: {{count}} appointment",
+    "heatCell_other": "{{day}}, {{hour}}: {{count}} appointments",
+    "funnel": {
+      "booked": "Booked",
+      "checkedIn": "Checked in",
+      "started": "Seen by the doctor",
+      "completed": "Completed",
+      "kept": "{{value}}% went on"
+    },
+    "leadTime": {
+      "0": "Same day",
+      "1-2": "1–2 days",
+      "3-7": "3–7 days",
+      "8-14": "1–2 weeks",
+      "15-30": "2–4 weeks",
+      "31+": "Over a month"
+    },
+    "newPatients": "New patients",
+    "patientsLabel": "Patients",
+    "sex": {
+      "male": "Men · {{count}}",
+      "female": "Women · {{count}}"
+    },
+    "ageYears": "Age in years, active patients",
+    "allergiesLabel": "allergies",
+    "bySeverity": "By severity",
+    "noAllergies": "No allergies are recorded for active patients.",
+    "noConditions": "No active chronic conditions are recorded.",
+    "series": {
+      "started": "Started",
+      "closed": "Closed"
+    },
+    "readings": "readings",
+    "bp": {
+      "NORMAL": "Normal (<120/80)",
+      "ELEVATED": "Elevated (120–129)",
+      "STAGE_1": "Stage 1 (130–139 / 80–89)",
+      "STAGE_2": "Stage 2 (≥140 / ≥90)",
+      "note": "Blood pressure readings of the period, by ACC/AHA category."
+    },
+    "bmi": {
+      "UNDER": "Underweight (<18.5)",
+      "NORMAL": "Healthy (18.5–24.9)",
+      "OVER": "Overweight (25–29.9)",
+      "OBESE": "Obese (≥30)",
+      "healthyShare": "of BMI readings in the healthy range"
+    },
+    "noFindings": "No body map findings in this period.",
+    "lab": {
+      "waiting": "Waiting for a sample",
+      "collected": "Sample taken",
+      "urgent": "Urgent open",
+      "doneToday": "Done today",
+      "normal": "Normal",
+      "abnormal": "Abnormal",
+      "normalOrWaiting": "Normal or waiting",
+      "abnormalShare": "abnormal results (30 days)",
+      "turnaround": "Average turnaround {{value}}",
+      "done30_one": "{{count}} result in 30 days",
+      "done30_other": "{{count}} results in 30 days",
+      "abnormalCount_one": "{{count}} abnormal",
+      "abnormalCount_other": "{{count}} abnormal"
+    },
+    "owed": "Owed",
+    "invoicesLabel": "Invoices",
+    "nothingOwed": "Nothing is owed right now.",
+    "aging": {
+      "0": "Not due",
+      "1-30": "1–30 d",
+      "31-60": "31–60 d",
+      "61-90": "61–90 d",
+      "90+": "90+ d"
+    },
+    "collectionRate": "of the invoiced amount collected",
+    "daysToPay": "Average days to pay",
+    "discounts": "Discounts given",
+    "activeStaff": "active staff",
+    "staff": {
+      "invited": "Invited, not joined yet",
+      "awayToday": "Away today",
+      "hours": "Scheduled hours",
+      "doctors": "Doctors",
+      "daysThisYear": "Days off this year",
+      "next30": "Next 30 days",
+      "nobodyAway": "Nobody is away in the next 30 days."
+    },
+    "files": {
+      "stored": "Stored files",
+      "size": "Total size",
+      "uploaded": "Uploaded",
+      "deleted": "Deleted",
+      "byCategory": "Size by category",
+      "kinds": {
+        "pdf": "PDF",
+        "image": "Images",
+        "word": "Word",
+        "excel": "Excel",
+        "other": "Other"
+      }
+    },
+    "activity": {
+      "events": "Actions",
+      "activeUsers": "Active users",
+      "dayCell_one": "{{date}}: {{count}} action",
+      "dayCell_other": "{{date}}: {{count}} actions",
+      "otherSource": "Other",
+      "byRole": "By role",
+      "byTemplate": "By email type",
+      "readRate_one": "of {{count}} notification read",
+      "readRate_other": "of {{count}} notifications read"
+    },
+    "health": {
+      "allUp": "All services are running.",
+      "down_one": "{{count}} service is not answering",
+      "down_other": "{{count}} services are not answering",
+      "up": "Running",
+      "downOne": "Not answering",
+      "services": {
+        "redis": "Cache (Redis)",
+        "auth-service": "Sign-in",
+        "staff-service": "Staff",
+        "patient-service": "Patients",
+        "appointment-service": "Appointments",
+        "medical-record-service": "Medical records",
+        "billing-service": "Billing",
+        "file-service": "Files",
+        "notification-history-service": "Notifications & history",
+        "configurations-service": "Settings"
+      }
+    },
+    "doctor": {
+      "today": "Today",
+      "thisWeek": "This week",
+      "vsAverage": "vs your weekly average",
+      "next7": "Next 7 days",
+      "last90": "last 90 days"
+    },
+    "icdChapters": {
+      "1": "Infectious diseases",
+      "2": "Neoplasms",
+      "3": "Blood & immune",
+      "4": "Endocrine & metabolic",
+      "5": "Mental & behavioural",
+      "6": "Nervous system",
+      "7": "Eye",
+      "8": "Ear",
+      "9": "Circulatory system",
+      "10": "Respiratory system",
+      "11": "Digestive system",
+      "12": "Skin",
+      "13": "Musculoskeletal",
+      "14": "Genitourinary",
+      "15": "Pregnancy & childbirth",
+      "16": "Perinatal",
+      "17": "Congenital",
+      "18": "Symptoms & signs",
+      "19": "Injury & poisoning",
+      "20": "External causes",
+      "21": "Health services contact",
+      "22": "Special purposes"
+    },
+    "widgets": {
+      "doctor": {
+        "overview": {
+          "title": "My appointments",
+          "desc": "Today, this week and the next 7 days, with the last 14 days as bars."
+        }
+      },
+      "appointments": {
+        "kpis": {
+          "title": "Appointments at a glance",
+          "desc": "Visits, completed, no-show and cancellation rates and the average wait, compared with the period before."
+        },
+        "trend": {
+          "title": "Appointments over time",
+          "desc": "Stacked areas per status: completed, upcoming, no-show and cancelled."
+        },
+        "status": {
+          "title": "Appointment outcome",
+          "desc": "How the period's appointments ended, as a donut."
+        },
+        "heatmap": {
+          "title": "Busiest hours",
+          "desc": "Weekday × hour heatmap of booked visits — see when the clinic is busiest."
+        },
+        "funnel": {
+          "title": "Visit funnel",
+          "desc": "From booked to checked in, seen and completed — where patients drop out."
+        },
+        "departments": {
+          "title": "Departments",
+          "desc": "Visits per department as a radar chart."
+        },
+        "doctors": {
+          "title": "Top doctors",
+          "desc": "The doctors with the most visits in the period."
+        },
+        "lead-time": {
+          "title": "Booking lead time",
+          "desc": "How far ahead patients book their visits."
+        },
+        "types": {
+          "title": "Visit types",
+          "desc": "Consultations, follow-ups and check-ups."
+        }
+      },
+      "patients": {
+        "kpis": {
+          "title": "Patients at a glance",
+          "desc": "Active patients, new this month, allergies and chronic conditions."
+        },
+        "growth": {
+          "title": "New patients",
+          "desc": "Registrations per month over the last 12 months."
+        },
+        "pyramid": {
+          "title": "Age & sex pyramid",
+          "desc": "Active patients by 10-year age band, men and women side by side."
+        },
+        "allergies": {
+          "title": "Allergies",
+          "desc": "Recorded allergies by category and severity."
+        },
+        "conditions": {
+          "title": "Chronic conditions",
+          "desc": "The most common active conditions."
+        },
+        "blood-types": {
+          "title": "Blood types",
+          "desc": "Active patients by blood group."
+        }
+      },
+      "clinical": {
+        "kpis": {
+          "title": "Clinical work at a glance",
+          "desc": "Visits, visit length, prescriptions, lab orders and abnormal results."
+        },
+        "visits": {
+          "title": "Visits per day",
+          "desc": "Visits started and closed over the period."
+        },
+        "chapters": {
+          "title": "Diagnoses by ICD-10 chapter",
+          "desc": "Which disease groups were diagnosed most, as a treemap."
+        },
+        "top-diagnoses": {
+          "title": "Most frequent diagnoses",
+          "desc": "The ICD-10 codes used most often."
+        },
+        "medications": {
+          "title": "Most prescribed medicines",
+          "desc": "Medicines on the period's prescriptions."
+        },
+        "blood-pressure": {
+          "title": "Blood pressure",
+          "desc": "Readings by guideline category."
+        },
+        "bmi": {
+          "title": "Body mass index",
+          "desc": "Share of healthy BMI and the split of all readings."
+        },
+        "body-regions": {
+          "title": "Body map hot spots",
+          "desc": "Body regions with the most findings."
+        },
+        "departments": {
+          "title": "Visits by department",
+          "desc": "Visits and distinct patients per department."
+        }
+      },
+      "lab": {
+        "queue": {
+          "title": "Lab queue",
+          "desc": "Open orders, today's results, abnormal share and turnaround."
+        },
+        "tests": {
+          "title": "Most ordered tests",
+          "desc": "Lab tests ordered most, with their abnormal results."
+        }
+      },
+      "billing": {
+        "kpis": {
+          "title": "Revenue at a glance",
+          "desc": "Collected, invoiced, still owed and overdue."
+        },
+        "monthly": {
+          "title": "Revenue per month",
+          "desc": "Money collected in each of the last 12 months."
+        },
+        "daily": {
+          "title": "Daily revenue",
+          "desc": "Money collected per day over the period."
+        },
+        "collection": {
+          "title": "Collection rate",
+          "desc": "How much of the invoiced amount has been collected."
+        },
+        "methods": {
+          "title": "Payment methods",
+          "desc": "Cash, card and bank transfer."
+        },
+        "invoice-status": {
+          "title": "Invoice status",
+          "desc": "Invoices of the period by their status now."
+        },
+        "aging": {
+          "title": "Unpaid by age",
+          "desc": "Money still owed, by days past the due date."
+        },
+        "services": {
+          "title": "Top services",
+          "desc": "The services that brought in the most."
+        },
+        "departments": {
+          "title": "Revenue by department",
+          "desc": "Money collected per department."
+        }
+      },
+      "staff": {
+        "composition": {
+          "title": "Team by role",
+          "desc": "Active staff by role, with invites and absences."
+        },
+        "departments": {
+          "title": "Team by department",
+          "desc": "Each department's staff, stacked by role."
+        },
+        "coverage": {
+          "title": "Doctor hours per weekday",
+          "desc": "Scheduled doctor hours for each day of the week."
+        },
+        "time-off": {
+          "title": "Time off",
+          "desc": "Who is away in the next 30 days and days off this year."
+        }
+      },
+      "files": {
+        "storage": {
+          "title": "File storage",
+          "desc": "Stored files by category and type, and uploads per day."
+        }
+      },
+      "activity": {
+        "calendar": {
+          "title": "Activity calendar",
+          "desc": "Actions per day over the last 26 weeks."
+        },
+        "sources": {
+          "title": "Activity by module",
+          "desc": "Which modules and roles generate the most actions."
+        },
+        "hourly": {
+          "title": "Activity by hour",
+          "desc": "When during the day the team works in the system."
+        },
+        "actors": {
+          "title": "Most active users",
+          "desc": "The people with the most actions in the period."
+        },
+        "emails": {
+          "title": "Emails",
+          "desc": "Sent and failed emails per day, by type."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "desc": "In-app notifications by type and how many were read."
+        }
+      },
+      "general": {
+        "health": {
+          "title": "System status",
+          "desc": "Every service and its response time, refreshed every 30 seconds."
+        },
+        "quick-access": {
+          "title": "Quick access",
+          "desc": "Shortcuts to the pages you can open."
+        }
+      }
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -1010,6 +1538,10 @@
       "update": {
         "label": "Edit staff profiles",
         "description": "Change department, title and contact details."
+      },
+      "stats": {
+        "label": "Team statistics",
+        "description": "See the team make-up, time off and doctor hours on the dashboard."
       }
     },
     "schedules": {
@@ -1188,6 +1720,10 @@
       "delete_any": {
         "label": "Delete any file",
         "description": "Delete files uploaded by anyone."
+      },
+      "stats": {
+        "label": "Storage statistics",
+        "description": "See stored files by type and uploads per day on the dashboard."
       }
     },
     "history": {
@@ -1206,6 +1742,10 @@
       "user_read": {
         "label": "Staff member history",
         "description": "See what a staff member did and the changes made to them."
+      },
+      "stats": {
+        "label": "Activity statistics",
+        "description": "See system activity, emails and notifications on the dashboard."
       }
     },
     "emails": {
@@ -2901,6 +3441,7 @@
       "palette": "Search and commands",
       "search": "Focus the page search",
       "help": "Show shortcuts",
+      "helpPanel": "Open / close the help panel",
       "sidebar": "Collapse / expand the sidebar",
       "close": "Close the window",
       "create": "New record (patient, appointment, staff, department)",
@@ -2919,7 +3460,8 @@
       "groups": {
         "patients": "Patients",
         "actions": "Commands",
-        "pages": "Pages"
+        "pages": "Pages",
+        "help": "Help"
       },
       "actions": {
         "newPatient": "Register a patient",
@@ -3140,6 +3682,130 @@
       "spine": "The spine holds the body up and protects the spinal cord. Most back and neck pain comes from vertebrae and discs.",
       "knees": "The knee joint links the thigh and shin bones. In osteoarthritis its cartilage wears away.",
       "thyroid": "The thyroid gland sits at the front of the neck and makes hormones that set the body's energy balance."
+    }
+  },
+  "help": {
+    "title": "Help",
+    "subtitle": "How to use each section",
+    "close": "Close help",
+    "searchPlaceholder": "Search help: payment, cancel, allergy…",
+    "allTopics": "All topics",
+    "thisPage": "This page",
+    "aboutThisPage": "About this page",
+    "inThisTopic": "In this topic",
+    "tips": "Tips",
+    "shortcuts": "Shortcuts",
+    "related": "Related topics",
+    "results_one": "{{count}} topic found",
+    "results_other": "{{count}} topics found",
+    "noResults": "Nothing found for “{{query}}”",
+    "noResultsText": "Try another word, such as the name of a button.",
+    "loadError": "Help could not be loaded",
+    "retry": "Try again",
+    "footerToggle": "<key></key> opens and closes",
+    "allShortcuts": "All shortcuts",
+    "paletteThisPage": "Help for this page",
+    "groups": {
+      "start": "Getting started",
+      "clinical": "Clinical work",
+      "desk": "Front desk and appointments",
+      "finance": "Finance",
+      "admin": "Administration"
+    },
+    "topics": {
+      "start": "Working in MedFlow",
+      "today": "My day",
+      "encounter": "The visit page",
+      "prescriptions": "Writing prescriptions",
+      "labQueue": "Lab queue",
+      "patients": "Patients",
+      "patientProfile": "Patient profile",
+      "appointments": "Appointments and calendar",
+      "invoices": "Invoices and payments",
+      "prices": "Price list",
+      "staff": "Staff",
+      "schedules": "Schedules and time off",
+      "permissions": "Permissions"
+    },
+    "readMore": "Read more",
+    "hintLabel": "{{title}}: quick explanation",
+    "tour": {
+      "showMe": "Show me",
+      "next": "Next",
+      "back": "Back",
+      "finish": "Done",
+      "counter": "{{current}} / {{total}}",
+      "offerTitle": "Get to know this page",
+      "offerText_one": "“{{topic}}”: a short {{count}}-step tour shows the main areas.",
+      "offerText_other": "“{{topic}}”: a short {{count}}-step tour shows the main areas.",
+      "start": "Start the tour",
+      "notNow": "No thanks"
+    },
+    "hints": {
+      "visitNotes": {
+        "title": "Visit notes",
+        "text": "Saved automatically as you type. The chief complaint is required: the visit cannot be closed without it."
+      },
+      "vitals": {
+        "title": "Vital signs",
+        "text": "A visit can have several measurements. Values outside the normal range are shown with a color, an icon and text."
+      },
+      "bodyMap": {
+        "title": "Body map",
+        "text": "Click where the pain or injury is on the model. For paired regions choose the side; to move a mark, delete it and add it again."
+      },
+      "diagnoses": {
+        "title": "Diagnoses",
+        "text": "The first diagnosis becomes primary. A category code cannot be picked; choose a more specific one. A diagnosis without a code cannot be primary."
+      },
+      "labOrders": {
+        "title": "Ordering tests",
+        "text": "Urgent orders go to the top of the queue. You are notified when a result is ready; it shows here even after the visit is closed."
+      },
+      "closeVisit": {
+        "title": "Closing the visit",
+        "text": "The chief complaint and the primary diagnosis must be in place. A closed visit cannot change, and a draft invoice is created automatically."
+      },
+      "prescriptions": {
+        "title": "Prescriptions",
+        "text": "Pick the medicine from the catalog and fill in dose, frequency and days. A medicine that matches an allergy triggers a warning."
+      },
+      "allergyWarning": {
+        "title": "Why this warning?",
+        "text": "The medicine's name or group matches one of the patient's allergies. Change the prescription, or confirm the risk and save; this is kept in the history."
+      },
+      "slots": {
+        "title": "Free times",
+        "text": "Free times come from the doctor's schedule. Times that have passed, are taken, or clash with another appointment of the patient cannot be picked."
+      },
+      "similarPatients": {
+        "title": "Possible matches",
+        "text": "This patient may already be registered. If you see them in the list, open that record instead of creating a new one."
+      },
+      "allergies": {
+        "title": "Allergies",
+        "text": "Allergies recorded here appear in the red banner at the top and are used by the prescription check. Write the name precisely."
+      },
+      "labResult": {
+        "title": "Entering a result",
+        "text": "Based on the values the system suggests “Abnormal”; check it. Saving notifies the doctor, urgently if the result is abnormal."
+      },
+      "splitPayment": {
+        "title": "Split payment",
+        "text": "Split the amount across up to 3 methods, e.g. part by card and part in cash. The last row takes whatever is left automatically."
+      },
+      "invoiceDraft": {
+        "title": "Draft",
+        "text": "Before issuing you can add services, change quantities and add a discount. Once issued, the invoice cannot change."
+      },
+      "schedule": {
+        "title": "Weekly schedule",
+        "text": "Hours must divide into whole appointments, otherwise the day turns red. Booking is based on these hours."
+      },
+      "permissions": {
+        "title": "Saving permissions",
+        "text": "Changes are marked first. Once saved, they apply to every user with that role right away."
+      }
     }
   }
 }

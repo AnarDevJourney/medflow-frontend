@@ -11,7 +11,7 @@ export function AllergyBanner({ allergies }: { allergies: Allergy[] }) {
 
   if (allergies.length === 0) {
     return (
-      <div className={styles.noAllergies} role="note">
+      <div className={styles.noAllergies} role="note" data-tour="allergy-banner">
         <SafetyCertificateOutlined aria-hidden="true" />
         {t("clinical.banner.none")}
       </div>
@@ -19,7 +19,7 @@ export function AllergyBanner({ allergies }: { allergies: Allergy[] }) {
   }
 
   return (
-    <div className={styles.banner} role="alert">
+    <div className={styles.banner} role="alert" data-tour="allergy-banner">
       <span className={styles.bannerTitle}>
         <WarningFilled aria-hidden="true" />
         {t("clinical.banner.title", { count: allergies.length })}

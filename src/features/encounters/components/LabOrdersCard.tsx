@@ -3,6 +3,7 @@ import { App, Button, Popconfirm, Tooltip } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import {
   AbnormalTag,
   LabStatusBadge,
@@ -44,6 +45,8 @@ export function LabOrdersCard({
 
   return (
     <InfoCard
+      hint={<HelpHint id="labOrders" />}
+      tour="encounter-lab"
       icon={<ExperimentOutlined />}
       title={
         <>

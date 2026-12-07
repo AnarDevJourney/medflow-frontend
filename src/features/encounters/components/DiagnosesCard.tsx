@@ -11,6 +11,7 @@ import { Alert, App, Button, Popconfirm, Tooltip } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import { OrganExplainModal, organFor, type OrganExplainTarget } from "@features/anatomy";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { isApiError } from "@lib/api/errors";
@@ -89,6 +90,8 @@ export function DiagnosesCard({
 
   return (
     <InfoCard
+      hint={<HelpHint id="diagnoses" />}
+      tour="encounter-diagnoses"
       icon={<SolutionOutlined />}
       title={
         <>

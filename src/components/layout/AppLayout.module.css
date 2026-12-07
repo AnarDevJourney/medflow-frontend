@@ -2,6 +2,11 @@
   min-height: 100vh;
 }
 
+/* Lets wide tables shrink when the help panel takes room on the right */
+.main {
+  min-width: 0;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -17,6 +22,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* A tour target around a header control */
+.tourSlot {
+  display: inline-flex;
+  align-items: center;
 }
 
 .content {

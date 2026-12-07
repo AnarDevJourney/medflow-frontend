@@ -22,6 +22,7 @@ import {
 } from "../services/invoicesService";
 import { decimalSeparator, formatMoney } from "../utils/money";
 import styles from "./Billing.module.css";
+import { HelpHint } from "@features/help";
 
 const ICON: Record<PaymentMethod, React.ReactNode> = {
   CASH: <WalletOutlined />,
@@ -73,7 +74,10 @@ export function PaymentModal({
 
   // split: every part's amount in cents (the auto part takes the rest)
   const typedCents = (except: number) =>
-    parts.reduce((sum, p) => (p.key === except || p.auto ? sum : sum + toCents(p.amount ?? 0)), 0);
+    parts.reduce(
+      (sum, p) => (p.key === except || p.auto ? sum : sum + toCents(p.amount ?? 0)),
+      0,
+    );
   const partCents = (p: Part) =>
     p.auto ? Math.max(0, toCents(balance) - typedCents(p.key)) : toCents(p.amount ?? 0);
   const splitCents = parts.reduce((sum, p) => sum + partCents(p), 0);
@@ -97,7 +101,13 @@ export function PaymentModal({
       );
       return [
         ...frozen,
-        { key: Math.max(...all.map((p) => p.key)) + 1, method: free, amount: null, reference: "", auto: true },
+        {
+          key: Math.max(...all.map((p) => p.key)) + 1,
+          method: free,
+          amount: null,
+          reference: "",
+          auto: true,
+        },
       ];
     });
 
@@ -105,7 +115,8 @@ export function PaymentModal({
     setParts((all) => {
       const rest = all.filter((p) => p.key !== key);
       // nothing left fills the balance by itself → the last one does
-      if (!rest.some((p) => p.auto)) rest[rest.length - 1] = { ...rest[rest.length - 1], auto: true };
+      if (!rest.some((p) => p.auto))
+        rest[rest.length - 1] = { ...rest[rest.length - 1], auto: true };
       return rest;
     });
 
@@ -237,7 +248,10 @@ export function PaymentModal({
 
           <label className={styles.splitToggle} htmlFor={`${id}-split`}>
             <span className={styles.splitToggleText}>
-              <span className={styles.payLabel}>{t("invoices.payment.split")}</span>
+              <span className={styles.payLabel}>
+                {t("invoices.payment.split")}
+                <HelpHint id="splitPayment" />
+              </span>
               <span className={styles.muted}>{t("invoices.payment.splitHint")}</span>
             </span>
             <Switch id={`${id}-split`} checked={split} onChange={setSplit} />
@@ -277,7 +291,10 @@ export function PaymentModal({
                   aria-labelledby={`${id}-method`}
                   value={method}
                   onChange={setMethod}
-                  options={PAYMENT_METHODS.map((m) => ({ value: m, label: methodLabel(m) }))}
+                  options={PAYMENT_METHODS.map((m) => ({
+                    value: m,
+                    label: methodLabel(m),
+                  }))}
                 />
               </div>
               {method !== "CASH" && (
@@ -299,7 +316,9 @@ export function PaymentModal({
           {split && (
             <div className={styles.splitParts}>
               {parts.map((p, index) => {
-                const used = new Set(parts.filter((o) => o.key !== p.key).map((o) => o.method));
+                const used = new Set(
+                  parts.filter((o) => o.key !== p.key).map((o) => o.method),
+                );
                 const cents = partCents(p);
                 return (
                   <div key={p.key} className={styles.splitPart}>
@@ -341,7 +360,9 @@ export function PaymentModal({
                       />
                     </div>
                     {p.method !== "CASH" &&
-                      referenceInput(p.method, p.reference, (v) => updatePart(p.key, { reference: v }))}
+                      referenceInput(p.method, p.reference, (v) =>
+                        updatePart(p.key, { reference: v }),
+                      )}
                   </div>
                 );
               })}
@@ -367,7 +388,9 @@ export function PaymentModal({
                   {t("invoices.payment.overBalance", { over: money(overCents / 100) })}
                 </span>
               ) : zeroPart ? (
-                <span className={styles.splitError}>{t("invoices.payment.zeroPart")}</span>
+                <span className={styles.splitError}>
+                  {t("invoices.payment.zeroPart")}
+                </span>
               ) : (
                 overCents < 0 && (
                   <span className={styles.muted}>

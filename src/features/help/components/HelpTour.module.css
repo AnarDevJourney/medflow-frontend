@@ -1,0 +1,20 @@
+/* AntD Tour, quieter: tabular step counter, roomier text */
+.tour :global(.ant-tour-description) {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.tour :global(.ant-tour-title) {
+  font-weight: 600;
+}
+
+.tour :global(.ant-tour-container) {
+  max-width: 340px;
+}
+
+.counter {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}

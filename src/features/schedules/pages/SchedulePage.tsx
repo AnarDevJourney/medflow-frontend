@@ -22,6 +22,7 @@ import { useScheduleText } from "../hooks/useScheduleText";
 import type { ScheduleDay } from "../services/schedulesService";
 import { weekTotals } from "../utils/schedule";
 import styles from "./SchedulePage.module.css";
+import { HelpHint } from "@features/help";
 
 // /staff/:userId/schedule — a doctor's weekly working hours and time off. schedules.manage
 // edits (active or invited doctors); schedules.read sees anyone's week,
@@ -107,7 +108,10 @@ export function SchedulePage() {
           <div className={styles.main}>
             <section className={styles.card}>
               <header className={styles.cardHeader}>
-                <h2 className={styles.cardTitle}>{t("schedules.weekTitle")}</h2>
+                <h2 className={styles.cardTitle}>
+                  {t("schedules.weekTitle")}
+                  {editable && <HelpHint id="schedule" />}
+                </h2>
                 {!editable && isDoctor && (
                   <span className={styles.readOnly}>
                     <LockOutlined /> {t("schedules.readOnly")}

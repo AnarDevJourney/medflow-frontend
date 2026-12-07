@@ -176,6 +176,17 @@ export interface RevenueStats {
     count: number;
     amount: string;
   }[];
+  // dashboard additions
+  invoiceStatus: Record<InvoiceStatus, number>; // created in the period
+  byDepartment: { name: string; amount: string; count: number }[];
+  aging: {
+    bucket: "0" | "1-30" | "31-60" | "61-90" | "90+";
+    amount: string;
+    count: number;
+  }[];
+  discounts: { amount: string; count: number };
+  avgDaysToPay: number | null;
+  averageInvoice: string;
 }
 
 export async function getRevenue(from?: string, to?: string): Promise<RevenueStats> {

@@ -5,6 +5,7 @@ import {
   LoadingOutlined,
   MacCommandOutlined,
   PlusOutlined,
+  QuestionCircleOutlined,
   SearchOutlined,
   UserAddOutlined,
   UserOutlined,
@@ -16,6 +17,9 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { NAV_ITEMS } from "@components/layout/navigation";
 import { useDebouncedValue } from "@hooks/useDebouncedValue";
+import { useHelp } from "@features/help/HelpContext";
+import { HELP_TOPIC_BY_ID } from "@features/help/topics";
+import { fold } from "@features/help/utils/search";
 import { useCan } from "@features/permissions/hooks/usePermissions";
 import { listPatients } from "@features/patients/services/patientsService";
 import { ageOf, fullName } from "@features/patients/utils/patient";
@@ -24,7 +28,7 @@ import { navShortcutFor } from "../catalog";
 import { Kbd, ShortcutKeys } from "./Kbd";
 import styles from "./CommandPalette.module.css";
 
-type GroupId = "patients" | "actions" | "pages";
+type GroupId = "patients" | "actions" | "pages" | "help";
 
 interface PaletteItem {
   id: string;
@@ -88,6 +92,7 @@ function PaletteBody({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const can = useCan();
+  const help = useHelp();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -150,6 +155,17 @@ function PaletteBody({
         },
       },
       {
+        id: "help",
+        group: "actions",
+        label: t("help.paletteThisPage"),
+        icon: <QuestionCircleOutlined />,
+        shortcut: "f1",
+        run: () => {
+          onClose();
+          help.openHelp();
+        },
+      },
+      {
         id: "shortcuts",
         group: "actions",
         label: t("shortcuts.title"),
@@ -204,12 +220,31 @@ function PaletteBody({
         }))
       : [];
 
+  // Help topics by title ("Help: Appointments and calendar")
+  const helpItems: PaletteItem[] = q
+    ? help.visibleTopics
+        .map((id) => ({ id, title: t(`help.topics.${id}`) }))
+        .filter(({ title }) => fold(title).includes(fold(q)))
+        .map(({ id, title }) => ({
+          id: `help-${id}`,
+          group: "help" as const,
+          label: title,
+          meta: t("help.title"),
+          icon: HELP_TOPIC_BY_ID.get(id)?.icon ?? <QuestionCircleOutlined />,
+          run: () => {
+            onClose();
+            help.openHelp({ topic: id });
+          },
+        }))
+    : [];
+
   const byText = (item: PaletteItem) => normalize(item.label).includes(q);
   const groups: { id: GroupId; items: PaletteItem[] }[] = q
     ? [
         { id: "patients", items: patientItems },
         { id: "pages", items: pages.filter(byText) },
         { id: "actions", items: actions.filter(byText) },
+        { id: "help", items: helpItems },
       ]
     : [
         { id: "actions", items: actions },

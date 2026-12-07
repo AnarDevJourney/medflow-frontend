@@ -12,6 +12,7 @@ import type { LabOrder } from "../services/labService";
 import { flagOf, orderTestName, parameterName, rangeText } from "../utils";
 import styles from "./Lab.module.css";
 import { LabReportField } from "./LabReportField";
+import { HelpHint } from "@features/help";
 
 // The nurse enters the result: a value per parameter (flagged against its
 // range while typing) or, for a text-only test, the report. "Outside the
@@ -126,7 +127,12 @@ export function ResultModal({
       open={order !== null}
       onClose={onClose}
       afterClose={reset}
-      title={t("lab.result.title")}
+      title={
+        <>
+          {t("lab.result.title")}
+          <HelpHint id="labResult" />
+        </>
+      }
       description={
         order
           ? `${orderTestName(order, i18n.language)} · ${order.patientName} (${order.patientMrn})`

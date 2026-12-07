@@ -1,0 +1,45 @@
+.donut {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: var(--space-6);
+}
+
+@container widget (max-width: 380px) {
+  .donut {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.centerHalf {
+  justify-content: flex-end;
+  padding-bottom: 8%;
+}
+
+.centerValue {
+  font-size: var(--font-size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.centerLabel {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}

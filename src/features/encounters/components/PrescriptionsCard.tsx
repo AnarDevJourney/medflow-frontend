@@ -9,6 +9,7 @@ import { App, Button, Popconfirm, Tooltip } from "antd";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import type { Patient } from "@features/patients/services/patientsService";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { formatDateTime } from "@lib/dayjs";
@@ -52,6 +53,8 @@ export function PrescriptionsCard({
 
   return (
     <InfoCard
+      hint={<HelpHint id="prescriptions" />}
+      tour="encounter-prescriptions"
       icon={<ContainerOutlined />}
       title={
         <>

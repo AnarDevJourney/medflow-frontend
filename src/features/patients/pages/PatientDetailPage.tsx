@@ -317,6 +317,7 @@ export function PatientDetailPage() {
       />
       <Tabs
         className={styles.tabs}
+        data-tour="patient-tabs"
         activeKey={active}
         onChange={(key) =>
           setParams(

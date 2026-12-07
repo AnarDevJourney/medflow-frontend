@@ -3,6 +3,7 @@ import { Alert } from "antd";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
 import styles from "./Encounter.module.css";
+import { HelpHint } from "@features/help";
 
 // Closing makes the visit read-only and completes the appointment. The
 // checklist mirrors the backend rules; the server still has the last word
@@ -43,7 +44,12 @@ export function CloseVisitModal({
     <AppModal
       open={open}
       onClose={onClose}
-      title={t("encounters.close.title")}
+      title={
+        <>
+          {t("encounters.close.title")}
+          <HelpHint id="closeVisit" />
+        </>
+      }
       description={t("encounters.close.description")}
       icon={<LockOutlined />}
       tone="warning"

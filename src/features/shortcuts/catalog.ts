@@ -32,6 +32,7 @@ export const GENERAL_SHORTCUTS: ShortcutGroup = {
   entries: [
     { combo: "mod+k", labelKey: "shortcuts.items.palette" },
     { combo: "/", labelKey: "shortcuts.items.search" },
+    { combo: "f1", labelKey: "shortcuts.items.helpPanel" },
     { combo: "?", labelKey: "shortcuts.items.help" },
     { combo: "[", labelKey: "shortcuts.items.sidebar" },
     { combo: "esc", labelKey: "shortcuts.items.close" },

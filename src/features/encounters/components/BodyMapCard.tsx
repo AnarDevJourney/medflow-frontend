@@ -3,6 +3,7 @@ import { Alert, App, Button, Input, Popconfirm, Segmented, Select, Slider } from
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import {
   BODY_REGION_CODES,
   BodyMapView,
@@ -28,7 +29,13 @@ import type { BodyFinding } from "../services/encountersService";
 import styles from "./BodyMap.module.css";
 
 type Draft =
-  | { mode: "new"; place: BodyPlace; point: BodyPoint | null; manual: boolean; nonce: number }
+  | {
+      mode: "new";
+      place: BodyPlace;
+      point: BodyPoint | null;
+      manual: boolean;
+      nonce: number;
+    }
   | { mode: "edit"; finding: BodyFinding };
 
 // The body map of a visit (3D phase). The visit's doctor clicks the model
@@ -78,7 +85,12 @@ export function BodyMapCard({
   // read-only and nothing marked: a line, not an empty 3D stage
   if (!editable && findings.length === 0) {
     return (
-      <InfoCard icon={<AimOutlined />} title={t("bodyMap.title")}>
+      <InfoCard
+        hint={<HelpHint id="bodyMap" />}
+        tour="encounter-bodyMap"
+        icon={<AimOutlined />}
+        title={t("bodyMap.title")}
+      >
         <p className={styles.emptyLine}>{t("bodyMap.empty")}</p>
       </InfoCard>
     );
@@ -86,6 +98,8 @@ export function BodyMapCard({
 
   return (
     <InfoCard
+      hint={<HelpHint id="bodyMap" />}
+      tour="encounter-bodyMap"
       icon={<AimOutlined />}
       title={t("bodyMap.title")}
       action={
@@ -105,7 +119,9 @@ export function BodyMapCard({
       <div className={styles.layout}>
         <BodyMapView
           pins={pins}
-          pending={draft?.mode === "new" ? { place: draft.place, point: draft.point } : null}
+          pending={
+            draft?.mode === "new" ? { place: draft.place, point: draft.point } : null
+          }
           interactive={editable}
           onPick={(place, point) => {
             setSelected(null);
@@ -191,9 +207,7 @@ function FindingList({
               <span className={styles.itemPlace}>
                 {placeLabel(t, { region: f.region, side: f.side, surface: f.surface })}
               </span>
-              <span className={styles.itemMeta}>
-                {findingSummary(t, f)}
-              </span>
+              <span className={styles.itemMeta}>{findingSummary(t, f)}</span>
               {f.note && <span className={styles.itemNote}>{f.note}</span>}
             </span>
           </button>
@@ -227,7 +241,9 @@ function FindingForm({
       ? draft.place
       : { region: "KNEE", side: "LEFT", surface: "ANTERIOR" };
   const [type, setType] = useState<FindingType>(existing?.findingType ?? "PAIN");
-  const [severity, setSeverity] = useState<FindingSeverity>(existing?.severity ?? "MODERATE");
+  const [severity, setSeverity] = useState<FindingSeverity>(
+    existing?.severity ?? "MODERATE",
+  );
   const [pain, setPain] = useState<number>(existing?.painScore ?? 5);
   const [note, setNote] = useState(existing?.note ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -242,7 +258,9 @@ function FindingForm({
   );
 
   const onError = (e: unknown) => {
-    const reason = isApiError(e) ? (e.details as { reason?: unknown } | null)?.reason : undefined;
+    const reason = isApiError(e)
+      ? (e.details as { reason?: unknown } | null)?.reason
+      : undefined;
     const known = typeof reason === "string" && t(`bodyMap.reasons.${reason}`, "");
     setError(known || errorMessage(e));
   };
@@ -373,7 +391,11 @@ function FindingForm({
               style={{ "--chip": findingColor(ft) } as React.CSSProperties}
               onClick={() => setType(ft)}
             >
-              <span className={styles.dot} style={{ background: findingColor(ft) }} aria-hidden="true" />
+              <span
+                className={styles.dot}
+                style={{ background: findingColor(ft) }}
+                aria-hidden="true"
+              />
               {t(`anatomy.types.${ft}`)}
             </button>
           ))}
@@ -386,7 +408,10 @@ function FindingForm({
           block
           value={severity}
           onChange={setSeverity}
-          options={FINDING_SEVERITIES.map((s) => ({ value: s, label: t(`anatomy.severities.${s}`) }))}
+          options={FINDING_SEVERITIES.map((s) => ({
+            value: s,
+            label: t(`anatomy.severities.${s}`),
+          }))}
         />
       </div>
 

@@ -7,6 +7,7 @@ import type { Patient } from "../services/patientsService";
 import { FIN_PATTERN, fullName } from "../utils/patient";
 import { PatientStatusTag } from "./PatientStatusTag";
 import styles from "./PatientModal.module.css";
+import { HelpHint } from "@features/help";
 
 // Possible duplicates while registering (DOC 6.1 "search first"): the same
 // FIN, or a similar full name. Only a hint — the desk decides.
@@ -39,7 +40,10 @@ export function SimilarPatients({
       <header className={styles.similarHead}>
         <WarningOutlined aria-hidden="true" />
         <span>
-          <strong>{t("patients.similar.title")}</strong>
+          <strong>
+            {t("patients.similar.title")}
+            <HelpHint id="similarPatients" />
+          </strong>
           <span className={styles.similarHint}>{t("patients.similar.hint")}</span>
         </span>
       </header>

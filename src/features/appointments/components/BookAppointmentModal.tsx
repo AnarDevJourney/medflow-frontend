@@ -25,6 +25,7 @@ import {
 import { PatientPicker, type PatientRef } from "./PatientPicker";
 import { SlotPicker } from "./SlotPicker";
 import styles from "./BookAppointmentModal.module.css";
+import { HelpHint } from "@features/help";
 
 interface BookValues {
   patient: PatientRef | null;
@@ -407,7 +408,12 @@ export function BookAppointmentModal({
         </div>
 
         <FormField
-          label={t("appointments.fields.time")}
+          label={
+            <>
+              {t("appointments.fields.time")}
+              <HelpHint id="slots" />
+            </>
+          }
           required
           error={formState.errors.startsAt}
         >

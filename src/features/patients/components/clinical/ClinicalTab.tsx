@@ -18,6 +18,7 @@ import { AllergyModal } from "./AllergyModal";
 import { AllergySeverityTag, ConditionStatusTag } from "./ClinicalTags";
 import { ConditionModal } from "./ConditionModal";
 import styles from "./Clinical.module.css";
+import { HelpHint } from "@features/help";
 
 // Allergies and chronic conditions (patients.clinical_read); adding,
 // updating and removing need patients.clinical_manage and an active record.
@@ -83,6 +84,7 @@ export function ClinicalTab({
       <InfoCard
         icon={<AlertOutlined />}
         title={t("clinical.allergies")}
+        hint={<HelpHint id="allergies" />}
         action={addButton(() => setAllergyOpen(true))}
       >
         {allergies.length === 0 ? (

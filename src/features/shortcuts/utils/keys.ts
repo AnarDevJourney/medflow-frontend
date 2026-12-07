@@ -29,7 +29,7 @@ export function keyLabel(token: string): string {
     case "arrowright":
       return "→";
     default:
-      return token.length === 1 ? token.toUpperCase() : token;
+      return token.length === 1 || /^f\d{1,2}$/.test(token) ? token.toUpperCase() : token;
   }
 }
 

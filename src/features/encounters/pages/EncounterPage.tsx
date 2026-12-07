@@ -282,6 +282,7 @@ export function EncounterPage() {
               <Button
                 type="primary"
                 icon={<LockOutlined />}
+                data-tour="encounter-close"
                 onClick={() => {
                   setCloseError(null);
                   setClosing(true);

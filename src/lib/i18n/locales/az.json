@@ -342,8 +342,536 @@
       "afternoon": "Günortanız xeyir, {{name}}",
       "evening": "Axşamınız xeyir, {{name}}"
     },
-    "lead": "Rolunuzun panel vidcetləri — bugünkü növbə, laboratoriya sifarişləri, gəlir — hər modul hazırlandıqca burada görünəcək.",
-    "quickAccess": "Sürətli keçid"
+    "lead": "Daxil ola bildiyiniz bütün modulların canlı göstəriciləri — dövrü seçin, kartların yerini və ölçüsünü dəyişin.",
+    "quickAccess": "Sürətli keçid",
+    "saveError": "Panelin düzülüşü yadda saxlanmadı",
+    "period": "Dövr",
+    "periods": {
+      "short": {
+        "7d": "7 gün",
+        "30d": "30 gün",
+        "90d": "90 gün",
+        "365d": "12 ay"
+      },
+      "long": {
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün",
+        "90d": "Son 90 gün",
+        "365d": "Son 12 ay"
+      }
+    },
+    "now": "Hazırda",
+    "open": "Modulu aç",
+    "vsPrevious": "əvvəlki dövrə görə",
+    "vsLastMonth": "keçən aya görə",
+    "less": "Az",
+    "more": "Çox",
+    "other": "Digər",
+    "unknown": "Qeyd olunmayıb",
+    "empty": {
+      "title": "Hələ göstəriləcək məlumat yoxdur",
+      "text": "Bu dövr üçün məlumat yoxdur. Daha uzun dövr seçin."
+    },
+    "emptyAll": {
+      "title": "Paneliniz boşdur",
+      "text": "Bütün kartlar gizlədilib. Görmək istədiyiniz qrafikləri əlavə edin."
+    },
+    "edit": {
+      "start": "Fərdiləşdir",
+      "done": "Hazırdır",
+      "add": "Vidcet əlavə et",
+      "reset": "Düzülüşü sıfırla",
+      "resetTitle": "Panel sıfırlansın?",
+      "resetText": "Rolunuz üçün standart kartlar standart sıra və ölçülərlə qayıdır. Seçilmiş dövr qalır.",
+      "hint": "Kartı tutacağından sürüşdürüb yerini dəyişin, ölçüsünü seçin və ya gizlədin. Dəyişikliklər dərhal yadda saxlanır.",
+      "move": "“{{name}}” kartını köçür",
+      "size": "Kartın ölçüsü",
+      "hide": "Gizlət",
+      "hideNamed": "“{{name}}” kartını gizlət"
+    },
+    "sizes": {
+      "s": "Kiçik (¼ en)",
+      "m": "Orta (⅓ en)",
+      "l": "Böyük (½ en)",
+      "xl": "Çox böyük (⅔ en)",
+      "full": "Tam en",
+      "short": {
+        "s": "S",
+        "m": "M",
+        "l": "L",
+        "xl": "XL",
+        "full": "Tam"
+      }
+    },
+    "gallery": {
+      "title": "Vidcetlər",
+      "description": "{{total}} vidcetdən {{shown}} paneldədir. Əlavə olunanlar sona düşür.",
+      "search": "Vidcet axtar",
+      "all": "Hamısı",
+      "add": "Əlavə et",
+      "added": "Paneldə"
+    },
+    "modules": {
+      "general": "Ümumi",
+      "appointments": "Qəbullar",
+      "patients": "Pasiyentlər",
+      "clinical": "Klinik",
+      "lab": "Laboratoriya",
+      "billing": "Ödənişlər",
+      "staff": "Komanda",
+      "files": "Fayllar",
+      "activity": "Sistem fəaliyyəti"
+    },
+    "kinds": {
+      "kpi": "Əsas göstəricilər",
+      "area": "Sahə qrafiki",
+      "line": "Xətt qrafiki",
+      "bar": "Sütun qrafiki",
+      "stacked": "Yığılmış sütunlar",
+      "donut": "Halqa",
+      "gauge": "Göstərici",
+      "heatmap": "İstilik xəritəsi",
+      "calendar": "Təqvim xəritəsi",
+      "funnel": "Huni",
+      "treemap": "Ağac xəritəsi",
+      "radar": "Radar",
+      "pyramid": "Piramida",
+      "ranking": "Reytinq",
+      "list": "Siyahı",
+      "histogram": "Histoqram"
+    },
+    "units": {
+      "minutes_one": "{{count}} dəq",
+      "minutes_other": "{{count}} dəq",
+      "hours_one": "{{count}} saat",
+      "hours_other": "{{count}} saat",
+      "hoursMinutes": "{{h}} saat {{m}} dəq",
+      "days_one": "{{value}} gün",
+      "days_other": "{{value}} gün"
+    },
+    "kpi": {
+      "visits": "Qəbullar",
+      "completed": "Tamamlanan",
+      "noShowRate": "Gəlməmə faizi",
+      "noShowCount_one": "{{count}} nəfər gəlmədi",
+      "noShowCount_other": "{{count}} nəfər gəlmədi",
+      "cancelRate": "Ləğv faizi",
+      "cancelCount_one": "{{count}} ləğv",
+      "cancelCount_other": "{{count}} ləğv",
+      "avgWait": "Orta gözləmə",
+      "avgVisit": "qəbul {{value}} çəkir",
+      "activePatients": "Aktiv pasiyentlər",
+      "inactive_one": "{{count}} deaktiv",
+      "inactive_other": "{{count}} deaktiv",
+      "newThisMonth": "Bu ay yeni",
+      "withAllergies": "Allergiyası olan",
+      "ofActive": "aktiv pasiyentlərin {{value}}%-i",
+      "chronic": "Aktiv xroniki xəstəliklər",
+      "resolved_one": "{{count}} sağalıb",
+      "resolved_other": "{{count}} sağalıb",
+      "encounters": "Müayinələr",
+      "avgVisitLength": "Orta müayinə müddəti",
+      "patientsSeen_one": "{{count}} pasiyent qəbul edilib",
+      "patientsSeen_other": "{{count}} pasiyent qəbul edilib",
+      "prescriptions": "Reseptlər",
+      "overrides_one": "{{count}} allergiya xəbərdarlığına baxmayaraq",
+      "overrides_other": "{{count}} allergiya xəbərdarlığına baxmayaraq",
+      "noOverrides": "Allergiya xəbərdarlığı keçilməyib",
+      "labOrders": "Laboratoriya sifarişləri",
+      "turnaround": "nəticə {{value}} ərzində",
+      "abnormal": "Anormal nəticələr",
+      "followUp": "təkrar baxış {{value}} müayinədə",
+      "collected": "Yığılan",
+      "invoiced": "Hesablanan",
+      "avgInvoice": "orta hesab {{value}}",
+      "outstanding": "Qalan borc",
+      "overdue": "Gecikmiş",
+      "invoices_one": "{{count}} hesab",
+      "invoices_other": "{{count}} hesab"
+    },
+    "status": {
+      "upcoming": "Gözlənilən / klinikada"
+    },
+    "lateCancellations": "{{total}} ləğvdən {{late}}-i qəbuldan 24 saatdan az əvvəl edilib.",
+    "heatCell_one": "{{day}}, {{hour}}: {{count}} qəbul",
+    "heatCell_other": "{{day}}, {{hour}}: {{count}} qəbul",
+    "funnel": {
+      "booked": "Yazılıb",
+      "checkedIn": "Gəlib",
+      "started": "Həkim baxıb",
+      "completed": "Tamamlanıb",
+      "kept": "{{value}}% davam edib"
+    },
+    "leadTime": {
+      "0": "Həmin gün",
+      "1-2": "1–2 gün",
+      "3-7": "3–7 gün",
+      "8-14": "1–2 həftə",
+      "15-30": "2–4 həftə",
+      "31+": "Bir aydan çox"
+    },
+    "newPatients": "Yeni pasiyentlər",
+    "patientsLabel": "Pasiyentlər",
+    "sex": {
+      "male": "Kişilər · {{count}}",
+      "female": "Qadınlar · {{count}}"
+    },
+    "ageYears": "Yaş (il), aktiv pasiyentlər",
+    "allergiesLabel": "allergiya",
+    "bySeverity": "Ağırlığa görə",
+    "noAllergies": "Aktiv pasiyentlərdə allergiya qeyd olunmayıb.",
+    "noConditions": "Aktiv xroniki xəstəlik qeyd olunmayıb.",
+    "series": {
+      "started": "Başlanan",
+      "closed": "Bağlanan"
+    },
+    "readings": "ölçmə",
+    "bp": {
+      "NORMAL": "Normal (<120/80)",
+      "ELEVATED": "Yüksəlmiş (120–129)",
+      "STAGE_1": "1-ci dərəcə (130–139 / 80–89)",
+      "STAGE_2": "2-ci dərəcə (≥140 / ≥90)",
+      "note": "Dövrün təzyiq ölçmələri, ACC/AHA kateqoriyalarına görə."
+    },
+    "bmi": {
+      "UNDER": "Arıq (<18,5)",
+      "NORMAL": "Normal (18,5–24,9)",
+      "OVER": "Artıq çəki (25–29,9)",
+      "OBESE": "Piylənmə (≥30)",
+      "healthyShare": "BKİ ölçmələri normal həddədir"
+    },
+    "noFindings": "Bu dövrdə bədən xəritəsində tapıntı yoxdur.",
+    "lab": {
+      "waiting": "Nümunə gözləyir",
+      "collected": "Nümunə alınıb",
+      "urgent": "Təcili açıq",
+      "doneToday": "Bu gün hazır",
+      "normal": "Normal",
+      "abnormal": "Anormal",
+      "normalOrWaiting": "Normal və ya gözləyən",
+      "abnormalShare": "anormal nəticələr (30 gün)",
+      "turnaround": "Orta hazırlanma {{value}}",
+      "done30_one": "30 gündə {{count}} nəticə",
+      "done30_other": "30 gündə {{count}} nəticə",
+      "abnormalCount_one": "{{count}} anormal",
+      "abnormalCount_other": "{{count}} anormal"
+    },
+    "owed": "Borc",
+    "invoicesLabel": "Hesablar",
+    "nothingOwed": "Hazırda borc yoxdur.",
+    "aging": {
+      "0": "Vaxtı var",
+      "1-30": "1–30 g",
+      "31-60": "31–60 g",
+      "61-90": "61–90 g",
+      "90+": "90+ g"
+    },
+    "collectionRate": "hesablanan məbləğin yığılan hissəsi",
+    "daysToPay": "Orta ödəniş müddəti",
+    "discounts": "Verilən endirimlər",
+    "activeStaff": "aktiv əməkdaş",
+    "staff": {
+      "invited": "Dəvət olunub, qoşulmayıb",
+      "awayToday": "Bu gün işdə deyil",
+      "hours": "Planlı saatlar",
+      "doctors": "Həkimlər",
+      "daysThisYear": "Bu il istirahət günləri",
+      "next30": "Növbəti 30 gün",
+      "nobodyAway": "Növbəti 30 gündə heç kim məzuniyyətdə deyil."
+    },
+    "files": {
+      "stored": "Saxlanılan fayllar",
+      "size": "Ümumi həcm",
+      "uploaded": "Yüklənib",
+      "deleted": "Silinib",
+      "byCategory": "Kateqoriyaya görə həcm",
+      "kinds": {
+        "pdf": "PDF",
+        "image": "Şəkillər",
+        "word": "Word",
+        "excel": "Excel",
+        "other": "Digər"
+      }
+    },
+    "activity": {
+      "events": "Əməliyyatlar",
+      "activeUsers": "Aktiv istifadəçilər",
+      "dayCell_one": "{{date}}: {{count}} əməliyyat",
+      "dayCell_other": "{{date}}: {{count}} əməliyyat",
+      "otherSource": "Digər",
+      "byRole": "Rola görə",
+      "byTemplate": "E-poçt növünə görə",
+      "readRate_one": "{{count}} bildirişdən oxunan",
+      "readRate_other": "{{count}} bildirişdən oxunan"
+    },
+    "health": {
+      "allUp": "Bütün servislər işləyir.",
+      "down_one": "{{count}} servis cavab vermir",
+      "down_other": "{{count}} servis cavab vermir",
+      "up": "İşləyir",
+      "downOne": "Cavab vermir",
+      "services": {
+        "redis": "Keş (Redis)",
+        "auth-service": "Giriş",
+        "staff-service": "Əməkdaşlar",
+        "patient-service": "Pasiyentlər",
+        "appointment-service": "Qəbullar",
+        "medical-record-service": "Tibbi qeydlər",
+        "billing-service": "Ödənişlər",
+        "file-service": "Fayllar",
+        "notification-history-service": "Bildirişlər və tarixçə",
+        "configurations-service": "Ayarlar"
+      }
+    },
+    "doctor": {
+      "today": "Bu gün",
+      "thisWeek": "Bu həftə",
+      "vsAverage": "həftəlik ortalamanıza görə",
+      "next7": "Növbəti 7 gün",
+      "last90": "son 90 gün"
+    },
+    "icdChapters": {
+      "1": "İnfeksion xəstəliklər",
+      "2": "Şişlər",
+      "3": "Qan və immunitet",
+      "4": "Endokrin və metabolik",
+      "5": "Psixi pozuntular",
+      "6": "Sinir sistemi",
+      "7": "Göz",
+      "8": "Qulaq",
+      "9": "Qan dövranı sistemi",
+      "10": "Tənəffüs sistemi",
+      "11": "Həzm sistemi",
+      "12": "Dəri",
+      "13": "Dayaq-hərəkət sistemi",
+      "14": "Sidik-cinsiyyət sistemi",
+      "15": "Hamiləlik və doğuş",
+      "16": "Perinatal dövr",
+      "17": "Anadangəlmə",
+      "18": "Simptomlar və əlamətlər",
+      "19": "Travma və zəhərlənmə",
+      "20": "Xarici səbəblər",
+      "21": "Səhiyyəyə müraciət",
+      "22": "Xüsusi məqsədli"
+    },
+    "widgets": {
+      "doctor": {
+        "overview": {
+          "title": "Mənim qəbullarım",
+          "desc": "Bu gün, bu həftə və növbəti 7 gün; son 14 gün sütunlarla."
+        }
+      },
+      "appointments": {
+        "kpis": {
+          "title": "Qəbullar qısaca",
+          "desc": "Qəbullar, tamamlananlar, gəlməmə və ləğv faizi, orta gözləmə — əvvəlki dövrlə müqayisədə."
+        },
+        "trend": {
+          "title": "Qəbulların dinamikası",
+          "desc": "Statuslara görə yığılmış sahələr: tamamlanan, gözlənilən, gəlməyən və ləğv edilən."
+        },
+        "status": {
+          "title": "Qəbulların nəticəsi",
+          "desc": "Dövrün qəbullarının necə bitdiyi, halqa qrafiki ilə."
+        },
+        "heatmap": {
+          "title": "Ən sıx saatlar",
+          "desc": "Həftənin günü × saat istilik xəritəsi — klinikanın ən yüklü vaxtları."
+        },
+        "funnel": {
+          "title": "Qəbul hunisi",
+          "desc": "Yazılışdan gəlişə, həkim baxışına və tamamlanmaya — pasiyentlər harada itir."
+        },
+        "departments": {
+          "title": "Şöbələr",
+          "desc": "Şöbələrə görə qəbullar, radar qrafiki ilə."
+        },
+        "doctors": {
+          "title": "Ən çox qəbul edən həkimlər",
+          "desc": "Dövrdə ən çox qəbulu olan həkimlər."
+        },
+        "lead-time": {
+          "title": "Yazılış müddəti",
+          "desc": "Pasiyentlər qəbula nə qədər əvvəldən yazılır."
+        },
+        "types": {
+          "title": "Qəbul növləri",
+          "desc": "Konsultasiya, təkrar baxış və profilaktik müayinə."
+        }
+      },
+      "patients": {
+        "kpis": {
+          "title": "Pasiyentlər qısaca",
+          "desc": "Aktiv pasiyentlər, bu ay yenilər, allergiyalar və xroniki xəstəliklər."
+        },
+        "growth": {
+          "title": "Yeni pasiyentlər",
+          "desc": "Son 12 ayda aylıq qeydiyyatlar."
+        },
+        "pyramid": {
+          "title": "Yaş və cins piramidası",
+          "desc": "Aktiv pasiyentlər 10 illik yaş qruplarına görə, kişi və qadın yan-yana."
+        },
+        "allergies": {
+          "title": "Allergiyalar",
+          "desc": "Qeyd olunmuş allergiyalar kateqoriya və ağırlığa görə."
+        },
+        "conditions": {
+          "title": "Xroniki xəstəliklər",
+          "desc": "Ən çox rast gəlinən aktiv xəstəliklər."
+        },
+        "blood-types": {
+          "title": "Qan qrupları",
+          "desc": "Aktiv pasiyentlər qan qrupuna görə."
+        }
+      },
+      "clinical": {
+        "kpis": {
+          "title": "Klinik iş qısaca",
+          "desc": "Müayinələr, müddət, reseptlər, laboratoriya sifarişləri və anormal nəticələr."
+        },
+        "visits": {
+          "title": "Gündəlik müayinələr",
+          "desc": "Dövr ərzində başlanan və bağlanan müayinələr."
+        },
+        "chapters": {
+          "title": "Diaqnozlar ICD-10 bölmələrinə görə",
+          "desc": "Hansı xəstəlik qrupları daha çox qoyulub — ağac xəritəsi ilə."
+        },
+        "top-diagnoses": {
+          "title": "Ən çox qoyulan diaqnozlar",
+          "desc": "Ən çox istifadə olunan ICD-10 kodları."
+        },
+        "medications": {
+          "title": "Ən çox yazılan dərmanlar",
+          "desc": "Dövrün reseptlərindəki dərmanlar."
+        },
+        "blood-pressure": {
+          "title": "Arterial təzyiq",
+          "desc": "Ölçmələr tövsiyə kateqoriyalarına görə."
+        },
+        "bmi": {
+          "title": "Bədən kütlə indeksi",
+          "desc": "Normal BKİ payı və bütün ölçmələrin bölgüsü."
+        },
+        "body-regions": {
+          "title": "Bədən xəritəsində qaynar nöqtələr",
+          "desc": "Ən çox tapıntı olan bədən nahiyələri."
+        },
+        "departments": {
+          "title": "Şöbələrə görə müayinələr",
+          "desc": "Hər şöbədə müayinələr və fərqli pasiyentlər."
+        }
+      },
+      "lab": {
+        "queue": {
+          "title": "Laboratoriya növbəsi",
+          "desc": "Açıq sifarişlər, bugünkü nəticələr, anormal pay və hazırlanma müddəti."
+        },
+        "tests": {
+          "title": "Ən çox sifariş olunan analizlər",
+          "desc": "Ən çox sifariş edilən analizlər və onların anormal nəticələri."
+        }
+      },
+      "billing": {
+        "kpis": {
+          "title": "Gəlir qısaca",
+          "desc": "Yığılan, hesablanan, qalan borc və gecikmiş məbləğ."
+        },
+        "monthly": {
+          "title": "Aylıq gəlir",
+          "desc": "Son 12 ayın hər birində yığılan məbləğ."
+        },
+        "daily": {
+          "title": "Gündəlik gəlir",
+          "desc": "Dövr ərzində gündəlik yığılan məbləğ."
+        },
+        "collection": {
+          "title": "Yığım faizi",
+          "desc": "Hesablanan məbləğin nə qədəri yığılıb."
+        },
+        "methods": {
+          "title": "Ödəniş üsulları",
+          "desc": "Nağd, kart və bank köçürməsi."
+        },
+        "invoice-status": {
+          "title": "Hesabların statusu",
+          "desc": "Dövrün hesabları indiki statusuna görə."
+        },
+        "aging": {
+          "title": "Ödənilməmiş borcun yaşı",
+          "desc": "Qalan borc ödəniş tarixindən keçən günlərə görə."
+        },
+        "services": {
+          "title": "Ən gəlirli xidmətlər",
+          "desc": "Ən çox gəlir gətirən xidmətlər."
+        },
+        "departments": {
+          "title": "Şöbələrə görə gəlir",
+          "desc": "Hər şöbə üzrə yığılan məbləğ."
+        }
+      },
+      "staff": {
+        "composition": {
+          "title": "Komanda rollara görə",
+          "desc": "Aktiv əməkdaşlar rollara görə, dəvətlər və işdə olmayanlar."
+        },
+        "departments": {
+          "title": "Komanda şöbələrə görə",
+          "desc": "Hər şöbənin əməkdaşları, rollara görə yığılmış."
+        },
+        "coverage": {
+          "title": "Həftənin günlərinə görə həkim saatları",
+          "desc": "Hər gün üçün planlaşdırılmış həkim saatları."
+        },
+        "time-off": {
+          "title": "Məzuniyyətlər",
+          "desc": "Növbəti 30 gündə kim işdə olmayacaq və bu ilin istirahət günləri."
+        }
+      },
+      "files": {
+        "storage": {
+          "title": "Fayl anbarı",
+          "desc": "Saxlanılan fayllar kateqoriya və növə görə, gündəlik yükləmələr."
+        }
+      },
+      "activity": {
+        "calendar": {
+          "title": "Fəaliyyət təqvimi",
+          "desc": "Son 26 həftədə gündəlik əməliyyatlar."
+        },
+        "sources": {
+          "title": "Modullara görə fəaliyyət",
+          "desc": "Hansı modullar və rollar daha çox əməliyyat edir."
+        },
+        "hourly": {
+          "title": "Saatlara görə fəaliyyət",
+          "desc": "Komanda gün ərzində sistemdə nə vaxt işləyir."
+        },
+        "actors": {
+          "title": "Ən aktiv istifadəçilər",
+          "desc": "Dövrdə ən çox əməliyyat edən şəxslər."
+        },
+        "emails": {
+          "title": "E-poçtlar",
+          "desc": "Gündəlik göndərilən və alınmayan e-poçtlar, növlərinə görə."
+        },
+        "notifications": {
+          "title": "Bildirişlər",
+          "desc": "Tətbiqdaxili bildirişlər növə görə və oxunma faizi."
+        }
+      },
+      "general": {
+        "health": {
+          "title": "Sistem vəziyyəti",
+          "desc": "Hər servis və cavab müddəti, 30 saniyədən bir yenilənir."
+        },
+        "quick-access": {
+          "title": "Sürətli keçid",
+          "desc": "Aça bildiyiniz səhifələrə qısayollar."
+        }
+      }
+    }
   },
   "notifications": {
     "title": "Bildirişlər",
@@ -1010,6 +1538,10 @@
       "update": {
         "label": "Əməkdaş profillərini redaktə etmək",
         "description": "Şöbə, vəzifə və əlaqə məlumatlarını dəyişmək."
+      },
+      "stats": {
+        "label": "Komanda statistikası",
+        "description": "İdarə panelində komandanın tərkibini, məzuniyyətləri və həkim saatlarını görmək."
       }
     },
     "schedules": {
@@ -1188,6 +1720,10 @@
       "delete_any": {
         "label": "İstənilən faylı silmək",
         "description": "Başqasının yüklədiyi faylı da silmək."
+      },
+      "stats": {
+        "label": "Fayl statistikası",
+        "description": "İdarə panelində saxlanılan faylları növə görə və gündəlik yükləmələri görmək."
       }
     },
     "history": {
@@ -1206,6 +1742,10 @@
       "user_read": {
         "label": "Əməkdaşın tarixçəsi",
         "description": "Bir əməkdaşın etdiyi əməliyyatları və onunla bağlı dəyişiklikləri görmək."
+      },
+      "stats": {
+        "label": "Fəaliyyət statistikası",
+        "description": "İdarə panelində sistem fəaliyyətini, e-poçtları və bildirişləri görmək."
       }
     },
     "emails": {
@@ -2901,6 +3441,7 @@
       "palette": "Axtarış və əmrlər",
       "search": "Səhifədəki axtarışa keç",
       "help": "Qısayolları göstər",
+      "helpPanel": "Yardım panelini aç / bağla",
       "sidebar": "Yan menyunu yığ / aç",
       "close": "Pəncərəni bağla",
       "create": "Yeni qeyd (pasiyent, qəbul, əməkdaş, şöbə)",
@@ -2919,7 +3460,8 @@
       "groups": {
         "patients": "Pasiyentlər",
         "actions": "Əmrlər",
-        "pages": "Səhifələr"
+        "pages": "Səhifələr",
+        "help": "Yardım"
       },
       "actions": {
         "newPatient": "Yeni pasiyent qeydiyyatı",
@@ -3140,6 +3682,130 @@
       "spine": "Onurğa bədənin dayağıdır və onurğa beynini qoruyur. Bel və boyun ağrılarının çoxu fəqərələr və disklərlə bağlıdır.",
       "knees": "Diz oynağı bud və baldır sümüklərini birləşdirir. Artrozda oynaq qığırdağı aşınır.",
       "thyroid": "Qalxanabənzər vəzi boyunun önündədir və bədənin enerji balansını tənzimləyən hormonlar hazırlayır."
+    }
+  },
+  "help": {
+    "title": "Yardım",
+    "subtitle": "Bölmələrdən istifadə qaydaları",
+    "close": "Yardımı bağla",
+    "searchPlaceholder": "Yardımda axtarın: ödəniş, ləğv, allergiya…",
+    "allTopics": "Bütün mövzular",
+    "thisPage": "Bu səhifə",
+    "aboutThisPage": "Bu səhifə haqqında",
+    "inThisTopic": "Bu mövzuda",
+    "tips": "Məsləhətlər",
+    "shortcuts": "Qısayollar",
+    "related": "Əlaqəli mövzular",
+    "results_one": "{{count}} mövzu tapıldı",
+    "results_other": "{{count}} mövzu tapıldı",
+    "noResults": "“{{query}}” üzrə heç nə tapılmadı",
+    "noResultsText": "Başqa söz yoxlayın, məsələn, düymənin adını.",
+    "loadError": "Yardımı yükləmək olmadı",
+    "retry": "Yenidən cəhd et",
+    "footerToggle": "<key></key> ilə açıb bağlayın",
+    "allShortcuts": "Bütün qısayollar",
+    "paletteThisPage": "Bu səhifə üçün yardım",
+    "groups": {
+      "start": "Başlanğıc",
+      "clinical": "Klinik iş",
+      "desk": "Qeydiyyat və qəbullar",
+      "finance": "Maliyyə",
+      "admin": "İdarəetmə"
+    },
+    "topics": {
+      "start": "MedFlow-da işləmək",
+      "today": "Mənim günüm",
+      "encounter": "Vizit səhifəsi",
+      "prescriptions": "Resept yazmaq",
+      "labQueue": "Laboratoriya növbəsi",
+      "patients": "Pasiyentlər",
+      "patientProfile": "Pasiyent profili",
+      "appointments": "Qəbullar və təqvim",
+      "invoices": "Fakturalar və ödənişlər",
+      "prices": "Qiymət siyahısı",
+      "staff": "Əməkdaşlar",
+      "schedules": "Qrafik və istirahət günləri",
+      "permissions": "İcazələr"
+    },
+    "readMore": "Ətraflı",
+    "hintLabel": "{{title}}: qısa izah",
+    "tour": {
+      "showMe": "Mənə göstər",
+      "next": "Növbəti",
+      "back": "Geri",
+      "finish": "Bitir",
+      "counter": "{{current}} / {{total}}",
+      "offerTitle": "Bu səhifə ilə tanış olun",
+      "offerText_one": "“{{topic}}”: {{count}} addımlıq qısa tur əsas sahələri göstərəcək.",
+      "offerText_other": "“{{topic}}”: {{count}} addımlıq qısa tur əsas sahələri göstərəcək.",
+      "start": "Turu başlat",
+      "notNow": "Lazım deyil"
+    },
+    "hints": {
+      "visitNotes": {
+        "title": "Vizit qeydləri",
+        "text": "Yazdıqca avtomatik saxlanılır. Əsas şikayət vacibdir: o olmadan vizit bağlanmır."
+      },
+      "vitals": {
+        "title": "Vital göstəricilər",
+        "text": "Bir vizitdə bir neçə ölçmə ola bilər. Normadan kənar dəyərlər rəng, işarə və yazı ilə göstərilir."
+      },
+      "bodyMap": {
+        "title": "Bədən xəritəsi",
+        "text": "Modelin üstündə ağrının və ya travmanın yerinə klikləyin. Cüt bölgələrdə tərəfi seçin; yeri dəyişmək üçün qeydi silib yenidən əlavə edin."
+      },
+      "diagnoses": {
+        "title": "Diaqnozlar",
+        "text": "İlk diaqnoz əsas olur. Kateqoriya kodu seçilmir, daha dəqiq kod seçin. Kodsuz diaqnoz əsas ola bilməz."
+      },
+      "labOrders": {
+        "title": "Analiz sifarişi",
+        "text": "Təcili sifariş növbənin yuxarısına düşür. Nəticə hazır olanda bildiriş gəlir, vizit bağlansa belə burada görünür."
+      },
+      "closeVisit": {
+        "title": "Vizitin bağlanması",
+        "text": "Əsas şikayət və əsas diaqnoz hazır olmalıdır. Bağlanmış vizit dəyişmir və avtomatik faktura qaralaması yaranır."
+      },
+      "prescriptions": {
+        "title": "Reseptlər",
+        "text": "Dərmanı kataloqdan seçin, dozanı, tezliyi və gün sayını yazın. Allergiyaya uyğun gələn dərman olsa, xəbərdarlıq çıxır."
+      },
+      "allergyWarning": {
+        "title": "Niyə xəbərdarlıq?",
+        "text": "Dərmanın adı və ya qrupu pasiyentin allergiyasına uyğun gəlir. Resepti dəyişin və ya riski təsdiqləyib saxlayın; bu qeyd tarixçədə qalır."
+      },
+      "slots": {
+        "title": "Boş vaxtlar",
+        "text": "Həkimin qrafikinə görə boş vaxtlar göstərilir. Keçmiş, tutulmuş və ya pasiyentin başqa qəbulu olan vaxtları seçmək olmur."
+      },
+      "similarPatients": {
+        "title": "Bənzər pasiyentlər",
+        "text": "Bu pasiyent artıq qeydiyyatda ola bilər. Siyahıda görsəniz, yeni qeyd yaratmayın, mövcud qeydi açın."
+      },
+      "allergies": {
+        "title": "Allergiyalar",
+        "text": "Burada yazılan allergiyalar yuxarıdakı qırmızı zolaqda görünür və resept yoxlamasında istifadə olunur. Adı dəqiq yazın."
+      },
+      "labResult": {
+        "title": "Nəticəni yazmaq",
+        "text": "Dəyərlərə görə sistem “Normadan kənar” işarəsini təklif edir, yoxlayın. Saxlayanda həkimə bildiriş gedir, normadan kənarsa təcili."
+      },
+      "splitPayment": {
+        "title": "Bölünmüş ödəniş",
+        "text": "Məbləği 3 üsula qədər bölün, məs. bir hissəni kartla, bir hissəni nağd. Son sətir avtomatik qalan məbləği götürür."
+      },
+      "invoiceDraft": {
+        "title": "Qaralama",
+        "text": "Təsdiqdən əvvəl xidmət əlavə edə, sayı dəyişə və endirim yaza bilərsiniz. Təsdiqdən sonra faktura dəyişmir."
+      },
+      "schedule": {
+        "title": "Həftəlik qrafik",
+        "text": "Saatlar tam qəbullara bölünməlidir, əks halda gün qırmızı görünür. Qəbul yazılışı bu saatlara əsaslanır."
+      },
+      "permissions": {
+        "title": "İcazələrin saxlanması",
+        "text": "Dəyişikliklər əvvəlcə işarələnir. Yadda saxlananda həmin rolun bütün istifadəçilərinə dərhal tətbiq olunur."
+      }
     }
   }
 }

@@ -1,0 +1,499 @@
+/* Shared chart pieces: tooltip, legend, KPI tiles, heatmaps, funnel,
+   pyramid, gauge. Colors only from tokens (--viz-*, --color-*). */
+
+.tooltip {
+  min-width: 140px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
+  font-size: var(--font-size-sm);
+}
+
+.tooltipTitle {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  line-height: 1.6;
+}
+
+.tooltipLabel {
+  flex: 1;
+  color: var(--color-muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.legendInline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.legendLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legendInline .legendLabel {
+  flex: none;
+  color: var(--color-muted);
+}
+
+.legendValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.legendShare {
+  min-width: 3.2em;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ─── KPI tile ─────────────────────────────────────────────── */
+.kpis {
+  /* flex, not grid: a tile left alone on the last row stretches */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.kpis > * {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.kpiIcon {
+  display: inline-flex;
+  color: var(--color-primary);
+}
+
+.kpiValue {
+  font-size: var(--font-size-2xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.kpiFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 20px;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.deltaGood {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-success);
+}
+
+.deltaBad {
+  background: color-mix(in srgb, var(--color-error) 14%, transparent);
+  color: var(--color-error);
+}
+
+.deltaFlat {
+  background: var(--color-hover);
+  color: var(--color-muted);
+}
+
+.kpiSpark {
+  height: 36px;
+  margin-top: var(--space-2);
+}
+
+/* ─── Heatmap (weekday × hour) ─────────────────────────────── */
+.heatmap {
+  display: grid;
+  gap: 3px;
+  font-size: var(--font-size-xs);
+}
+
+.heatLabel {
+  display: flex;
+  align-items: center;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.heatColLabel {
+  justify-content: center;
+}
+
+.heatCell {
+  min-height: 22px;
+  border-radius: 4px;
+  outline-offset: 1px;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.heatCell:hover,
+.heatCell:focus-visible {
+  outline: 2px solid var(--color-text);
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.scaleStep {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ─── Calendar heatmap ─────────────────────────────────────── */
+.calendar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+
+.calendarDays {
+  display: grid;
+  grid-template-rows: 16px repeat(7, 1fr);
+  gap: 3px;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.calendarGrid {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: minmax(12px, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: 16px repeat(7, minmax(12px, 1fr));
+  gap: 3px;
+}
+
+.calendarMonth {
+  overflow: visible;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.calendarCell {
+  aspect-ratio: 1;
+  min-width: 12px;
+  border-radius: 3px;
+}
+
+.calendarCell:hover {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+/* ─── Funnel ───────────────────────────────────────────────── */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.funnelStep {
+  display: grid;
+  grid-template-columns: minmax(90px, 30%) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.funnelLabel {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.funnelTrack {
+  display: flex;
+  justify-content: center;
+}
+
+.funnelBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  transition: width var(--motion-base) var(--ease-out);
+}
+
+.funnelDrop {
+  grid-column: 2;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+/* ─── Pyramid ──────────────────────────────────────────────── */
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pyramidRow {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pyramidBand {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pyramidSide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 20px;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pyramidLeft {
+  flex-direction: row-reverse;
+}
+
+.pyramidBar {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 4px;
+}
+
+.pyramidHead {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.pyramidHead > :first-child {
+  text-align: right;
+}
+
+/* ─── Gauge ────────────────────────────────────────────────── */
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gaugeSvg {
+  width: 100%;
+  max-width: 220px;
+  overflow: visible;
+}
+
+.gaugeValue {
+  margin-top: -36px;
+  font-size: var(--font-size-2xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.gaugeLabel {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* ─── 100 % stacked bar ────────────────────────────────────── */
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--color-hover);
+}
+
+.stackPart {
+  height: 100%;
+  transition: width var(--motion-base) var(--ease-out);
+}
+
+/* ─── Ranked bars ──────────────────────────────────────────── */
+.ranked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankedRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px var(--space-3);
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.rankedLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.rankedLabel > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankedValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.rankedSub {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.rankedTrack {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 2px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-hover);
+}
+
+.rankedFill {
+  height: 100%;
+  border-radius: 4px;
+  animation: grow var(--motion-slow, 700ms) var(--ease-out) both;
+  transform-origin: left;
+}
+
+.rank {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-hover);
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+:global(html[data-motion="reduced"]) .rankedFill {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankedFill {
+    animation: none;
+  }
+}

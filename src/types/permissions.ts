@@ -15,6 +15,7 @@ export const PERMISSIONS = [
   "schedules.read",
   "schedules.read_own",
   "schedules.manage",
+  "staff.stats",
   "patients.read",
   "patients.create",
   "patients.update",
@@ -50,11 +51,13 @@ export const PERMISSIONS = [
   "files.patient_documents",
   "files.lab_results",
   "files.delete_any",
+  "files.stats",
   "history.read",
   "history.entity_read",
   "history.patient_read",
   "history.user_read",
   "emails.read",
+  "history.stats",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];

@@ -31,6 +31,7 @@ import {
   type PermissionsMatrix,
 } from "../services/permissionsService";
 import styles from "./PermissionsPage.module.css";
+import { HelpHint } from "@features/help";
 
 // Which role may do what (permissions.read to see, permissions.manage to
 // change). Ticks are collected locally and saved together; the backend
@@ -124,7 +125,12 @@ export function PermissionsPage() {
   return (
     <div className={styles.page}>
       <PageHeader
-        title={t("permissionsPage.title")}
+        title={
+          <>
+            {t("permissionsPage.title")}
+            <HelpHint id="permissions" />
+          </>
+        }
         subtitle={t("permissionsPage.subtitle")}
       />
 

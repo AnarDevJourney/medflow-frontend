@@ -78,6 +78,16 @@
   --body-bruise: #4f46e5;
   --body-burn: #9a3412;
   --body-numbness: #0891b2;
+  /* Chart categorical slots, fixed order (dataviz validator: light #ffffff
+     passes; slots 2–5 are under 3:1 → every chart prints its values) */
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-4: #f2a600;
+  --viz-5: #ee7fac;
+  --viz-6: #008a17;
+  --viz-7: #6a4ce2;
+  --viz-8: #ec4647;
   --shadow-float: 0 8px 24px rgb(15 30 35 / 0.12), 0 2px 6px rgb(15 30 35 / 0.06);
   color-scheme: light;
 }
@@ -112,6 +122,14 @@
   --body-bruise: #818cf8;
   --body-burn: #d6a15b;
   --body-numbness: #22d3ee;
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+  --viz-5: #e24d8b;
+  --viz-6: #0aac23;
+  --viz-7: #9887ef;
+  --viz-8: #eb6263;
   --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }

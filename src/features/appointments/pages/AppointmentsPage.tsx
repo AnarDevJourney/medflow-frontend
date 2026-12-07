@@ -399,7 +399,12 @@ export function AppointmentsPage() {
 
   const bookButton = canBook && (
     <Tooltip title={<WithShortcut label={t("appointments.bookButton")} combo="n" />}>
-      <Button type="primary" icon={<CalendarOutlined />} onClick={openBook}>
+      <Button
+        type="primary"
+        icon={<CalendarOutlined />}
+        onClick={openBook}
+        data-tour="appointments-book"
+      >
         {t("appointments.bookButton")}
       </Button>
     </Tooltip>
@@ -433,6 +438,7 @@ export function AppointmentsPage() {
                 icon: VIEW_ICONS[v],
               }))}
               aria-label={t("appointments.views.label")}
+              data-tour="appointments-views"
             />
             {bookButton}
           </>

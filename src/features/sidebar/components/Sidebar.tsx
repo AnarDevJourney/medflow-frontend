@@ -165,6 +165,7 @@ export function Sidebar() {
   if (!settings || !model) {
     return (
       <Layout.Sider
+        data-tour="sidebar"
         className={[styles.sider, position === "right" && styles.right]
           .filter(Boolean)
           .join(" ")}
@@ -350,6 +351,7 @@ export function Sidebar() {
 
   return (
     <Layout.Sider
+      data-tour="sidebar"
       className={[
         styles.sider,
         collapsed && styles.collapsed,

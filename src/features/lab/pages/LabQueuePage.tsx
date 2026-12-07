@@ -123,7 +123,7 @@ export function LabQueuePage() {
         title={t("lab.queue.title")}
         subtitle={t("lab.queue.subtitle")}
         actions={
-          <div className={styles.toolbar}>
+          <div className={styles.toolbar} data-tour="lab-department">
             <DepartmentSelect
               value={department ?? null}
               onChange={(v) => setDepartment(v ?? undefined)}

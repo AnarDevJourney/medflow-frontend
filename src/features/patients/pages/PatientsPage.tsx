@@ -237,7 +237,12 @@ export function PatientsPage() {
 
   const register = canCreate && (
     <Tooltip title={<WithShortcut label={t("patients.registerButton")} combo="n" />}>
-      <Button type="primary" icon={<UserAddOutlined />} onClick={openCreate}>
+      <Button
+        type="primary"
+        icon={<UserAddOutlined />}
+        onClick={openCreate}
+        data-tour="patients-register"
+      >
         {t("patients.registerButton")}
       </Button>
     </Tooltip>

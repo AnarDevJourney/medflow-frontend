@@ -31,6 +31,7 @@ import { CancelInvoiceModal } from "./CancelInvoiceModal";
 import { InvoicePrint } from "./InvoicePrint";
 import { InvoiceStatusBadge } from "./InvoiceStatusBadge";
 import { PaymentModal } from "./PaymentModal";
+import { HelpHint } from "@features/help";
 
 // One invoice (DOC 9.1 "invoice drawer"). A DRAFT is edited right here by
 // the accountant: lines, quantities, discount; then issued. Issued ones
@@ -206,7 +207,14 @@ export function InvoiceDrawer({
             />
           </DetailSection>
 
-          <DetailSection title={t("invoices.sections.lines")}>
+          <DetailSection
+            title={
+              <>
+                {t("invoices.sections.lines")}
+                {editable && <HelpHint id="invoiceDraft" />}
+              </>
+            }
+          >
             <table className={styles.lines}>
               <thead>
                 <tr>

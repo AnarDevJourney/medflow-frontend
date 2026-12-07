@@ -67,6 +67,13 @@
   color: var(--color-muted);
 }
 
+/* Next to the docked help panel, not under it */
+@media (min-width: 1200px) {
+  :global(html[data-help-open]) .tip {
+    right: calc(var(--help-panel-width, 400px) + var(--space-6));
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

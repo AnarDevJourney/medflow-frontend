@@ -7,6 +7,7 @@ import { MedflowTableSync } from "@components/data-table";
 import { LanguageSwitcher } from "@components/ui/LanguageSwitcher";
 import { AppearanceDrawer } from "@features/appearance/components/AppearanceDrawer";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
+import { HelpButton, HelpPanel, HelpProvider, HelpTour, TourOffer } from "@features/help";
 import {
   HeaderSearch,
   ShortcutsButton,
@@ -22,7 +23,8 @@ import styles from "./AppLayout.module.css";
 
 // Shell of every signed-in page (inside RequireAuth): sidebar, top bar
 // (search / command palette, shortcuts, appearance, language, notifications,
-// account) and the page. ShortcutsProvider owns the keyboard shortcuts.
+// account), the page and the help panel docked on the right (F1).
+// ShortcutsProvider owns the keyboard shortcuts, HelpProvider the panel.
 export function AppLayout() {
   const { t } = useTranslation();
   const { data: user } = useCurrentUser();
@@ -30,43 +32,53 @@ export function AppLayout() {
   useNotificationSocket();
 
   return (
-    <ShortcutsProvider onAppearance={() => setAppearanceOpen(true)}>
-      <Layout className={styles.layout}>
-        <Sidebar />
-        <Layout>
-          <Layout.Header className={styles.header}>
-            <HeaderSearch />
-            <div className={styles.headerRight}>
-              <ShortcutsButton />
-              <Tooltip title={t("appearance.title")}>
-                <Button
-                  type="text"
-                  icon={<BgColorsOutlined />}
-                  aria-label={t("appearance.title")}
-                  onClick={() => setAppearanceOpen(true)}
-                />
-              </Tooltip>
-              <LanguageSwitcher />
-              <NotificationBell />
-              <Divider orientation="vertical" className={styles.divider} />
-              {user && (
-                <UserMenu user={user} onAppearance={() => setAppearanceOpen(true)} />
-              )}
-            </div>
-          </Layout.Header>
-          <Layout.Content className={styles.content}>
-            <ServiceBanner />
-            <MedflowTableSync>
-              <Outlet />
-            </MedflowTableSync>
-          </Layout.Content>
+    <HelpProvider>
+      <ShortcutsProvider onAppearance={() => setAppearanceOpen(true)}>
+        <Layout className={styles.layout}>
+          <Sidebar />
+          <Layout className={styles.main}>
+            <Layout.Header className={styles.header}>
+              <HeaderSearch />
+              <div className={styles.headerRight}>
+                <HelpButton />
+                <ShortcutsButton />
+                <Tooltip title={t("appearance.title")}>
+                  <Button
+                    type="text"
+                    icon={<BgColorsOutlined />}
+                    aria-label={t("appearance.title")}
+                    onClick={() => setAppearanceOpen(true)}
+                  />
+                </Tooltip>
+                <LanguageSwitcher />
+                <span className={styles.tourSlot} data-tour="notifications">
+                  <NotificationBell />
+                </span>
+                <Divider orientation="vertical" className={styles.divider} />
+                {user && (
+                  <span className={styles.tourSlot} data-tour="account">
+                    <UserMenu user={user} onAppearance={() => setAppearanceOpen(true)} />
+                  </span>
+                )}
+              </div>
+            </Layout.Header>
+            <Layout.Content className={styles.content}>
+              <ServiceBanner />
+              <MedflowTableSync>
+                <Outlet />
+              </MedflowTableSync>
+            </Layout.Content>
+          </Layout>
+          <HelpPanel />
+          <AppearanceDrawer
+            open={appearanceOpen}
+            onClose={() => setAppearanceOpen(false)}
+          />
+          <ShortcutsTip />
+          <TourOffer />
+          <HelpTour />
         </Layout>
-        <AppearanceDrawer
-          open={appearanceOpen}
-          onClose={() => setAppearanceOpen(false)}
-        />
-        <ShortcutsTip />
-      </Layout>
-    </ShortcutsProvider>
+      </ShortcutsProvider>
+    </HelpProvider>
   );
 }

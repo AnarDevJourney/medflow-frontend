@@ -9,6 +9,7 @@ import { Button } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import { toClinicTime } from "@lib/dayjs";
 import type { VitalSigns } from "../services/encountersService";
 import {
@@ -64,6 +65,8 @@ export function VitalsCard({
 
   return (
     <InfoCard
+      hint={<HelpHint id="vitals" />}
+      tour="encounter-vitals"
       icon={<HeartOutlined />}
       title={t("encounters.vitals.title")}
       action={

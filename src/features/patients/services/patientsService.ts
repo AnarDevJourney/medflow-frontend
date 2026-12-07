@@ -203,6 +203,19 @@ export interface PatientStats {
   monthly: { month: string; count: number }[]; // last 12 months, 'YYYY-MM', oldest first
   gender: { MALE: number; FEMALE: number }; // active patients
   ageGroups: { group: AgeGroup; count: number }[]; // active patients
+  // dashboard additions (active patients)
+  pyramid: { band: string; male: number; female: number }[]; // 10-year bands
+  bloodTypes: { type: string; count: number }[]; // + "UNKNOWN"
+  allergies: {
+    patients: number;
+    byCategory: Record<"DRUG" | "FOOD" | "ENVIRONMENTAL" | "OTHER", number>;
+    bySeverity: Record<"MILD" | "MODERATE" | "SEVERE", number>;
+  };
+  conditions: {
+    active: number;
+    resolved: number;
+    top: { name: string; icd10Code: string | null; count: number }[];
+  };
 }
 
 export async function getPatientStats(): Promise<PatientStats> {

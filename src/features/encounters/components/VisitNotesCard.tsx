@@ -8,6 +8,7 @@ import { Button, Input, InputNumber } from "antd";
 import { useId, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { HelpHint } from "@features/help";
 import { toClinicTime } from "@lib/dayjs";
 import type { NotesDraft, SaveState } from "../hooks/useEncounterDraft";
 import type { Encounter } from "../services/encountersService";
@@ -79,7 +80,12 @@ export function VisitNotesCard({
       </div>
     );
     return (
-      <InfoCard icon={<EditOutlined />} title={t("encounters.notes.title")}>
+      <InfoCard
+        hint={<HelpHint id="visitNotes" />}
+        tour="encounter-notes"
+        icon={<EditOutlined />}
+        title={t("encounters.notes.title")}
+      >
         <div className={styles.fields}>
           {block(t("encounters.notes.chiefComplaint"), encounter.chiefComplaint)}
           {block(t("encounters.notes.examination"), encounter.examinationNotes)}
@@ -95,7 +101,13 @@ export function VisitNotesCard({
   }
 
   return (
-    <InfoCard icon={<EditOutlined />} title={t("encounters.notes.title")} action={status}>
+    <InfoCard
+      hint={<HelpHint id="visitNotes" />}
+      tour="encounter-notes"
+      icon={<EditOutlined />}
+      title={t("encounters.notes.title")}
+      action={status}
+    >
       <div className={styles.fields}>
         <div className={styles.field}>
           <label htmlFor={ids.complaint} className={styles.fieldLabel}>

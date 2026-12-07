@@ -153,7 +153,10 @@ export function CalendarPanel({
   };
 
   return (
-    <section aria-label={t("appointments.calendar.label")}>
+    <section
+      aria-label={t("appointments.calendar.label")}
+      data-tour="appointments-calendar"
+    >
       <div className={styles.toolbar}>
         <div className={styles.nav}>
           <Tooltip

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
 import type { AllergyMatch } from "../services/encountersService";
 import styles from "./Prescriptions.module.css";
+import { HelpHint } from "@features/help";
 
 // DOC 6.4: the server found a drug the patient is allergic to. Nothing was
 // saved. The doctor goes back to change the prescription, or ticks that
@@ -33,7 +34,12 @@ export function AllergyWarningModal({
       open={matches !== null}
       onClose={onBack}
       afterClose={() => setAware(false)}
-      title={t("encounters.prescriptions.warning.title")}
+      title={
+        <>
+          {t("encounters.prescriptions.warning.title")}
+          <HelpHint id="allergyWarning" />
+        </>
+      }
       description={t("encounters.prescriptions.warning.description")}
       icon={<WarningFilled />}
       tone="danger"

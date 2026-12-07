@@ -60,7 +60,7 @@ export function PatientHero({
     : [];
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-tour="patient-hero">
       <div className={styles.heroBand} aria-hidden="true" />
       <div className={styles.heroBody}>
         <div className={styles.heroAvatar}>

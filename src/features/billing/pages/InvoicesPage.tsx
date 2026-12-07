@@ -181,6 +181,7 @@ export function InvoicesPage() {
           ),
         }))}
         className={styles.tabs}
+        data-tour="invoice-tabs"
       />
       <DataTable<Invoice>
         tableKey="invoices"
