@@ -2878,6 +2878,62 @@
       "empty": "Sənəd yoxdur"
     }
   },
+  "shortcuts": {
+    "title": "Klaviatura qısayolları",
+    "description": "Siçana əl atmadan işləyin: əsas işlərin hamısını klaviaturadan edə bilərsiniz.",
+    "then": "sonra",
+    "note": "Mətn sahəsində yazarkən qısayollar işləmir. Axtarış sahəsindən Esc ilə çıxa bilərsiniz. Bu pəncərəni istənilən vaxt ? düyməsi ilə açın.",
+    "groups": {
+      "general": "Ümumi",
+      "goTo": "Keçid (G, sonra hərf)",
+      "page": "Səhifədə",
+      "palette": "Axtarış pəncərəsində"
+    },
+    "items": {
+      "palette": "Axtarış və əmrlər",
+      "search": "Səhifədəki axtarışa keç",
+      "help": "Qısayolları göstər",
+      "sidebar": "Yan menyunu yığ / aç",
+      "close": "Pəncərəni bağla",
+      "create": "Yeni qeyd (pasiyent, qəbul, əməkdaş, şöbə)",
+      "views": "Qəbullar: siyahı / gün / həftə",
+      "calendarMove": "Təqvim: əvvəlki / növbəti",
+      "calendarToday": "Təqvim: bu gün",
+      "paletteMove": "Nəticələr arasında hərəkət",
+      "paletteOpen": "Seçiləni aç",
+      "paletteClose": "Bağla"
+    },
+    "palette": {
+      "trigger": "Pasiyent, səhifə və ya əmr axtarın…",
+      "triggerNoPatients": "Səhifə və ya əmr axtarın…",
+      "placeholder": "Pasiyent adı, MRN, FIN, telefon və ya səhifə…",
+      "placeholderNoPatients": "Səhifə və ya əmr adı…",
+      "groups": {
+        "patients": "Pasiyentlər",
+        "actions": "Əmrlər",
+        "pages": "Səhifələr"
+      },
+      "actions": {
+        "newPatient": "Yeni pasiyent qeydiyyatı",
+        "newAppointment": "Qəbul təyin et",
+        "inviteStaff": "Əməkdaş dəvət et",
+        "newDepartment": "Şöbə əlavə et"
+      },
+      "searching": "Axtarılır…",
+      "emptyTitle": "“{{query}}” üzrə heç nə tapılmadı",
+      "emptyText": "Başqa ad, MRN və ya FIN yoxlayın.",
+      "typeMore": "Pasiyent axtarmaq üçün ən azı 2 simvol yazın.",
+      "hintMove": "seç",
+      "hintOpen": "aç",
+      "hintAll": "bütün qısayollar"
+    },
+    "tip": {
+      "title": "Klaviatura ilə daha sürətli",
+      "text": "<palette></palette> ilə istənilən pasiyenti və ya səhifəni tapın, <help></help> ilə bütün qısayollara baxın.",
+      "show": "Qısayolları göstər",
+      "dismiss": "Anladım"
+    }
+  },
   "anatomy": {
     "sides": {
       "LEFT": "sol",

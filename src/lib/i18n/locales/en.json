@@ -2878,6 +2878,62 @@
       "empty": "No documents"
     }
   },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Work without reaching for the mouse: every common task has a key.",
+    "then": "then",
+    "note": "Shortcuts are paused while you type in a field; Esc leaves a search box. Open this window any time with ?.",
+    "groups": {
+      "general": "General",
+      "goTo": "Go to (G, then a letter)",
+      "page": "On the page",
+      "palette": "In the search window"
+    },
+    "items": {
+      "palette": "Search and commands",
+      "search": "Focus the page search",
+      "help": "Show shortcuts",
+      "sidebar": "Collapse / expand the sidebar",
+      "close": "Close the window",
+      "create": "New record (patient, appointment, staff, department)",
+      "views": "Appointments: list / day / week",
+      "calendarMove": "Calendar: previous / next",
+      "calendarToday": "Calendar: today",
+      "paletteMove": "Move between results",
+      "paletteOpen": "Open the selected one",
+      "paletteClose": "Close"
+    },
+    "palette": {
+      "trigger": "Search patients, pages or commands…",
+      "triggerNoPatients": "Search pages or commands…",
+      "placeholder": "Patient name, MRN, FIN, phone or a page…",
+      "placeholderNoPatients": "Page or command name…",
+      "groups": {
+        "patients": "Patients",
+        "actions": "Commands",
+        "pages": "Pages"
+      },
+      "actions": {
+        "newPatient": "Register a patient",
+        "newAppointment": "Book an appointment",
+        "inviteStaff": "Invite a staff member",
+        "newDepartment": "Add a department"
+      },
+      "searching": "Searching…",
+      "emptyTitle": "Nothing found for “{{query}}”",
+      "emptyText": "Try another name, MRN or FIN.",
+      "typeMore": "Type at least 2 characters to search patients.",
+      "hintMove": "select",
+      "hintOpen": "open",
+      "hintAll": "all shortcuts"
+    },
+    "tip": {
+      "title": "Faster with the keyboard",
+      "text": "Press <palette></palette> to find any patient or page, and <help></help> to see every shortcut.",
+      "show": "Show shortcuts",
+      "dismiss": "Got it"
+    }
+  },
   "anatomy": {
     "sides": {
       "LEFT": "left",

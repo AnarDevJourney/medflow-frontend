@@ -2,6 +2,7 @@ import {
   BgColorsOutlined,
   DownOutlined,
   LogoutOutlined,
+  MacCommandOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import { Dropdown } from "antd";
@@ -9,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { RoleTag } from "@components/ui/RoleTag";
 import { UserAvatar } from "@components/ui/UserAvatar";
+import { useShortcuts, WithShortcut } from "@features/shortcuts";
 import { useSignOut } from "@features/auth/hooks/useAuthActions";
 import type { CurrentUser } from "@features/auth/services/authService";
 import { PATHS } from "@router/paths";
@@ -25,6 +27,7 @@ export function UserMenu({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const signOut = useSignOut();
+  const { openHelp } = useShortcuts();
   const name = `${user.firstName} ${user.lastName}`;
 
   return (
@@ -53,6 +56,11 @@ export function UserMenu({
         items: [
           { key: "profile", icon: <UserOutlined />, label: t("profile.title") },
           { key: "appearance", icon: <BgColorsOutlined />, label: t("appearance.title") },
+          {
+            key: "shortcuts",
+            icon: <MacCommandOutlined />,
+            label: <WithShortcut label={t("shortcuts.title")} combo="?" />,
+          },
           { type: "divider" },
           {
             key: "logout",
@@ -64,6 +72,7 @@ export function UserMenu({
         onClick: ({ key }) => {
           if (key === "profile") void navigate(PATHS.profile);
           if (key === "appearance") onAppearance();
+          if (key === "shortcuts") openHelp();
           if (key === "logout") void signOut();
         },
       }}

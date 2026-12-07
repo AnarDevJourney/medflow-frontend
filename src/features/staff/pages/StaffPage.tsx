@@ -6,7 +6,7 @@ import {
   UndoOutlined,
   UserAddOutlined,
 } from "@ant-design/icons";
-import { Button, Select } from "antd";
+import { Button, Select, Tooltip } from "antd";
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import {
 } from "@components/data-table";
 import { ClearFiltersButton } from "@components/ui/ClearFiltersButton";
 import { PageHeader } from "@components/ui/PageHeader";
+import { useCreateParam, useHotkey, WithShortcut } from "@features/shortcuts";
 import { RoleTag } from "@components/ui/RoleTag";
 import { SearchInput } from "@components/ui/SearchInput";
 import { UserAvatar } from "@components/ui/UserAvatar";
@@ -104,6 +105,9 @@ export function StaffPage() {
   const openPerson = (s: StaffMember) =>
     navigate(staffMemberPath(s.userId), { state: { from: location.search } });
   const [inviteOpen, setInviteOpen] = useState(false);
+  const openInvite = () => setInviteOpen(true);
+  useHotkey("n", openInvite, { enabled: canInvite });
+  useCreateParam(openInvite, canInvite);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [accountId, setAccountId] = useState<string | null>(null);
 
@@ -247,13 +251,11 @@ export function StaffPage() {
         subtitle={t(canInvite ? "staff.subtitle" : "staff.directorySubtitle")}
         actions={
           canInvite && (
-            <Button
-              type="primary"
-              icon={<UserAddOutlined />}
-              onClick={() => setInviteOpen(true)}
-            >
-              {t("staff.inviteButton")}
-            </Button>
+            <Tooltip title={<WithShortcut label={t("staff.inviteButton")} combo="n" />}>
+              <Button type="primary" icon={<UserAddOutlined />} onClick={openInvite}>
+                {t("staff.inviteButton")}
+              </Button>
+            </Tooltip>
           )
         }
       />

@@ -5,12 +5,13 @@ import {
   RightOutlined,
   UserOutlined,
 } from "@ant-design/icons";
-import { Alert, App, Button, DatePicker, Select, Skeleton, Switch } from "antd";
+import { Alert, App, Button, DatePicker, Select, Skeleton, Switch, Tooltip } from "antd";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
 import { EmptyState } from "@components/ui/EmptyState";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
+import { useHotkey, WithShortcut } from "@features/shortcuts";
 import { useDoctors } from "@features/staff/hooks/useStaff";
 import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
@@ -91,6 +92,10 @@ export function CalendarPanel({
   const step = state.view === "week" ? 7 : 1;
   const shift = (days: number) =>
     onChange({ date: dayjs(state.date).add(days, "day").format("YYYY-MM-DD") });
+  // ← / → previous / next day (week), T today
+  useHotkey("arrowleft", () => shift(-step));
+  useHotkey("arrowright", () => shift(step));
+  useHotkey("t", () => onChange({ date: clinicToday() }));
   const title =
     state.view === "week"
       ? `${dayjs(dates[0]).format("D MMM")} – ${dayjs(dates[6]).format("D MMM YYYY")}`
@@ -151,23 +156,40 @@ export function CalendarPanel({
     <section aria-label={t("appointments.calendar.label")}>
       <div className={styles.toolbar}>
         <div className={styles.nav}>
-          <Button
-            icon={<LeftOutlined />}
-            onClick={() => shift(-step)}
-            aria-label={t("appointments.calendar.previous")}
-          />
-          <Button
-            type={isCurrent ? "primary" : "default"}
-            ghost={isCurrent}
-            onClick={() => onChange({ date: clinicToday() })}
+          <Tooltip
+            title={
+              <WithShortcut
+                label={t("appointments.calendar.previous")}
+                combo="arrowleft"
+              />
+            }
           >
-            {t("appointments.today")}
-          </Button>
-          <Button
-            icon={<RightOutlined />}
-            onClick={() => shift(step)}
-            aria-label={t("appointments.calendar.next")}
-          />
+            <Button
+              icon={<LeftOutlined />}
+              onClick={() => shift(-step)}
+              aria-label={t("appointments.calendar.previous")}
+            />
+          </Tooltip>
+          <Tooltip title={<WithShortcut label={t("appointments.today")} combo="t" />}>
+            <Button
+              type={isCurrent ? "primary" : "default"}
+              ghost={isCurrent}
+              onClick={() => onChange({ date: clinicToday() })}
+            >
+              {t("appointments.today")}
+            </Button>
+          </Tooltip>
+          <Tooltip
+            title={
+              <WithShortcut label={t("appointments.calendar.next")} combo="arrowright" />
+            }
+          >
+            <Button
+              icon={<RightOutlined />}
+              onClick={() => shift(step)}
+              aria-label={t("appointments.calendar.next")}
+            />
+          </Tooltip>
         </div>
         <DatePicker
           value={dayjs(state.date)}

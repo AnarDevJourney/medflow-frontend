@@ -8,7 +8,7 @@ import {
   LoginOutlined,
   StopOutlined,
 } from "@ant-design/icons";
-import { App, Button, Flex, Segmented, Select } from "antd";
+import { App, Button, Flex, Segmented, Select, Tooltip } from "antd";
 import type { Dayjs } from "dayjs";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -22,6 +22,7 @@ import {
 import { ClearFiltersButton } from "@components/ui/ClearFiltersButton";
 import { DateRangeFilter } from "@components/ui/DateRangeFilter";
 import { PageHeader } from "@components/ui/PageHeader";
+import { useCreateParam, useHotkey, WithShortcut } from "@features/shortcuts";
 import { SearchInput } from "@components/ui/SearchInput";
 import { StatusBadge } from "@components/ui/StatusBadge";
 import { UserAvatar } from "@components/ui/UserAvatar";
@@ -70,6 +71,7 @@ const DAY = "YYYY-MM-DD";
 const clinicToday = () => dayjs().tz(CLINIC_TZ).format(DAY);
 
 const VIEWS = ["list", "day", "week"] as const;
+const VIEW_KEYS = { list: "l", day: "d", week: "w" } as const;
 type AppointmentsView = (typeof VIEWS)[number];
 const VIEW_ICONS: Record<AppointmentsView, React.ReactNode> = {
   list: <UnorderedListOutlined />,
@@ -149,6 +151,16 @@ export function AppointmentsPage() {
     storeView(next);
     update({ view: next }, true);
   };
+  // L / D / W switch the view, N books (also the palette's ?new=1)
+  useHotkey("l", () => changeView("list"));
+  useHotkey("d", () => changeView("day"));
+  useHotkey("w", () => changeView("week"));
+  const openBook = () => {
+    setBookSlot(null);
+    setBookOpen(true);
+  };
+  useHotkey("n", openBook, { enabled: canBook });
+  useCreateParam(openBook, canBook);
   const calendarDate = params.get("date") ?? clinicToday();
   // A doctor's week starts with their own
   const calendarDoctor = doctorId ?? (view === "week" && isDoctor ? me?.id : undefined);
@@ -386,16 +398,11 @@ export function AppointmentsPage() {
   );
 
   const bookButton = canBook && (
-    <Button
-      type="primary"
-      icon={<CalendarOutlined />}
-      onClick={() => {
-        setBookSlot(null);
-        setBookOpen(true);
-      }}
-    >
-      {t("appointments.bookButton")}
-    </Button>
+    <Tooltip title={<WithShortcut label={t("appointments.bookButton")} combo="n" />}>
+      <Button type="primary" icon={<CalendarOutlined />} onClick={openBook}>
+        {t("appointments.bookButton")}
+      </Button>
+    </Tooltip>
   );
 
   return (
@@ -410,7 +417,19 @@ export function AppointmentsPage() {
               onChange={changeView}
               options={VIEWS.map((v) => ({
                 value: v,
-                label: t(`appointments.views.${v}`),
+                label: (
+                  <Tooltip
+                    title={
+                      <WithShortcut
+                        label={t(`appointments.views.${v}`)}
+                        combo={VIEW_KEYS[v]}
+                      />
+                    }
+                    mouseEnterDelay={0.6}
+                  >
+                    <span>{t(`appointments.views.${v}`)}</span>
+                  </Tooltip>
+                ),
                 icon: VIEW_ICONS[v],
               }))}
               aria-label={t("appointments.views.label")}

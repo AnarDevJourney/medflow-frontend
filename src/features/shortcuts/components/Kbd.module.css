@@ -1,0 +1,49 @@
+.keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On dark tooltips: a translucent keycap that inherits the text color */
+.subtle {
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+}
+
+.sep {
+  padding: 0 2px;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
+.withShortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.withShortcut .sep {
+  color: inherit;
+  opacity: 0.7;
+}

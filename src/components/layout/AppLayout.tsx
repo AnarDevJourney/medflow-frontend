@@ -7,6 +7,12 @@ import { MedflowTableSync } from "@components/data-table";
 import { LanguageSwitcher } from "@components/ui/LanguageSwitcher";
 import { AppearanceDrawer } from "@features/appearance/components/AppearanceDrawer";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
+import {
+  HeaderSearch,
+  ShortcutsButton,
+  ShortcutsProvider,
+  ShortcutsTip,
+} from "@features/shortcuts";
 import { NotificationBell } from "@features/notifications/components/NotificationBell";
 import { useNotificationSocket } from "@features/notifications/hooks/useNotificationSocket";
 import { Sidebar } from "@features/sidebar/components/Sidebar";
@@ -15,8 +21,8 @@ import { UserMenu } from "./UserMenu";
 import styles from "./AppLayout.module.css";
 
 // Shell of every signed-in page (inside RequireAuth): sidebar, top bar
-// (appearance, language, notifications, account) and the page.
-// TODO(command palette): global patient search on the left of the top bar.
+// (search / command palette, shortcuts, appearance, language, notifications,
+// account) and the page. ShortcutsProvider owns the keyboard shortcuts.
 export function AppLayout() {
   const { t } = useTranslation();
   const { data: user } = useCurrentUser();
@@ -24,36 +30,43 @@ export function AppLayout() {
   useNotificationSocket();
 
   return (
-    <Layout className={styles.layout}>
-      <Sidebar />
-      <Layout>
-        <Layout.Header className={styles.header}>
-          <div />
-          <div className={styles.headerRight}>
-            <Tooltip title={t("appearance.title")}>
-              <Button
-                type="text"
-                icon={<BgColorsOutlined />}
-                aria-label={t("appearance.title")}
-                onClick={() => setAppearanceOpen(true)}
-              />
-            </Tooltip>
-            <LanguageSwitcher />
-            <NotificationBell />
-            <Divider orientation="vertical" className={styles.divider} />
-            {user && (
-              <UserMenu user={user} onAppearance={() => setAppearanceOpen(true)} />
-            )}
-          </div>
-        </Layout.Header>
-        <Layout.Content className={styles.content}>
-          <ServiceBanner />
-          <MedflowTableSync>
-            <Outlet />
-          </MedflowTableSync>
-        </Layout.Content>
+    <ShortcutsProvider onAppearance={() => setAppearanceOpen(true)}>
+      <Layout className={styles.layout}>
+        <Sidebar />
+        <Layout>
+          <Layout.Header className={styles.header}>
+            <HeaderSearch />
+            <div className={styles.headerRight}>
+              <ShortcutsButton />
+              <Tooltip title={t("appearance.title")}>
+                <Button
+                  type="text"
+                  icon={<BgColorsOutlined />}
+                  aria-label={t("appearance.title")}
+                  onClick={() => setAppearanceOpen(true)}
+                />
+              </Tooltip>
+              <LanguageSwitcher />
+              <NotificationBell />
+              <Divider orientation="vertical" className={styles.divider} />
+              {user && (
+                <UserMenu user={user} onAppearance={() => setAppearanceOpen(true)} />
+              )}
+            </div>
+          </Layout.Header>
+          <Layout.Content className={styles.content}>
+            <ServiceBanner />
+            <MedflowTableSync>
+              <Outlet />
+            </MedflowTableSync>
+          </Layout.Content>
+        </Layout>
+        <AppearanceDrawer
+          open={appearanceOpen}
+          onClose={() => setAppearanceOpen(false)}
+        />
+        <ShortcutsTip />
       </Layout>
-      <AppearanceDrawer open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
-    </Layout>
+    </ShortcutsProvider>
   );
 }

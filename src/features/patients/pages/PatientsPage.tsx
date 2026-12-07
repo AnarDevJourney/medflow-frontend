@@ -6,7 +6,7 @@ import {
   UserAddOutlined,
   WomanOutlined,
 } from "@ant-design/icons";
-import { Button, Flex, Select } from "antd";
+import { Button, Flex, Select, Tooltip } from "antd";
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import {
 } from "@components/data-table";
 import { ClearFiltersButton } from "@components/ui/ClearFiltersButton";
 import { PageHeader } from "@components/ui/PageHeader";
+import { useCreateParam, useHotkey, WithShortcut } from "@features/shortcuts";
 import { SearchInput } from "@components/ui/SearchInput";
 import { UserAvatar } from "@components/ui/UserAvatar";
 import { useCan } from "@features/permissions/hooks/usePermissions";
@@ -229,10 +230,17 @@ export function PatientsPage() {
     [t],
   );
 
+  // N / the palette's "Register patient" (?new=1)
+  const openCreate = () => setCreateOpen(true);
+  useHotkey("n", openCreate, { enabled: canCreate });
+  useCreateParam(openCreate, canCreate);
+
   const register = canCreate && (
-    <Button type="primary" icon={<UserAddOutlined />} onClick={() => setCreateOpen(true)}>
-      {t("patients.registerButton")}
-    </Button>
+    <Tooltip title={<WithShortcut label={t("patients.registerButton")} combo="n" />}>
+      <Button type="primary" icon={<UserAddOutlined />} onClick={openCreate}>
+        {t("patients.registerButton")}
+      </Button>
+    </Tooltip>
   );
 
   return (

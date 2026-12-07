@@ -89,9 +89,7 @@ export function DetailList({ items }: { items: DetailItem[] }) {
       {items.map((item, index) => (
         <div key={index} className={styles.item}>
           <dt>{item.label}</dt>
-          <dd>
-            {item.value ?? <span className={styles.empty}>—</span>}
-          </dd>
+          <dd>{item.value ?? <span className={styles.empty}>—</span>}</dd>
         </div>
       ))}
     </dl>

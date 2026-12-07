@@ -4,7 +4,7 @@ import {
   StopOutlined,
   UndoOutlined,
 } from "@ant-design/icons";
-import { Button, Select } from "antd";
+import { Button, Select, Tooltip } from "antd";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@components/data-table";
 import { ClearFiltersButton } from "@components/ui/ClearFiltersButton";
 import { PageHeader } from "@components/ui/PageHeader";
+import { useCreateParam, useHotkey, WithShortcut } from "@features/shortcuts";
 import { SearchInput } from "@components/ui/SearchInput";
 import { formatDate } from "@lib/dayjs";
 import { DepartmentDetailDrawer } from "../components/DepartmentDetailDrawer";
@@ -127,10 +128,16 @@ export function DepartmentsPage() {
     setPage(1);
   };
 
+  const openCreate = () => setCreateOpen(true);
+  useHotkey("n", openCreate);
+  useCreateParam(openCreate);
+
   const addButton = (
-    <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateOpen(true)}>
-      {t("departments.addButton")}
-    </Button>
+    <Tooltip title={<WithShortcut label={t("departments.addButton")} combo="n" />}>
+      <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
+        {t("departments.addButton")}
+      </Button>
+    </Tooltip>
   );
 
   return (

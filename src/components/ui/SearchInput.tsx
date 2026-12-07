@@ -49,6 +49,12 @@ export function SearchInput({
       prefix={<SearchOutlined />}
       placeholder={placeholder}
       aria-label={placeholder}
+      // "/" focuses the page's search box (features/shortcuts)
+      data-page-search=""
+      // Esc leaves the box, so the page shortcuts work again
+      onKeyDown={(event) => {
+        if (event.key === "Escape") event.currentTarget.blur();
+      }}
       value={text}
       onChange={(event) => {
         setText(event.target.value);
