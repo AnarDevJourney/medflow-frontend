@@ -79,3 +79,12 @@ Conventions: one `services/<x>Service.ts` per module talks to the API, `hooks/` 
 | UI settings: sidebar, tables, appearance (configurations-service) | ✅ |
 | F1 Auth pages, guards, users, notifications + Socket.io, history (backend phases 2–4) | ✅ |
 | F2+ One step per backend module (staff, patients, appointments, visits, billing, files) | — |
+
+## Third-party assets
+
+- **Organ models** (`public/models/organs/*.glb`, used by the diagnosis
+  "show the organ" view): BodyParts3D, © The Database Center for Life
+  Science, licensed under
+  [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+  Selected parts merged per organ, moved to the MedFlow body model,
+  simplified and compressed — see `public/models/organs/ATTRIBUTION.txt`.

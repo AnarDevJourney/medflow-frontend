@@ -689,6 +689,8 @@
       "vitals.recorded": "Vital göstəricilər qeyd olundu",
       "diagnosis.added": "Diaqnoz əlavə olundu",
       "diagnosis.removed": "Diaqnoz silindi",
+      "body_finding.recorded": "Bədən xəritəsinə qeyd əlavə olundu",
+      "body_finding.removed": "Bədən xəritəsindən qeyd silindi",
       "icd10.updated": "Diaqnoz kataloqu dəyişdi",
       "prescription.created": "Resept yazıldı",
       "prescription.cancelled": "Resept ləğv edildi",
@@ -947,6 +949,10 @@
         "uploaded": "{{actor}} profil şəkli yüklədi",
         "deleted": "{{actor}} profil şəklini sildi"
       }
+    },
+    "bodyFinding": {
+      "recorded": "{{actor}} {{name}} ({{mrn}}) vizitində bədən xəritəsinə qeyd əlavə etdi",
+      "removed": "{{actor}} {{name}} ({{mrn}}) vizitində bədən xəritəsindən qeydi sildi"
     }
   },
   "permissionCatalog": {
@@ -2870,6 +2876,206 @@
       "add": "Sənəd yüklə",
       "all": "Hamısı ({{count}})",
       "empty": "Sənəd yoxdur"
+    }
+  },
+  "anatomy": {
+    "sides": {
+      "LEFT": "sol",
+      "RIGHT": "sağ",
+      "MIDLINE": "orta xətt"
+    },
+    "trunkSide": "{{region}} ({{side}})",
+    "pairedSide": "{{side}} {{region}}",
+    "surfaces": {
+      "ANTERIOR": "ön",
+      "POSTERIOR": "arxa"
+    },
+    "views": {
+      "front": "Ön",
+      "back": "Arxa"
+    },
+    "reset": "Görünüşü sıfırla",
+    "mode": "Görünüş rejimi",
+    "ariaLabel_one": "Bədən xəritəsi, {{count}} qeyd",
+    "ariaLabel_other": "Bədən xəritəsi, {{count}} qeyd",
+    "types": {
+      "PAIN": "Ağrı",
+      "WOUND": "Yara",
+      "FRACTURE": "Sınıq",
+      "RASH": "Səpgi",
+      "SWELLING": "Şişkinlik",
+      "BRUISE": "Göyərmə",
+      "BURN": "Yanıq",
+      "NUMBNESS": "Keyimə"
+    },
+    "severities": {
+      "MILD": "Yüngül",
+      "MODERATE": "Orta",
+      "SEVERE": "Ağır"
+    },
+    "sideLabels": {
+      "LEFT": "Sol",
+      "RIGHT": "Sağ",
+      "MIDLINE": "Orta"
+    },
+    "surfaceLabels": {
+      "ANTERIOR": "Ön",
+      "POSTERIOR": "Arxa"
+    },
+    "regions": {
+      "HEAD": "Baş",
+      "FACE": "Üz",
+      "NECK": "Boyun",
+      "CHEST": "Döş qəfəsi",
+      "UPPER_BACK": "Kürəyin yuxarı hissəsi",
+      "ABDOMEN": "Qarın",
+      "LOWER_BACK": "Bel",
+      "PELVIS": "Çanaq",
+      "GROIN": "Qasıq",
+      "BUTTOCK": "Sağrı",
+      "SHOULDER": "Çiyin",
+      "UPPER_ARM": "Bazu",
+      "ELBOW": "Dirsək",
+      "FOREARM": "Said",
+      "WRIST": "Bilək",
+      "HAND": "Əl",
+      "HIP": "Bud-çanaq oynağı",
+      "THIGH": "Bud",
+      "KNEE": "Diz",
+      "LOWER_LEG": "Baldır",
+      "ANKLE": "Topuq",
+      "FOOT": "Ayaq pəncəsi"
+    },
+    "sided": {
+      "GROIN": {
+        "LEFT": "Sol qasıq",
+        "RIGHT": "Sağ qasıq"
+      },
+      "BUTTOCK": {
+        "LEFT": "Sol sağrı",
+        "RIGHT": "Sağ sağrı"
+      },
+      "SHOULDER": {
+        "LEFT": "Sol çiyin",
+        "RIGHT": "Sağ çiyin"
+      },
+      "UPPER_ARM": {
+        "LEFT": "Sol bazu",
+        "RIGHT": "Sağ bazu"
+      },
+      "ELBOW": {
+        "LEFT": "Sol dirsək",
+        "RIGHT": "Sağ dirsək"
+      },
+      "FOREARM": {
+        "LEFT": "Sol said",
+        "RIGHT": "Sağ said"
+      },
+      "WRIST": {
+        "LEFT": "Sol bilək",
+        "RIGHT": "Sağ bilək"
+      },
+      "HAND": {
+        "LEFT": "Sol əl",
+        "RIGHT": "Sağ əl"
+      },
+      "HIP": {
+        "LEFT": "Sol bud-çanaq oynağı",
+        "RIGHT": "Sağ bud-çanaq oynağı"
+      },
+      "THIGH": {
+        "LEFT": "Sol bud",
+        "RIGHT": "Sağ bud"
+      },
+      "KNEE": {
+        "LEFT": "Sol diz",
+        "RIGHT": "Sağ diz"
+      },
+      "LOWER_LEG": {
+        "LEFT": "Sol baldır",
+        "RIGHT": "Sağ baldır"
+      },
+      "ANKLE": {
+        "LEFT": "Sol topuq",
+        "RIGHT": "Sağ topuq"
+      },
+      "FOOT": {
+        "LEFT": "Sol ayaq pəncəsi",
+        "RIGHT": "Sağ ayaq pəncəsi"
+      }
+    }
+  },
+  "bodyMap": {
+    "title": "Bədən xəritəsi",
+    "add": "Əl ilə əlavə et",
+    "hint": "Qeyd etmək üçün bədənin üstünə klikləyin",
+    "empty": "Bu vizitdə bədən qeydi yoxdur",
+    "emptyEditable": "Ağrının, yaranın və ya travmanın yerini modelin üstündə işarələyin",
+    "newTitle": "Yeni qeyd",
+    "editTitle": "Qeydi redaktə et",
+    "region": "Bölgə",
+    "side": "Tərəf",
+    "surface": "Səth",
+    "type": "Növ",
+    "severity": "Şiddət",
+    "painScore": "Ağrı şkalası (0–10)",
+    "note": "Qeyd",
+    "notePlaceholder": "Məs.: pilləkəndə artır",
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et",
+    "delete": "Sil",
+    "deleteConfirm": "Bu qeyd silinsin?",
+    "added": "Qeyd əlavə olundu",
+    "updated": "Qeyd yeniləndi",
+    "removed": "Qeyd silindi",
+    "pain": "{{score}}/10",
+    "placeLocked": "Yeri dəyişmək üçün qeydi silib yenisini əlavə edin",
+    "reasons": {
+      "SIDE_REQUIRED": "Sol və ya sağ tərəfi seçin",
+      "PAIN_SCORE_NOT_PAIN": "Ağrı şkalası yalnız ağrı üçündür",
+      "TOO_MANY_FINDINGS": "Bir vizitdə ən çox 50 qeyd ola bilər"
+    },
+    "historyTitle": "Bədən xəritəsi",
+    "historyEmpty": "Pasiyentin bədən qeydləri yoxdur",
+    "visits_one": "{{count}} vizitdə",
+    "visits_other": "{{count}} vizitdə",
+    "recurring": "Təkrarlanır",
+    "lastSeen": "Son dəfə {{date}}",
+    "allPlaces": "Bütün yerlər",
+    "marks_one": "{{count}} qeyd",
+    "marks_other": "{{count}} qeyd",
+    "openVisit": "Viziti aç"
+  },
+  "organs": {
+    "show": "Orqanı göstər",
+    "showFor": "{{code}} üçün orqanı göstər",
+    "rotate": "Fırlat",
+    "stop": "Dayandır",
+    "hint": "Modeli siçanla fırladın, təkərlə yaxınlaşdırın.",
+    "attribution": "Orqan modelləri:",
+    "names": {
+      "brain": "Beyin",
+      "heart": "Ürək",
+      "lungs": "Ağciyərlər və tənəffüs yolları",
+      "liver": "Qaraciyər və öd kisəsi",
+      "stomach": "Mədə",
+      "kidneys": "Böyrəklər",
+      "intestines": "Bağırsaqlar",
+      "spine": "Onurğa",
+      "knees": "Diz oynağı",
+      "thyroid": "Qalxanabənzər vəzi"
+    },
+    "about": {
+      "brain": "Beyin bədənin idarə mərkəzidir: hərəkəti, hissləri, yaddaşı və düşüncəni idarə edir.",
+      "heart": "Ürək qanı bütün bədənə vuran əzələ orqanıdır. Təzyiq və ritm problemləri ən çox burada özünü göstərir.",
+      "lungs": "Ağciyərlər havadan oksigeni qana keçirir. Burada nəfəs yolları — traxeya və bronxlar göstərilib.",
+      "liver": "Qaraciyər qanı təmizləyir, maddələr mübadiləsində iştirak edir və öd hazırlayır; öd kisəsi onu saxlayır.",
+      "stomach": "Mədə qidanı qəbul edib həzm etməyə başlayır. Qastrit və xora mədə selikli qişasını zədələyir.",
+      "kidneys": "Böyrəklər qanı süzür, artıq maye və tullantıları sidiklə xaric edir, təzyiqə də təsir edir.",
+      "intestines": "Bağırsaqlar qidanı həzm edib sorur: nazik bağırsaq qidalı maddələri, yoğun bağırsaq suyu.",
+      "spine": "Onurğa bədənin dayağıdır və onurğa beynini qoruyur. Bel və boyun ağrılarının çoxu fəqərələr və disklərlə bağlıdır.",
+      "knees": "Diz oynağı bud və baldır sümüklərini birləşdirir. Artrozda oynaq qığırdağı aşınır.",
+      "thyroid": "Qalxanabənzər vəzi boyunun önündədir və bədənin enerji balansını tənzimləyən hormonlar hazırlayır."
     }
   }
 }

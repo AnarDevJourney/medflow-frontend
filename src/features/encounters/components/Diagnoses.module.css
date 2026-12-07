@@ -233,3 +233,9 @@
     justify-content: flex-end;
   }
 }
+
+/* "show the patient" (3D phase) */
+.organButton {
+  flex: none;
+  color: var(--color-primary);
+}

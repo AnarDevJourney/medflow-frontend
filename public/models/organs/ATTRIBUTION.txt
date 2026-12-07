@@ -1,0 +1,10 @@
+Organ models: BodyParts3D, © The Database Center for Life Science
+licensed under CC Attribution 4.0 International (CC BY 4.0).
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made for MedFlow: selected parts (partof_BP3D_4.0_obj_99) merged per
+organ (brain, heart, airways, liver, stomach, kidneys, intestines, spine,
+knees — the knees cut to the joint area), moved and scaled to the MedFlow
+body model, simplified and compressed (meshopt). Airways stand in for the
+lungs (the dataset has no lung surface).

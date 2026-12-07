@@ -1,6 +1,14 @@
 import { api } from "@lib/api/client";
 import type { LabOrder, LabPriority } from "@features/lab/services/labService";
 import type { AppointmentType } from "@features/appointments/services/appointmentsService";
+import type {
+  BodyPoint,
+  BodyRegion,
+  BodySide,
+  BodySurface,
+  FindingSeverity,
+  FindingType,
+} from "@features/anatomy";
 
 export type EncounterStatus = "OPEN" | "CLOSED";
 
@@ -29,6 +37,8 @@ export interface Encounter {
   updatedAt: string;
   // newest first
   vitals: VitalSigns[];
+  // marks on the body map, in the order added
+  bodyFindings: BodyFinding[];
   // primary first, then in the order added
   diagnoses: Diagnosis[];
   // newest first, cancelled ones too
@@ -69,11 +79,45 @@ export interface Diagnosis {
   icd10TitleEn: string | null;
   icd10TitleAz: string | null;
   icd10TitleRu: string | null;
+  // ICD-10 chapter 1–22 (the organ model falls back to it)
+  icd10ChapterNo: number | null;
   description: string;
   type: DiagnosisType;
   notes: string | null;
   createdAt: string;
 }
+
+// A mark on the body map. point = where on the 3D model (null when it was
+// marked on the 2D diagram or from the list).
+export interface BodyFinding {
+  id: string;
+  region: BodyRegion;
+  side: BodySide;
+  surface: BodySurface;
+  findingType: FindingType;
+  severity: FindingSeverity;
+  painScore: number | null;
+  note: string | null;
+  point: BodyPoint | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NewBodyFinding {
+  region: BodyRegion;
+  side: BodySide;
+  surface: BodySurface;
+  findingType: FindingType;
+  severity: FindingSeverity;
+  painScore?: number | null;
+  note?: string | null;
+  point?: BodyPoint | null;
+}
+
+// The place never changes: moving a mark = delete + add
+export type BodyFindingChange = Partial<
+  Pick<NewBodyFinding, "findingType" | "severity" | "painScore" | "note">
+>;
 
 // One entry of the ICD-10 catalogue (titleEn = the official title)
 export interface Icd10Code {
@@ -264,6 +308,36 @@ export async function removeDiagnosis(
 ): Promise<Encounter> {
   const { data } = await api.delete<Encounter>(
     `/encounters/${id}/diagnoses/${diagnosisId}`,
+  );
+  return data;
+}
+
+export async function addBodyFinding(
+  id: string,
+  body: NewBodyFinding,
+): Promise<Encounter> {
+  const { data } = await api.post<Encounter>(`/encounters/${id}/body-findings`, body);
+  return data;
+}
+
+export async function updateBodyFinding(
+  id: string,
+  findingId: string,
+  body: BodyFindingChange,
+): Promise<Encounter> {
+  const { data } = await api.patch<Encounter>(
+    `/encounters/${id}/body-findings/${findingId}`,
+    body,
+  );
+  return data;
+}
+
+export async function removeBodyFinding(
+  id: string,
+  findingId: string,
+): Promise<Encounter> {
+  const { data } = await api.delete<Encounter>(
+    `/encounters/${id}/body-findings/${findingId}`,
   );
   return data;
 }

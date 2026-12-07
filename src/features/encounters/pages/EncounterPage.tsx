@@ -36,6 +36,7 @@ import { PatientFilesCard } from "@features/files";
 import { PreviousVisitsCard } from "@features/records/components/PreviousVisitsCard";
 import { PATHS, patientPath } from "@router/paths";
 import { CloseVisitModal } from "../components/CloseVisitModal";
+import { BodyMapCard } from "../components/BodyMapCard";
 import { DiagnosesCard } from "../components/DiagnosesCard";
 import { LabOrdersCard } from "../components/LabOrdersCard";
 import { PrescriptionsCard } from "../components/PrescriptionsCard";
@@ -337,6 +338,11 @@ export function EncounterPage() {
             encounterId={encounter.id}
             vitals={encounter.vitals}
             canRecord={canRecordVitals}
+          />
+          <BodyMapCard
+            encounterId={encounter.id}
+            findings={encounter.bodyFindings}
+            editable={editable}
           />
           <DiagnosesCard
             encounterId={encounter.id}

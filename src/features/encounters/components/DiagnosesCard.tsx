@@ -2,6 +2,7 @@ import {
   DeleteOutlined,
   EditOutlined,
   ExclamationCircleFilled,
+  EyeOutlined,
   SolutionOutlined,
   StarFilled,
   StarOutlined,
@@ -10,6 +11,7 @@ import { Alert, App, Button, Popconfirm, Tooltip } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { InfoCard } from "@components/detail-page";
+import { OrganExplainModal, organFor, type OrganExplainTarget } from "@features/anatomy";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { isApiError } from "@lib/api/errors";
 import { useEncounterActions } from "../hooks/useEncounters";
@@ -36,6 +38,8 @@ export function DiagnosesCard({
   const errorMessage = useErrorMessage();
   const { addDx, updateDx, removeDx } = useEncounterActions();
   const [editing, setEditing] = useState<Diagnosis | null>(null);
+  // "show the patient": the organ of a diagnosis in 3D
+  const [explaining, setExplaining] = useState<OrganExplainTarget | null>(null);
   const [error, setError] = useState<string | null>(null);
   const hasPrimary = diagnoses.some((d) => d.type === "PRIMARY");
   // The server's rule (switched-off code, category, uncoded primary) in
@@ -165,6 +169,24 @@ export function DiagnosesCard({
                     )}
                     {d.notes && <p className={styles.notes}>{d.notes}</p>}
                   </div>
+                  {(() => {
+                    const organ = organFor(d.icd10Code, d.icd10ChapterNo);
+                    if (!organ) return null;
+                    return (
+                      <Tooltip title={t("organs.show")}>
+                        <Button
+                          type="text"
+                          size="small"
+                          icon={<EyeOutlined />}
+                          className={styles.organButton}
+                          aria-label={t("organs.showFor", { code: label })}
+                          onClick={() =>
+                            setExplaining({ organ, title: text.main, code: d.icd10Code })
+                          }
+                        />
+                      </Tooltip>
+                    );
+                  })()}
                   {editable && (
                     <div className={styles.actions}>
                       {!primary && d.icd10Code && (
@@ -248,6 +270,7 @@ export function DiagnosesCard({
         diagnosis={editing}
         onClose={() => setEditing(null)}
       />
+      <OrganExplainModal target={explaining} onClose={() => setExplaining(null)} />
     </InfoCard>
   );
 }

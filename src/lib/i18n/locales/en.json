@@ -689,6 +689,8 @@
       "vitals.recorded": "Vital signs recorded",
       "diagnosis.added": "Diagnosis added",
       "diagnosis.removed": "Diagnosis removed",
+      "body_finding.recorded": "Body map finding added",
+      "body_finding.removed": "Body map finding removed",
       "icd10.updated": "Diagnosis catalogue changed",
       "prescription.created": "Prescription written",
       "prescription.cancelled": "Prescription cancelled",
@@ -947,6 +949,10 @@
         "uploaded": "{{actor}} uploaded a profile photo",
         "deleted": "{{actor}} deleted a profile photo"
       }
+    },
+    "bodyFinding": {
+      "recorded": "{{actor}} marked a finding on the body map in the visit of {{name}} ({{mrn}})",
+      "removed": "{{actor}} removed a finding from the body map in the visit of {{name}} ({{mrn}})"
     }
   },
   "permissionCatalog": {
@@ -2870,6 +2876,206 @@
       "add": "Upload a document",
       "all": "All {{count}}",
       "empty": "No documents"
+    }
+  },
+  "anatomy": {
+    "sides": {
+      "LEFT": "left",
+      "RIGHT": "right",
+      "MIDLINE": "midline"
+    },
+    "trunkSide": "{{region}} ({{side}})",
+    "pairedSide": "{{side}} {{region}}",
+    "surfaces": {
+      "ANTERIOR": "front",
+      "POSTERIOR": "back"
+    },
+    "views": {
+      "front": "Front",
+      "back": "Back"
+    },
+    "reset": "Reset view",
+    "mode": "View mode",
+    "ariaLabel_one": "Body map, {{count}} mark",
+    "ariaLabel_other": "Body map, {{count}} marks",
+    "types": {
+      "PAIN": "Pain",
+      "WOUND": "Wound",
+      "FRACTURE": "Fracture",
+      "RASH": "Rash",
+      "SWELLING": "Swelling",
+      "BRUISE": "Bruise",
+      "BURN": "Burn",
+      "NUMBNESS": "Numbness"
+    },
+    "severities": {
+      "MILD": "Mild",
+      "MODERATE": "Moderate",
+      "SEVERE": "Severe"
+    },
+    "sideLabels": {
+      "LEFT": "Left",
+      "RIGHT": "Right",
+      "MIDLINE": "Midline"
+    },
+    "surfaceLabels": {
+      "ANTERIOR": "Front",
+      "POSTERIOR": "Back"
+    },
+    "regions": {
+      "HEAD": "Head",
+      "FACE": "Face",
+      "NECK": "Neck",
+      "CHEST": "Chest",
+      "UPPER_BACK": "Upper back",
+      "ABDOMEN": "Abdomen",
+      "LOWER_BACK": "Lower back",
+      "PELVIS": "Pelvis",
+      "GROIN": "Groin",
+      "BUTTOCK": "Buttock",
+      "SHOULDER": "Shoulder",
+      "UPPER_ARM": "Upper arm",
+      "ELBOW": "Elbow",
+      "FOREARM": "Forearm",
+      "WRIST": "Wrist",
+      "HAND": "Hand",
+      "HIP": "Hip",
+      "THIGH": "Thigh",
+      "KNEE": "Knee",
+      "LOWER_LEG": "Lower leg",
+      "ANKLE": "Ankle",
+      "FOOT": "Foot"
+    },
+    "sided": {
+      "GROIN": {
+        "LEFT": "Left groin",
+        "RIGHT": "Right groin"
+      },
+      "BUTTOCK": {
+        "LEFT": "Left buttock",
+        "RIGHT": "Right buttock"
+      },
+      "SHOULDER": {
+        "LEFT": "Left shoulder",
+        "RIGHT": "Right shoulder"
+      },
+      "UPPER_ARM": {
+        "LEFT": "Left upper arm",
+        "RIGHT": "Right upper arm"
+      },
+      "ELBOW": {
+        "LEFT": "Left elbow",
+        "RIGHT": "Right elbow"
+      },
+      "FOREARM": {
+        "LEFT": "Left forearm",
+        "RIGHT": "Right forearm"
+      },
+      "WRIST": {
+        "LEFT": "Left wrist",
+        "RIGHT": "Right wrist"
+      },
+      "HAND": {
+        "LEFT": "Left hand",
+        "RIGHT": "Right hand"
+      },
+      "HIP": {
+        "LEFT": "Left hip",
+        "RIGHT": "Right hip"
+      },
+      "THIGH": {
+        "LEFT": "Left thigh",
+        "RIGHT": "Right thigh"
+      },
+      "KNEE": {
+        "LEFT": "Left knee",
+        "RIGHT": "Right knee"
+      },
+      "LOWER_LEG": {
+        "LEFT": "Left lower leg",
+        "RIGHT": "Right lower leg"
+      },
+      "ANKLE": {
+        "LEFT": "Left ankle",
+        "RIGHT": "Right ankle"
+      },
+      "FOOT": {
+        "LEFT": "Left foot",
+        "RIGHT": "Right foot"
+      }
+    }
+  },
+  "bodyMap": {
+    "title": "Body map",
+    "add": "Add manually",
+    "hint": "Click the body to mark a finding",
+    "empty": "No body findings in this visit",
+    "emptyEditable": "Mark where the pain, wound or injury is on the model",
+    "newTitle": "New finding",
+    "editTitle": "Edit finding",
+    "region": "Region",
+    "side": "Side",
+    "surface": "Surface",
+    "type": "Type",
+    "severity": "Severity",
+    "painScore": "Pain score (0–10)",
+    "note": "Note",
+    "notePlaceholder": "e.g. worse on stairs",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this finding?",
+    "added": "Finding added",
+    "updated": "Finding updated",
+    "removed": "Finding deleted",
+    "pain": "{{score}}/10",
+    "placeLocked": "To move it, delete the finding and add a new one",
+    "reasons": {
+      "SIDE_REQUIRED": "Choose the left or the right side",
+      "PAIN_SCORE_NOT_PAIN": "The pain score is only for pain",
+      "TOO_MANY_FINDINGS": "A visit holds at most 50 findings"
+    },
+    "historyTitle": "Body map",
+    "historyEmpty": "No body findings for this patient",
+    "visits_one": "in {{count}} visit",
+    "visits_other": "in {{count}} visits",
+    "recurring": "Recurring",
+    "lastSeen": "Last seen {{date}}",
+    "allPlaces": "All places",
+    "marks_one": "{{count}} finding",
+    "marks_other": "{{count}} findings",
+    "openVisit": "Open visit"
+  },
+  "organs": {
+    "show": "Show the organ",
+    "showFor": "Show the organ for {{code}}",
+    "rotate": "Rotate",
+    "stop": "Stop",
+    "hint": "Drag to turn the model, scroll to zoom.",
+    "attribution": "Organ models:",
+    "names": {
+      "brain": "Brain",
+      "heart": "Heart",
+      "lungs": "Lungs and airways",
+      "liver": "Liver and gallbladder",
+      "stomach": "Stomach",
+      "kidneys": "Kidneys",
+      "intestines": "Intestines",
+      "spine": "Spine",
+      "knees": "Knee joint",
+      "thyroid": "Thyroid gland"
+    },
+    "about": {
+      "brain": "The brain is the body's control centre: it runs movement, senses, memory and thinking.",
+      "heart": "The heart is the muscle that pumps blood around the body. Blood pressure and rhythm problems show up here.",
+      "lungs": "The lungs move oxygen from the air into the blood. Shown here are the airways — the windpipe and bronchi.",
+      "liver": "The liver cleans the blood, takes part in metabolism and makes bile, which the gallbladder stores.",
+      "stomach": "The stomach takes in food and starts digesting it. Gastritis and ulcers damage its lining.",
+      "kidneys": "The kidneys filter the blood, remove extra fluid and waste as urine, and help control blood pressure.",
+      "intestines": "The intestines digest and absorb food: the small intestine takes nutrients, the large intestine water.",
+      "spine": "The spine holds the body up and protects the spinal cord. Most back and neck pain comes from vertebrae and discs.",
+      "knees": "The knee joint links the thigh and shin bones. In osteoarthritis its cartilage wears away.",
+      "thyroid": "The thyroid gland sits at the front of the neck and makes hormones that set the body's energy balance."
     }
   }
 }

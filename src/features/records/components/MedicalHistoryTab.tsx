@@ -1,4 +1,5 @@
 import {
+  AimOutlined,
   ContainerOutlined,
   ExperimentOutlined,
   HeartOutlined,
@@ -12,11 +13,13 @@ import { InfoCard } from "@components/detail-page";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import {
   useActiveMedications,
+  usePatientBodyMap,
   usePatientLabResults,
   usePatientTimeline,
   usePatientVitals,
 } from "../hooks/useRecords";
 import { ActiveMedications } from "./ActiveMedications";
+import { BodyMapHistory } from "./BodyMapHistory";
 import { LabTrends } from "./LabTrends";
 import styles from "./Records.module.css";
 import { VisitTimeline } from "./VisitTimeline";
@@ -60,6 +63,7 @@ export function MedicalHistoryTab({ patientId }: { patientId: string }) {
   const vitals = usePatientVitals(patientId);
   const labs = usePatientLabResults(patientId);
   const meds = useActiveMedications(patientId);
+  const bodyMap = usePatientBodyMap(patientId);
 
   return (
     <div className={styles.tab}>
@@ -89,6 +93,21 @@ export function MedicalHistoryTab({ patientId }: { patientId: string }) {
           <Section query={meds}>{(list) => <ActiveMedications items={list} />}</Section>
         </InfoCard>
       </div>
+      <InfoCard
+        icon={<AimOutlined />}
+        title={
+          <>
+            {t("bodyMap.historyTitle")}
+            {bodyMap.data && bodyMap.data.length > 0 && (
+              <span className={styles.count}>{bodyMap.data.length}</span>
+            )}
+          </>
+        }
+      >
+        <Section query={bodyMap} rows={4}>
+          {(groups) => <BodyMapHistory groups={groups} />}
+        </Section>
+      </InfoCard>
       <InfoCard icon={<HeartOutlined />} title={t("records.vitals.title")}>
         <Section query={vitals} rows={4}>
           {(list) => <VitalsTrends points={list} />}

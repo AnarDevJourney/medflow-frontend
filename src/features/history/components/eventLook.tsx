@@ -1,4 +1,5 @@
 import {
+  AimOutlined,
   AlertOutlined,
   DeleteOutlined,
   PaperClipOutlined,
@@ -73,6 +74,8 @@ const EVENT_LOOK: Record<string, { icon: ReactNode; tone: EventTone }> = {
   "vitals.recorded": { icon: <HeartOutlined />, tone: "primary" },
   "diagnosis.added": { icon: <SolutionOutlined />, tone: "primary" },
   "diagnosis.removed": { icon: <SolutionOutlined />, tone: "danger" },
+  "body_finding.recorded": { icon: <AimOutlined />, tone: "primary" },
+  "body_finding.removed": { icon: <AimOutlined />, tone: "danger" },
   "prescription.created": { icon: <ContainerOutlined />, tone: "primary" },
   "prescription.cancelled": { icon: <ContainerOutlined />, tone: "danger" },
   "lab_order.created": { icon: <ExperimentOutlined />, tone: "primary" },

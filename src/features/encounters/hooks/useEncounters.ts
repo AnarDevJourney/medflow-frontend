@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { appointmentsKey } from "@features/appointments/hooks/useAppointments";
 import { useDebouncedValue } from "@hooks/useDebouncedValue";
+import { bodyMapKey } from "@features/records/hooks/useRecords";
 import {
+  addBodyFinding,
   addDiagnosis,
   cancelPrescription,
   closeEncounter,
@@ -11,15 +13,19 @@ import {
   frequentMedications,
   getEncounter,
   recordVitals,
+  removeBodyFinding,
   removeDiagnosis,
   searchIcd10,
   searchMedications,
   startEncounter,
+  updateBodyFinding,
   updateDiagnosis,
   updateEncounter,
+  type BodyFindingChange,
   type DiagnosisType,
   type Encounter,
   type EncounterNotes,
+  type NewBodyFinding,
   type NewDiagnosis,
   type NewPrescription,
   type VitalValues,
@@ -176,11 +182,39 @@ export function useEncounterActions() {
       createLabOrders(id, body),
     onSuccess: store,
   });
+  // the patient's body map over visits (medical history) changes too
+  const storeFinding = (encounter: Encounter) => {
+    store(encounter);
+    void queryClient.invalidateQueries({ queryKey: bodyMapKey(encounter.patientId) });
+  };
+  const addFinding = useMutation({
+    mutationFn: ({ id, ...body }: { id: string } & NewBodyFinding) =>
+      addBodyFinding(id, body),
+    onSuccess: storeFinding,
+  });
+  const updateFinding = useMutation({
+    mutationFn: ({
+      id,
+      findingId,
+      ...body
+    }: { id: string; findingId: string } & BodyFindingChange) =>
+      updateBodyFinding(id, findingId, body),
+    onSuccess: storeFinding,
+  });
+  const removeFinding = useMutation({
+    mutationFn: ({ id, findingId }: { id: string; findingId: string }) =>
+      removeBodyFinding(id, findingId),
+    onSuccess: storeFinding,
+  });
+
   return {
     start,
     update,
     close,
     vitals,
+    addFinding,
+    updateFinding,
+    removeFinding,
     addDx,
     updateDx,
     removeDx,

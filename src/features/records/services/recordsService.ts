@@ -4,6 +4,8 @@ import type {
   VitalSigns,
 } from "@features/encounters/services/encountersService";
 import type { LabOrder } from "@features/lab/services/labService";
+import type { BodyFinding } from "@features/encounters/services/encountersService";
+import type { BodyRegion, BodySide } from "@features/anatomy";
 
 // One visit of the patient's medical history
 export interface TimelineEntry {
@@ -112,5 +114,26 @@ export async function getLabStats(departmentId?: string): Promise<LabStats> {
   const { data } = await api.get<LabStats>("/records/stats/lab", {
     params: departmentId ? { departmentId } : {},
   });
+  return data;
+}
+
+// The body map over all visits (3D phase): one group per region + side,
+// places seen in most visits first; findings newest first
+export interface BodyMapGroup {
+  region: BodyRegion;
+  side: BodySide;
+  visitCount: number;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  findings: (BodyFinding & {
+    encounterId: string;
+    encounterStartedAt: string;
+    doctorName: string;
+    departmentName: string;
+  })[];
+}
+
+export async function getBodyMap(patientId: string): Promise<BodyMapGroup[]> {
+  const { data } = await api.get<BodyMapGroup[]>(`/records/patients/${patientId}/body-map`);
   return data;
 }

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   getActiveMedications,
+  getBodyMap,
   getLabResults,
   getLabStats,
   getTimeline,
@@ -12,6 +13,16 @@ import {
 // over the socket) refreshes the history too
 const key = (patientId: string | undefined, part: string) =>
   ["encounters", "records", patientId, part] as const;
+
+export const bodyMapKey = (patientId: string | undefined) => key(patientId, "body-map");
+
+export function usePatientBodyMap(patientId: string | undefined) {
+  return useQuery({
+    queryKey: bodyMapKey(patientId),
+    queryFn: () => getBodyMap(patientId!),
+    enabled: Boolean(patientId),
+  });
+}
 
 export function usePatientTimeline(patientId: string | undefined) {
   return useQuery({

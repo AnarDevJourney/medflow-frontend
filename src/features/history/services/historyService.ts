@@ -143,6 +143,8 @@ export const EVENT_TYPES = [
   "vitals.recorded",
   "diagnosis.added",
   "diagnosis.removed",
+  "body_finding.recorded",
+  "body_finding.removed",
   "prescription.created",
   "prescription.cancelled",
   "lab_order.created",

@@ -1,0 +1,216 @@
+/* Body map viewer (3D phase) */
+.viewer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 50% 38%, var(--color-primary-soft), transparent 70%),
+    var(--body-stage);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.toolbar {
+  position: absolute;
+  inset: var(--space-2) var(--space-2) auto var(--space-2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toolbar > * {
+  pointer-events: auto;
+}
+
+.toolbarGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.loading {
+  position: absolute !important;
+  inset: var(--space-6);
+  width: auto !important;
+  height: auto !important;
+}
+
+.loading :global(.ant-skeleton-node) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hint {
+  position: absolute;
+  inset: auto var(--space-2) var(--space-2) var(--space-2);
+  z-index: 2;
+  text-align: center;
+  font-size: var(--font-size-xs, 12px);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.tip {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-float);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(12px, -50%);
+}
+
+/* 2D diagram */
+.diagram {
+  position: absolute;
+  inset: 40px var(--space-3) 28px;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.diagramFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  max-width: 220px;
+}
+
+.diagramSvg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.diagramCaption {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.diagramPart {
+  fill: var(--body-skin);
+  stroke: var(--body-stage);
+  stroke-width: 1.5;
+  transition: fill 0.15s;
+}
+
+.diagramPartMarked {
+  fill: var(--body-skin-marked);
+}
+
+.diagramPartInteractive {
+  cursor: crosshair;
+}
+
+.diagramPartInteractive:hover {
+  fill: var(--color-primary-soft);
+  stroke: var(--color-primary);
+}
+
+.diagramPin,
+.diagramPinSelected {
+  stroke: var(--color-card);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.diagramPinSelected {
+  stroke: var(--color-text);
+}
+
+.diagramPending {
+  fill: var(--color-primary);
+  stroke: var(--color-card);
+  stroke-width: 2;
+}
+
+[data-motion="reduced"] .diagramPart {
+  transition: none;
+}
+
+/* Organ explanation modal */
+.explain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
+  gap: var(--space-4);
+  min-height: 460px;
+}
+
+@media (max-width: 760px) {
+  .explain {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explainStage {
+  position: relative;
+  min-height: 460px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--color-primary-soft), transparent 70%),
+    var(--body-stage);
+  overflow: hidden;
+}
+
+.explainText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+.explainText p {
+  margin: 0;
+}
+
+.explainCode {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.explainOrgan {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.explainHint {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.attribution {
+  margin-top: auto !important;
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
