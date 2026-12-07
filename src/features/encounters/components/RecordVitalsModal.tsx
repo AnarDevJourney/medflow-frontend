@@ -3,6 +3,7 @@ import { Alert, InputNumber } from "antd";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useDraft } from "@lib/drafts";
 import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { useEncounterActions } from "../hooks/useEncounters";
@@ -65,6 +66,15 @@ export function RecordVitalsModal({
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<VitalKey | null>(null);
   const idBase = useId();
+  // Typed measurements survive a closed tab or modal
+  const draft = useDraft({
+    key: `vitals:${encounterId}`,
+    enabled: open,
+    value: values,
+    isEmpty: (v) => Object.keys(v).length === 0,
+    onRestore: setValues,
+    onDiscard: () => setValues({}),
+  });
 
   const filled = VITAL_KEYS.some((k) => values[k] !== undefined);
   const bpWrong =
@@ -88,7 +98,10 @@ export function RecordVitalsModal({
     vitals.mutate(
       { id: encounterId, values },
       {
-        onSuccess: close,
+        onSuccess: () => {
+          draft.clear();
+          close();
+        },
         onError: (e) => {
           const field = isApiError(e)
             ? (e.details as { field?: unknown } | null)?.field
@@ -158,6 +171,7 @@ export function RecordVitalsModal({
       icon={<HeartOutlined />}
       size="md"
       dirty={filled}
+      draft={draft}
       onSubmit={(event) => {
         event.preventDefault();
         submit();

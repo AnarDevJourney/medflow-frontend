@@ -3,6 +3,7 @@ import { Alert, Checkbox, Input, Select, Switch } from "antd";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useDraft } from "@lib/drafts";
 import { formatDateTime } from "@lib/dayjs";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { useUpdateIcd10 } from "../hooks/useIcd10Catalog";
@@ -69,6 +70,17 @@ export function Icd10EditModal({
   }
   if (!code && shown !== null) setShown(null);
 
+  // Unfinished edits survive a closed tab or modal
+  const kept = useDraft({
+    key: code ? `icd10:${code.code}` : null,
+    enabled: Boolean(code && draft),
+    version: code?.updatedAt,
+    value: draft,
+    isEmpty: (v) => !code || !v || Object.keys(changesOf(code, v)).length === 0,
+    onRestore: setDraft,
+    onDiscard: () => code && setDraft(draftOf(code)),
+  });
+
   const changes = code && draft ? changesOf(code, draft) : {};
   const dirty = Object.keys(changes).length > 0;
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
@@ -77,7 +89,15 @@ export function Icd10EditModal({
   const save = () => {
     if (!code) return;
     if (!dirty) return onClose();
-    update.mutate({ code: code.code, changes }, { onSuccess: onClose });
+    update.mutate(
+      { code: code.code, changes },
+      {
+        onSuccess: () => {
+          kept.clear();
+          onClose();
+        },
+      },
+    );
   };
 
   return (
@@ -91,6 +111,7 @@ export function Icd10EditModal({
       icon={<BookOutlined />}
       size="md"
       dirty={dirty}
+      draft={kept}
       onSubmit={(event) => {
         event.preventDefault();
         save();

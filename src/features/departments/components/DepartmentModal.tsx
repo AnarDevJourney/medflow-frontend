@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { isApiError } from "@lib/api/errors";
 import { applyFieldErrors } from "@lib/api/formErrors";
@@ -56,13 +57,18 @@ export function DepartmentModal({
   if (selected && selected !== department) setDepartment(selected);
   const editing = department !== null;
 
-  const { control, handleSubmit, formState, reset, setError } = useForm<DepartmentValues>(
-    {
-      mode: "onSubmit",
-      defaultValues: EMPTY,
-      values: department ? toValues(department) : EMPTY,
-    },
-  );
+  const form = useForm<DepartmentValues>({
+    mode: "onSubmit",
+    defaultValues: EMPTY,
+    values: department ? toValues(department) : EMPTY,
+  });
+  const { control, handleSubmit, formState, reset, setError } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: department ? `department:${department.id}` : "department:new",
+    enabled: open,
+    version: department?.updatedAt,
+  });
 
   const onError = (error: unknown) => {
     if (isApiError(error, "CONFLICT")) {
@@ -88,6 +94,7 @@ export function DepartmentModal({
         {
           onSuccess: () => {
             void message.success(t("departments.saved"));
+            draft.clear();
             onClose();
           },
           onError,
@@ -99,6 +106,7 @@ export function DepartmentModal({
         {
           onSuccess: (created) => {
             void message.success(t("departments.created", { name: created.name }));
+            draft.clear();
             onClose();
           },
           onError,
@@ -122,6 +130,7 @@ export function DepartmentModal({
       icon={editing ? <EditOutlined /> : <ClusterOutlined />}
       onSubmit={(event) => void submit(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t(editing ? "common.save" : "departments.addButton"),
         icon: editing ? undefined : <PlusOutlined />,

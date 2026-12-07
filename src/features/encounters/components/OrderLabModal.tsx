@@ -3,6 +3,7 @@ import { Alert, App, Input, Segmented, Skeleton } from "antd";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useDraft } from "@lib/drafts";
 import { useLabTests } from "@features/lab/hooks/useLab";
 import type { LabPriority } from "@features/lab/services/labService";
 import { testName } from "@features/lab/utils";
@@ -34,6 +35,20 @@ export function OrderLabModal({
   const [priority, setPriority] = useState<LabPriority>("ROUTINE");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Unfinished order survives a closed tab or modal
+  const draft = useDraft({
+    key: `lab-order:${encounterId}`,
+    enabled: open,
+    value: { picked, priority, notes },
+    isEmpty: (v) => v.picked.length === 0 && v.notes.trim().length === 0,
+    onRestore: (v) => {
+      // a test ordered meanwhile is not offered twice
+      setPicked(v.picked.filter((code) => !taken.includes(code)));
+      setPriority(v.priority);
+      setNotes(v.notes);
+    },
+    onDiscard: () => reset(),
+  });
 
   const categories = [...new Set((tests.data ?? []).map((x) => x.category))];
   const toggle = (code: string) =>
@@ -61,6 +76,7 @@ export function OrderLabModal({
       {
         onSuccess: () => {
           void message.success(t("lab.order.ordered", { count: picked.length }));
+          draft.clear();
           onClose();
         },
         onError: (e) => setError(errorMessage(e)),
@@ -78,6 +94,7 @@ export function OrderLabModal({
       icon={<ExperimentOutlined />}
       size="lg"
       dirty={picked.length > 0 || notes.trim().length > 0}
+      draft={draft}
       onSubmit={(event) => {
         event.preventDefault();
         submit();

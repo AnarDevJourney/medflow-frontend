@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { clearAllDrafts } from "@lib/drafts";
 import { PATHS } from "@router/paths";
 import { logout as logoutRequest, type CurrentUser } from "../services/authService";
 import { currentUserQueryKey } from "./useCurrentUser";
@@ -25,6 +26,9 @@ export function useSignOut() {
   return useCallback(
     async (options: { callServer?: boolean; reason?: "revoked" } = {}) => {
       if (options.callServer !== false) await logoutRequest().catch(() => undefined);
+      // Signing out (or a revoked session) leaves no form drafts behind; an
+      // expired session keeps them for the same user's next sign-in
+      if (options.callServer !== false || options.reason) clearAllDrafts();
       queryClient.clear();
       void navigate(
         options.reason ? `${PATHS.login}?reason=${options.reason}` : PATHS.login,

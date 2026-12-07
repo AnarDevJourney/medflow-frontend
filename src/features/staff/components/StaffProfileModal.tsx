@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
 import { applyFieldErrors } from "@lib/api/formErrors";
@@ -55,9 +56,16 @@ export function StaffProfileModal({
   const [staff, setStaff] = useState(selected);
   if (selected && selected !== staff) setStaff(selected);
 
-  const { control, handleSubmit, formState, setError } = useForm<ProfileValues>({
+  const form = useForm<ProfileValues>({
     mode: "onSubmit",
     values: staff ? toValues(staff) : undefined,
+  });
+  const { control, handleSubmit, formState, setError } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: staff ? `staff-profile:${staff.userId}` : null,
+    enabled: Boolean(selected),
+    version: staff?.updatedAt,
   });
 
   const save = handleSubmit((v) => {
@@ -76,6 +84,7 @@ export function StaffProfileModal({
       {
         onSuccess: () => {
           void message.success(t("staff.saved"));
+          draft.clear();
           onClose();
         },
         onError: (error) => {
@@ -104,6 +113,7 @@ export function StaffProfileModal({
       size="md"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t("common.save"),
         disabled: !formState.isDirty,

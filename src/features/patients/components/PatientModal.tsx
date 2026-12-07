@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { applyFieldErrors } from "@lib/api/formErrors";
 import { isApiError } from "@lib/api/errors";
@@ -145,9 +146,16 @@ export function PatientModal({
   if (selected && selected !== patient) setPatient(selected);
   const editing = Boolean(patient);
 
-  const { control, handleSubmit, formState, setError, reset } = useForm<PatientValues>({
+  const form = useForm<PatientValues>({
     mode: "onSubmit",
     values: patient ? toValues(patient) : EMPTY,
+  });
+  const { control, handleSubmit, formState, setError, reset } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: patient ? `patient:${patient.id}` : "patient:new",
+    enabled: open,
+    version: patient?.updatedAt,
   });
   const [firstName, lastName, finCode] = useWatch({
     control,
@@ -201,6 +209,7 @@ export function PatientModal({
         {
           onSuccess: () => {
             void message.success(t("patients.saved"));
+            draft.clear();
             onClose();
           },
           onError,
@@ -214,6 +223,7 @@ export function PatientModal({
           t("patients.registered", { name: fullName(created), mrn: created.mrn }),
         );
         onCreated?.(created);
+        draft.clear();
         onClose();
       },
       onError,
@@ -293,6 +303,7 @@ export function PatientModal({
       size="lg"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t(editing ? "common.save" : "patients.form.register"),
         disabled: editing && !formState.isDirty,

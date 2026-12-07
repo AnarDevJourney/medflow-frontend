@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { applyFieldErrors } from "@lib/api/formErrors";
 import { isApiError } from "@lib/api/errors";
@@ -73,9 +74,16 @@ export function ConditionModal({
   if (selected && selected !== condition) setCondition(selected);
   const editing = Boolean(condition);
 
-  const { control, handleSubmit, formState, setError, reset } = useForm<ConditionValues>({
+  const form = useForm<ConditionValues>({
     mode: "onSubmit",
     values: condition ? toValues(condition) : EMPTY,
+  });
+  const { control, handleSubmit, formState, setError, reset } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: `condition:${patientId}:${condition?.id ?? "new"}`,
+    enabled: open,
+    version: condition?.updatedAt,
   });
 
   const onError = (error: unknown) => {
@@ -99,6 +107,7 @@ export function ConditionModal({
         {
           onSuccess: () => {
             void message.success(t("clinical.conditionSaved"));
+            draft.clear();
             onClose();
           },
           onError,
@@ -109,6 +118,7 @@ export function ConditionModal({
     addCondition.mutate(input, {
       onSuccess: (created) => {
         void message.success(t("clinical.conditionAdded", { name: created.name }));
+        draft.clear();
         onClose();
       },
       onError,
@@ -129,6 +139,7 @@ export function ConditionModal({
       size="md"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t(editing ? "common.save" : "clinical.add"),
         disabled: editing && !formState.isDirty,

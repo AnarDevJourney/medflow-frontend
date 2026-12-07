@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { isApiError } from "@lib/api/errors";
 import { applyFieldErrors } from "@lib/api/formErrors";
@@ -60,10 +61,19 @@ export function ServiceModal({
   if (selected && selected !== service) setService(selected);
   const editing = service !== null;
 
-  const { control, handleSubmit, formState, reset, setError } = useForm<Values>({
+  const form = useForm<Values>({
     mode: "onSubmit",
     defaultValues: EMPTY,
     values: service ? toValues(service) : { ...EMPTY, ...preset },
+  });
+  const { control, handleSubmit, formState, reset, setError } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: service
+      ? `service:${service.code}`
+      : `service:new:${JSON.stringify(preset ?? {})}`,
+    enabled: open,
+    version: service?.updatedAt,
   });
   const code = useWatch({ control, name: "code" });
   const { errors } = formState;
@@ -89,6 +99,7 @@ export function ServiceModal({
         {
           onSuccess: () => {
             void message.success(t("prices.saved"));
+            draft.clear();
             onClose();
           },
           onError,
@@ -100,6 +111,7 @@ export function ServiceModal({
         {
           onSuccess: (created) => {
             void message.success(t("prices.created", { code: created.code }));
+            draft.clear();
             onClose();
           },
           onError,
@@ -122,6 +134,7 @@ export function ServiceModal({
       icon={editing ? <EditOutlined /> : <TagsOutlined />}
       onSubmit={(event) => void submit(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t(editing ? "common.save" : "prices.addButton"),
         icon: editing ? undefined : <PlusOutlined />,

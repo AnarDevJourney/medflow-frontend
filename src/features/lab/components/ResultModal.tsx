@@ -3,6 +3,7 @@ import { Alert, App, Checkbox, Input, InputNumber } from "antd";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useDraft } from "@lib/drafts";
 import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { deleteFile } from "@features/files";
@@ -38,6 +39,30 @@ export function ResultModal({
   // dialog closes without saving)
   const [reportId, setReportId] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  // Typed values survive a closed tab or modal (the report file does not:
+  // an unsaved upload is deleted on close)
+  const draft = useDraft({
+    key: order ? `lab-result:${order.id}` : null,
+    enabled: order !== null,
+    // entered by someone else meanwhile: the draft is dropped
+    version: order?.status,
+    value: { values, summary, abnormal },
+    isEmpty: (v) =>
+      !Object.values(v.values).some((x) => x != null) &&
+      v.summary.trim().length === 0 &&
+      v.abnormal === null,
+    onRestore: (v) => {
+      setValues(v.values);
+      setSummary(v.summary);
+      setAbnormal(v.abnormal);
+    },
+    onDiscard: () => {
+      setValues({});
+      setSummary("");
+      setAbnormal(null);
+      setSubmitted(false);
+    },
+  });
 
   const params = tests.data?.find((x) => x.code === order?.testCode)?.parameters ?? [];
   const textOnly = tests.data !== undefined && params.length === 0;
@@ -80,6 +105,7 @@ export function ResultModal({
       {
         onSuccess: (order) => {
           setSaved(true);
+          draft.clear();
           void message.success(
             t(order.isAbnormal ? "lab.result.savedAbnormal" : "lab.result.saved"),
           );
@@ -109,6 +135,7 @@ export function ResultModal({
       icon={<ExperimentOutlined />}
       size="lg"
       dirty={dirty}
+      draft={draft}
       onSubmit={(event) => {
         event.preventDefault();
         submit();

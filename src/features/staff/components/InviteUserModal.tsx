@@ -3,6 +3,7 @@ import { App, Form, Input } from "antd";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
 import { applyFieldErrors } from "@lib/api/formErrors";
@@ -45,9 +46,15 @@ export function InviteUserModal({
   const { message } = App.useApp();
   const errorMessage = useErrorMessage();
   const { invite } = useUserActions();
-  const { control, handleSubmit, formState, reset, setError } = useForm<InviteValues>({
+  const form = useForm<InviteValues>({
     mode: "onSubmit",
     defaultValues: EMPTY,
+  });
+  const { control, handleSubmit, formState, reset, setError } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: "staff:invite",
+    enabled: open,
   });
 
   const close = () => {
@@ -68,6 +75,7 @@ export function InviteUserModal({
       {
         onSuccess: (user) => {
           void message.success(t("staff.invited", { email: user.email }));
+          draft.clear();
           close();
         },
         onError: (error) => {
@@ -98,6 +106,7 @@ export function InviteUserModal({
       icon={<UserAddOutlined />}
       onSubmit={(event) => void submit(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t("staff.sendInvite"),
         icon: <MailOutlined />,

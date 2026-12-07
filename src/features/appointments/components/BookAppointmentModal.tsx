@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import { Controller, useForm, useWatch, type FieldError } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
 import { usePatient } from "@features/patients/hooks/usePatients";
@@ -87,17 +88,23 @@ export function BookAppointmentModal({
   const errorMessage = useErrorMessage();
   const can = useCan();
   const { create } = useAppointmentActions();
+  const form = useForm<BookValues>({
+    mode: "onSubmit",
+    defaultValues: emptyValues(initialPatient),
+  });
   const { control, handleSubmit, formState, setError, clearErrors, setValue, reset } =
-    useForm<BookValues>({
-      mode: "onSubmit",
-      defaultValues: emptyValues(initialPatient),
-    });
+    form;
   // Opened from a calendar slot: that doctor (and department) is fixed
   const locked = Boolean(slot);
   // Every opening starts from the given patient / slot
   useEffect(() => {
     if (open) reset(emptyValues(initialPatient, slot));
   }, [open, reset, initialPatient, slot]);
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: `appointment:book:${initialPatient?.id ?? "-"}:${slot ? `${slot.doctorId}@${slot.startsAt}` : "-"}`,
+    enabled: open,
+  });
   const [patient, departmentId, doctorId, date, startsAt] = useWatch({
     control,
     name: ["patient", "departmentId", "doctorId", "date", "startsAt"],
@@ -218,6 +225,7 @@ export function BookAppointmentModal({
             }),
           );
           onBooked?.(booked);
+          draft.clear();
           onClose();
         },
         onError,
@@ -236,6 +244,7 @@ export function BookAppointmentModal({
       size="lg"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t("appointments.book.submit"),
         loading: create.isPending,

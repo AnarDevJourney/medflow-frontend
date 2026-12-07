@@ -3,6 +3,7 @@ import { Alert, App, AutoComplete, Button, Input, InputNumber, Select } from "an
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useDraft } from "@lib/drafts";
 import type { Allergy } from "@features/patients/services/patientsService";
 import { isApiError } from "@lib/api/errors";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
@@ -68,6 +69,19 @@ export function PrescriptionModal({
   const [warning, setWarning] = useState<AllergyMatch[] | null>(null);
   const [nextKey, setNextKey] = useState(1);
   const drugAllergies = (allergies ?? []).filter((a) => a.category === "DRUG");
+  // Unfinished prescription survives a closed tab or modal
+  const draft = useDraft({
+    key: `prescription:${encounterId}`,
+    enabled: open,
+    value: { lines, notes, nextKey },
+    isEmpty: (v) => v.lines.length === 0 && v.notes.trim().length === 0,
+    onRestore: (v) => {
+      setLines(v.lines);
+      setNotes(v.notes);
+      setNextKey(v.nextKey);
+    },
+    onDiscard: () => reset(),
+  });
 
   const reset = () => {
     setLines([]);
@@ -150,6 +164,7 @@ export function PrescriptionModal({
       {
         onSuccess: () => {
           void message.success(t("encounters.prescriptions.saved"));
+          draft.clear();
           close();
         },
         onError: (e) => {
@@ -199,6 +214,7 @@ export function PrescriptionModal({
         icon={<ContainerOutlined />}
         size={860}
         dirty={lines.length > 0 || notes.trim().length > 0}
+        draft={draft}
         onSubmit={(event) => {
           event.preventDefault();
           submit();

@@ -1,6 +1,9 @@
+import { HistoryOutlined } from "@ant-design/icons";
 import { App, Button, Modal } from "antd";
 import { useId, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import type { FormDraft } from "@lib/drafts";
+import { fromNow } from "@lib/dayjs";
 import styles from "./AppModal.module.css";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";
@@ -71,6 +74,9 @@ export interface AppModalProps {
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
   // Unsaved changes: closing asks "Discard changes?" first
   dirty?: boolean;
+  // A draft kept in this browser (useFormDraft / useDraft): a restored one
+  // is announced at the top, and closing with changes offers to keep it
+  draft?: FormDraft;
 
   // ─── Closing ─────────────────────────────────────────────
   // false = no ✕ and no Esc; only the footer buttons close it
@@ -101,19 +107,53 @@ export function AppModal({
   footer,
   onSubmit,
   dirty = false,
+  draft,
   closable = true,
   maskClosable,
   afterClose,
   className,
 }: AppModalProps) {
   const { t } = useTranslation();
-  const { modal } = App.useApp();
+  const { modal, message } = App.useApp();
   const formId = useId();
   const busy = Boolean(primaryAction?.loading);
 
   const requestClose = () => {
     if (busy) return; // the request is still running
     if (!dirty) return onClose();
+    if (draft) {
+      const dialog = modal.confirm({
+        title: t("drafts.closeTitle"),
+        content: t("drafts.closeText"),
+        icon: <HistoryOutlined />,
+        okText: t("drafts.keepAndClose"),
+        cancelText: t("modal.keepEditing"),
+        onOk: () => {
+          draft.keep();
+          void message.info(t("drafts.kept"));
+          onClose();
+        },
+        footer: (_, { OkBtn, CancelBtn }) => (
+          <div className={styles.confirmFooter}>
+            <Button
+              danger
+              type="text"
+              onClick={() => {
+                dialog.destroy();
+                draft.clear();
+                onClose();
+              }}
+            >
+              {t("modal.discard")}
+            </Button>
+            <span className={styles.footerStart} />
+            <CancelBtn />
+            <OkBtn />
+          </div>
+        ),
+      });
+      return;
+    }
     modal.confirm({
       title: t("modal.discardTitle"),
       content: t("modal.discardText"),
@@ -162,6 +202,19 @@ export function AppModal({
     </div>
   );
 
+  const notice = draft?.restoredAt != null && (
+    <div className={styles.draftNotice} role="status">
+      <HistoryOutlined className={styles.draftIcon} aria-hidden="true" />
+      <span className={styles.draftText}>
+        {t("drafts.restored")}
+        <span className={styles.draftTime}> · {fromNow(new Date(draft.restoredAt))}</span>
+      </span>
+      <Button type="link" size="small" onClick={draft.discard}>
+        {t("drafts.discard")}
+      </Button>
+    </div>
+  );
+
   return (
     <Modal
       open={open}
@@ -187,10 +240,14 @@ export function AppModal({
             if (!busy) onSubmit(event);
           }}
         >
+          {notice}
           {children}
         </form>
       ) : (
-        children
+        <>
+          {notice}
+          {children}
+        </>
       )}
     </Modal>
   );

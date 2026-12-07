@@ -3,6 +3,7 @@ import { App, Form, Input, Radio } from "antd";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { useLastDefined } from "@hooks/useLastDefined";
 import { applyFieldErrors } from "@lib/api/formErrors";
@@ -42,9 +43,16 @@ export function EditAppointmentModal({
   const errorMessage = useErrorMessage();
   const { update } = useAppointmentActions();
   const appointment = useLastDefined(selected);
-  const { control, handleSubmit, formState, setError } = useForm<EditValues>({
+  const form = useForm<EditValues>({
     mode: "onSubmit",
     values: toValues(appointment),
+  });
+  const { control, handleSubmit, formState, setError } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: appointment ? `appointment:${appointment.id}` : null,
+    enabled: Boolean(selected),
+    version: appointment?.updatedAt,
   });
 
   // Only the changed fields are sent
@@ -60,6 +68,7 @@ export function EditAppointmentModal({
       {
         onSuccess: () => {
           void message.success(t("appointments.edit.saved"));
+          draft.clear();
           onClose();
         },
         onError: (error) => {
@@ -82,6 +91,7 @@ export function EditAppointmentModal({
       size="md"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t("common.save"),
         disabled: !formState.isDirty,

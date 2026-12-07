@@ -24,6 +24,14 @@
     "discard": "Sil və bağla",
     "keepEditing": "Davam et"
   },
+  "drafts": {
+    "restored": "Yarımçıq qalmış qaralama bərpa olundu",
+    "discard": "Qaralamanı sil",
+    "closeTitle": "Qaralama kimi saxlanılsın?",
+    "closeText": "Daxil etdikləriniz bu brauzerdə qalacaq. Formu yenidən açanda qaldığınız yerdən davam edə bilərsiniz.",
+    "keepAndClose": "Qaralamanı saxla",
+    "kept": "Qaralama saxlanıldı"
+  },
   "common": {
     "close": "Bağla",
     "clearFilters": "Filtrləri təmizlə",

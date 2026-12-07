@@ -24,6 +24,14 @@
     "discard": "Discard",
     "keepEditing": "Keep editing"
   },
+  "drafts": {
+    "restored": "Unfinished draft restored",
+    "discard": "Discard draft",
+    "closeTitle": "Keep as a draft?",
+    "closeText": "What you entered stays in this browser. Open the form again to continue where you left off.",
+    "keepAndClose": "Keep draft",
+    "kept": "Draft kept"
+  },
   "common": {
     "close": "Close",
     "clearFilters": "Clear filters",

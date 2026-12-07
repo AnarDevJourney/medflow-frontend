@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AppModal } from "@components/modal";
+import { useFormDraft } from "@lib/drafts";
 import { FormField } from "@components/ui/FormField";
 import { applyFieldErrors } from "@lib/api/formErrors";
 import { isApiError } from "@lib/api/errors";
@@ -64,9 +65,15 @@ export function AllergyModal({
   const [allergy, setAllergy] = useState(selected);
   if (selected && selected !== allergy) setAllergy(selected);
   const editing = Boolean(allergy);
-  const { control, handleSubmit, formState, setError, reset } = useForm<AllergyValues>({
+  const form = useForm<AllergyValues>({
     mode: "onSubmit",
     values: allergy ? toValues(allergy) : EMPTY,
+  });
+  const { control, handleSubmit, formState, setError, reset } = form;
+  // Unfinished input survives a closed tab or modal
+  const draft = useFormDraft(form, {
+    key: `allergy:${patientId}:${allergy?.id ?? "new"}`,
+    enabled: open,
   });
 
   const onError = (error: unknown) => {
@@ -92,6 +99,7 @@ export function AllergyModal({
         {
           onSuccess: () => {
             void message.success(t("clinical.allergySaved"));
+            draft.clear();
             onClose();
           },
           onError,
@@ -102,6 +110,7 @@ export function AllergyModal({
     addAllergy.mutate(input, {
       onSuccess: (created) => {
         void message.success(t("clinical.allergyAdded", { name: created.allergen }));
+        draft.clear();
         onClose();
       },
       onError,
@@ -123,6 +132,7 @@ export function AllergyModal({
       size="md"
       onSubmit={(event) => void save(event)}
       dirty={formState.isDirty}
+      draft={draft}
       primaryAction={{
         label: t(editing ? "common.save" : "clinical.add"),
         disabled: editing && !formState.isDirty,
