@@ -139,11 +139,17 @@ export async function cancelInvoice(id: string, reason: string): Promise<Invoice
   return data;
 }
 
+export interface PaymentPart {
+  amount: number;
+  method: PaymentMethod;
+  reference?: string | null;
+}
+
+// One method, or a split payment (part card, part cash: each method once)
+export type PaymentBody = PaymentPart | { parts: PaymentPart[] };
+
 // Desk or accountant; at most the balance (422 AMOUNT_EXCEEDS_BALANCE)
-export async function payInvoice(
-  id: string,
-  body: { amount: number; method: PaymentMethod; reference?: string | null },
-): Promise<Invoice> {
+export async function payInvoice(id: string, body: PaymentBody): Promise<Invoice> {
   const { data } = await api.post<Invoice>(`/invoices/${id}/payments`, body);
   return data;
 }

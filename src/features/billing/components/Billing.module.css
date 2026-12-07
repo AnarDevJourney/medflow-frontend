@@ -448,6 +448,70 @@
   font-weight: 600;
 }
 
+/* split payment: part card, part cash */
+.splitToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.splitToggleText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+}
+
+.splitParts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.splitPart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.splitRow {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.9fr) 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.splitMethod {
+  width: 100%;
+}
+
+.splitAdd {
+  align-self: flex-start;
+}
+
+.splitSummary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.splitSummary strong {
+  font-size: var(--font-size-lg);
+}
+
+.splitError {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
 .methodOption {
   display: inline-flex;
   align-items: center;
@@ -545,4 +609,8 @@
 
 .statAlert {
   color: var(--color-error);
+}
+
+.hiddenKeepSpace {
+  visibility: hidden;
 }

@@ -2702,7 +2702,16 @@
       "alreadyPaid": "{{total}} məbləğdən {{paid}} artıq ödənilib",
       "taken": "{{amount}} qəbul edildi — {{balance}} qalır",
       "paidInFull": "{{number}} tam ödənildi — qəbz pasiyentin e-poçtuna göndərilir",
-      "tooMuch": "Cəmi {{balance}} qalıb"
+      "tooMuch": "Cəmi {{balance}} qalıb",
+      "split": "Bölünmüş ödəniş",
+      "splitHint": "Bir hissə kartla, bir hissə nağd",
+      "addMethod": "Üsul əlavə et",
+      "removeMethod": "Bu hissəni sil",
+      "refPlaceholderCard": "Kart çekinin nömrəsi (istəyə bağlı)",
+      "refPlaceholderTransfer": "Köçürmənin nömrəsi (istəyə bağlı)",
+      "total": "Cəmi",
+      "zeroPart": "Hər hissənin məbləği 0-dan böyük olmalıdır",
+      "overBalance": "Cəm qalıqdan {{over}} çoxdur"
     },
     "printInvoice": "Fakturanı çap et",
     "printReceipt": "Qəbzi çap et",

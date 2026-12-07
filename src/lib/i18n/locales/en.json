@@ -2702,7 +2702,16 @@
       "alreadyPaid": "{{paid}} of {{total}} already paid",
       "taken": "{{amount}} taken — {{balance}} still owed",
       "paidInFull": "{{number}} is fully paid — the receipt goes to the patient’s email",
-      "tooMuch": "Only {{balance}} is still owed"
+      "tooMuch": "Only {{balance}} is still owed",
+      "split": "Split payment",
+      "splitHint": "Part by card, part in cash",
+      "addMethod": "Add method",
+      "removeMethod": "Remove this part",
+      "refPlaceholderCard": "Card slip number (optional)",
+      "refPlaceholderTransfer": "Transfer number (optional)",
+      "total": "Total",
+      "zeroPart": "Every part must be more than 0",
+      "overBalance": "The total is {{over}} above the balance"
     },
     "printInvoice": "Print invoice",
     "printReceipt": "Print receipt",

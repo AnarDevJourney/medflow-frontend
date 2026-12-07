@@ -13,7 +13,7 @@ import {
   setItemQuantity,
   type Invoice,
   type InvoiceQuery,
-  type PaymentMethod,
+  type PaymentBody,
 } from "../services/invoicesService";
 
 export const invoicesKey = ["billing", "invoices"] as const;
@@ -83,15 +83,8 @@ export function useInvoiceActions() {
     }),
     issue: useMutation({ mutationFn: issueInvoice, onSuccess: done }),
     pay: useMutation({
-      mutationFn: ({
-        id,
-        ...body
-      }: {
-        id: string;
-        amount: number;
-        method: PaymentMethod;
-        reference?: string | null;
-      }) => payInvoice(id, body),
+      mutationFn: ({ id, body }: { id: string; body: PaymentBody }) =>
+        payInvoice(id, body),
       onSuccess: (invoice: Invoice) => {
         done(invoice);
         void queryClient.invalidateQueries({ queryKey: ["billing", "revenue"] });

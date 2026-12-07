@@ -2786,7 +2786,16 @@
       "alreadyPaid": "Уже оплачено {{paid}} из {{total}}",
       "taken": "Принято {{amount}} — осталось {{balance}}",
       "paidInFull": "{{number}} оплачен полностью — чек отправлен пациенту на почту",
-      "tooMuch": "Осталось всего {{balance}}"
+      "tooMuch": "Осталось всего {{balance}}",
+      "split": "Раздельная оплата",
+      "splitHint": "Часть картой, часть наличными",
+      "addMethod": "Добавить способ",
+      "removeMethod": "Удалить эту часть",
+      "refPlaceholderCard": "Номер чека карты (необязательно)",
+      "refPlaceholderTransfer": "Номер перевода (необязательно)",
+      "total": "Итого",
+      "zeroPart": "Каждая часть должна быть больше 0",
+      "overBalance": "Сумма превышает остаток на {{over}}"
     },
     "printInvoice": "Печать счёта",
     "printReceipt": "Печать чека",
