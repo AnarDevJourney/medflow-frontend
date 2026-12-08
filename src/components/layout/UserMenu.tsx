@@ -3,6 +3,7 @@ import {
   DownOutlined,
   LogoutOutlined,
   MacCommandOutlined,
+  SwapOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import { Dropdown } from "antd";
@@ -11,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { RoleTag } from "@components/ui/RoleTag";
 import { UserAvatar } from "@components/ui/UserAvatar";
 import { useShortcuts, WithShortcut } from "@features/shortcuts";
+import { openProfileTransfer } from "@features/profile-transfer";
 import { useSignOut } from "@features/auth/hooks/useAuthActions";
 import type { CurrentUser } from "@features/auth/services/authService";
 import { PATHS } from "@router/paths";
@@ -56,6 +58,7 @@ export function UserMenu({
         items: [
           { key: "profile", icon: <UserOutlined />, label: t("profile.title") },
           { key: "appearance", icon: <BgColorsOutlined />, label: t("appearance.title") },
+          { key: "transfer", icon: <SwapOutlined />, label: t("profileTransfer.title") },
           {
             key: "shortcuts",
             icon: <MacCommandOutlined />,
@@ -72,6 +75,7 @@ export function UserMenu({
         onClick: ({ key }) => {
           if (key === "profile") void navigate(PATHS.profile);
           if (key === "appearance") onAppearance();
+          if (key === "transfer") openProfileTransfer();
           if (key === "shortcuts") openHelp();
           if (key === "logout") void signOut();
         },

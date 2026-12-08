@@ -1,8 +1,9 @@
-import { BgColorsOutlined } from "@ant-design/icons";
+import { BgColorsOutlined, SwapOutlined } from "@ant-design/icons";
 import { Button, Select } from "antd";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AppearanceDrawer } from "@features/appearance/components/AppearanceDrawer";
+import { openProfileTransfer } from "@features/profile-transfer";
 import { supportedLanguages, type SupportedLanguage } from "@lib/i18n";
 import { SettingsCard } from "./SettingsCard";
 import styles from "./ProfileForms.module.css";
@@ -43,6 +44,15 @@ export function PreferencesCard() {
         </div>
         <Button icon={<BgColorsOutlined />} onClick={() => setAppearanceOpen(true)}>
           {t("profile.customizeAppearance")}
+        </Button>
+      </div>
+      <div className={styles.preference}>
+        <div className={styles.preferenceText}>
+          <span className={styles.preferenceTitle}>{t("profileTransfer.title")}</span>
+          <span className={styles.preferenceHint}>{t("profileTransfer.cardHint")}</span>
+        </div>
+        <Button icon={<SwapOutlined />} onClick={openProfileTransfer}>
+          {t("profileTransfer.open")}
         </Button>
       </div>
       <AppearanceDrawer open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />

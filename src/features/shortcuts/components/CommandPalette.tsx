@@ -7,6 +7,7 @@ import {
   PlusOutlined,
   QuestionCircleOutlined,
   SearchOutlined,
+  SwapOutlined,
   UserAddOutlined,
   UserOutlined,
 } from "@ant-design/icons";
@@ -17,6 +18,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { NAV_ITEMS } from "@components/layout/navigation";
 import { useDebouncedValue } from "@hooks/useDebouncedValue";
+import { openProfileTransfer } from "@features/profile-transfer";
 import { useHelp } from "@features/help/HelpContext";
 import { HELP_TOPIC_BY_ID } from "@features/help/topics";
 import { fold } from "@features/help/utils/search";
@@ -152,6 +154,16 @@ function PaletteBody({
         run: () => {
           onClose();
           onAppearance();
+        },
+      },
+      {
+        id: "profile-transfer",
+        group: "actions",
+        label: t("profileTransfer.title"),
+        icon: <SwapOutlined />,
+        run: () => {
+          onClose();
+          openProfileTransfer();
         },
       },
       {

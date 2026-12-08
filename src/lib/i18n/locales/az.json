@@ -3836,6 +3836,55 @@
       }
     }
   },
+  "profileTransfer": {
+    "title": "Ayarları köçür",
+    "open": "Köçür",
+    "cardHint": "Ayarlarınızı fayla yükləyin və başqa hesabınızda eynisini tətbiq edin.",
+    "intro": "İki hesabınız varsa, ayarları bir dəfə qurun: burada fayla yükləyin, digər hesabda isə həmin faylı tətbiq edin.",
+    "exportTab": "Yüklə (export)",
+    "importTab": "Tətbiq et (import)",
+    "sections": {
+      "theme": "Görünüş",
+      "sidebar": "Menyu",
+      "dashboard": "İdarə paneli",
+      "tables": "Cədvəllər",
+      "client": "Dil və səhifə seçimləri"
+    },
+    "hints": {
+      "theme": "Rejim, palitra, əsas rəng, sıxlıq, animasiya",
+      "client": "Dil, görüşlərin görünüşü, bədən xəritəsi rejimi"
+    },
+    "sidebarSummary": "{{groups}}, {{favorites}} seçilmiş səhifə, yeri və görünüşü",
+    "dashboardSummary_one": "{{count}} vidcet, düzülüş və dövr",
+    "dashboardSummary_other": "{{count}} vidcet, düzülüş və dövr",
+    "defaultLayout": "Standart düzülüş və dövr",
+    "tablesSummary_one": "{{count}} cədvəlin sütunları, görünüşü və sıxlığı",
+    "tablesSummary_other": "{{count}} cədvəlin sütunları, görünüşü və sıxlığı",
+    "exportNote": "Faylda şəxsi məlumat, icazələr və ziyarət tarixçəniz olmur — yalnız görünüş ayarları.",
+    "download": "Faylı yüklə",
+    "loadError": "Ayarlar yüklənmədi",
+    "dropTitle": "Profil faylını buraya atın və ya seçin",
+    "dropHint": "MedFlow-dan yüklənmiş .json faylı, ən çox 256 KB",
+    "parseErrors": {
+      "tooLarge": "«{{name}}» çox böyükdür (ən çox 256 KB).",
+      "notJson": "«{{name}}» oxunmadı — JSON faylı deyil.",
+      "notProfile": "«{{name}}» MedFlow profil faylı deyil.",
+      "newerVersion": "Bu fayl MedFlow-un başqa versiyasından gəlir və burada açıla bilmir.",
+      "empty": "Faylda tətbiq ediləcək ayar yoxdur."
+    },
+    "exportedAt": "{{date}} tarixində yüklənib",
+    "otherFile": "Başqa fayl",
+    "replaceWarning": "Seçilmiş bölmələr bu hesabdakı uyğun ayarların yerinə yazılacaq.",
+    "roleNote": "Bu hesabın rolu fərqlidirsə, görə bilmədiyiniz səhifə və vidcetlər sadəcə gizli qalacaq.",
+    "apply": "Tətbiq et",
+    "imported": "Ayarlar tətbiq olundu",
+    "invalidFile": "Fayldakı ayarlar düzgün deyil, heç nə dəyişmədi",
+    "importError": "Ayarlar tətbiq olunmadı, yenidən cəhd edin",
+    "groups_one": "{{count}} qrup",
+    "groups_other": "{{count}} qrup",
+    "defaultGroups": "Standart qruplar",
+    "tablesSummary_zero": "Bütün cədvəllər standart görünüşdədir"
+  },
   "exports": {
     "title": "İxraclar",
     "subtitle": "Hazırladığınız fayllar. Hazır fayl 24 saat ərzində yüklənə bilər.",

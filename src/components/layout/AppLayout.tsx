@@ -14,6 +14,7 @@ import {
   ShortcutsProvider,
   ShortcutsTip,
 } from "@features/shortcuts";
+import { ProfileTransferModal, useProfileImportEpoch } from "@features/profile-transfer";
 import { NotificationBell } from "@features/notifications/components/NotificationBell";
 import { useNotificationSocket } from "@features/notifications/hooks/useNotificationSocket";
 import { Sidebar } from "@features/sidebar/components/Sidebar";
@@ -29,6 +30,8 @@ export function AppLayout() {
   const { t } = useTranslation();
   const { data: user } = useCurrentUser();
   const [appearanceOpen, setAppearanceOpen] = useState(false);
+  // an imported profile brings new table settings: the provider starts over
+  const importEpoch = useProfileImportEpoch();
   useNotificationSocket();
 
   return (
@@ -64,7 +67,7 @@ export function AppLayout() {
             </Layout.Header>
             <Layout.Content className={styles.content}>
               <ServiceBanner />
-              <MedflowTableSync>
+              <MedflowTableSync key={importEpoch}>
                 <Outlet />
               </MedflowTableSync>
             </Layout.Content>
@@ -74,6 +77,7 @@ export function AppLayout() {
             open={appearanceOpen}
             onClose={() => setAppearanceOpen(false)}
           />
+          <ProfileTransferModal />
           <ShortcutsTip />
           <TourOffer />
           <HelpTour />

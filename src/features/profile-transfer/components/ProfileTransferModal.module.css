@@ -1,0 +1,102 @@
+.intro {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section {
+  align-items: center;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--motion-fast, 0.15s);
+}
+
+.section:hover {
+  background: var(--color-hover);
+}
+
+.section :global(.ant-checkbox + span) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sectionIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.sectionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-weight: 500;
+}
+
+.sectionHint,
+.note,
+.fileDate,
+.dropHint {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.note {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.fileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.fileName {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dropIcon {
+  margin: 0 0 var(--space-2);
+  font-size: 40px;
+  color: var(--color-primary);
+}
+
+.dropTitle {
+  margin: 0;
+  font-weight: 500;
+}
+
+.dropHint {
+  margin: var(--space-1) 0 0;
+}

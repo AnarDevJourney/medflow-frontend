@@ -3836,6 +3836,55 @@
       }
     }
   },
+  "profileTransfer": {
+    "title": "Move my settings",
+    "open": "Move",
+    "cardHint": "Download your settings as a file and apply the same on your other account.",
+    "intro": "Have two accounts? Set things up once: download a file here, then apply it on the other account.",
+    "exportTab": "Download (export)",
+    "importTab": "Apply (import)",
+    "sections": {
+      "theme": "Appearance",
+      "sidebar": "Menu",
+      "dashboard": "Dashboard",
+      "tables": "Tables",
+      "client": "Language and page choices"
+    },
+    "hints": {
+      "theme": "Mode, palette, primary color, density, motion",
+      "client": "Language, appointments view, body map mode"
+    },
+    "sidebarSummary": "{{groups}}, {{favorites}} favorites, position and layout",
+    "dashboardSummary_one": "{{count}} widget, layout and period",
+    "dashboardSummary_other": "{{count}} widgets, layout and period",
+    "defaultLayout": "Default layout and period",
+    "tablesSummary_one": "Columns, view and density of {{count}} table",
+    "tablesSummary_other": "Columns, view and density of {{count}} tables",
+    "exportNote": "The file holds no personal data, permissions or visit history — only how things look.",
+    "download": "Download file",
+    "loadError": "Settings could not be loaded",
+    "dropTitle": "Drop a profile file here or click to choose",
+    "dropHint": "A .json file downloaded from MedFlow, up to 256 KB",
+    "parseErrors": {
+      "tooLarge": "“{{name}}” is too large (256 KB at most).",
+      "notJson": "“{{name}}” could not be read — it is not a JSON file.",
+      "notProfile": "“{{name}}” is not a MedFlow profile file.",
+      "newerVersion": "This file comes from another MedFlow version and cannot be opened here.",
+      "empty": "The file has no settings to apply."
+    },
+    "exportedAt": "Downloaded {{date}}",
+    "otherFile": "Another file",
+    "replaceWarning": "The chosen sections replace the matching settings of this account.",
+    "roleNote": "If this account has a different role, pages and widgets it cannot see simply stay hidden.",
+    "apply": "Apply",
+    "imported": "Settings applied",
+    "invalidFile": "The file's settings are not valid, nothing was changed",
+    "importError": "Settings could not be applied, please try again",
+    "groups_one": "{{count}} group",
+    "groups_other": "{{count}} groups",
+    "defaultGroups": "Default groups",
+    "tablesSummary_zero": "Every table uses its default look"
+  },
   "exports": {
     "title": "Exports",
     "subtitle": "Files you have prepared. A ready file can be downloaded for 24 hours.",
