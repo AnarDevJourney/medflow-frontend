@@ -25,6 +25,7 @@ export const PATHS = {
   icd10: "/settings/diagnoses",
   history: "/history",
   notifications: "/notifications",
+  exports: "/exports",
   devTable: "/dev/table", // dev builds only
   devFiles: "/dev/files", // dev builds only
 } as const;

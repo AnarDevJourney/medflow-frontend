@@ -18,6 +18,7 @@ import { EncounterPage } from "@features/encounters/pages/EncounterPage";
 import { FilesDemoPage } from "@features/dev/pages/FilesDemoPage";
 import { TableDemoPage } from "@features/dev/pages/TableDemoPage";
 import { NotFoundPage } from "@features/errors/pages/NotFoundPage";
+import { ExportsPage } from "@features/exports/pages/ExportsPage";
 import { HistoryPage } from "@features/history/pages/HistoryPage";
 import { NotificationsPage } from "@features/notifications/pages/NotificationsPage";
 import { PatientDetailPage } from "@features/patients/pages/PatientDetailPage";
@@ -47,6 +48,7 @@ const BUILT = new Set([
   "lab-queue",
   "prices",
   "invoices",
+  "exports",
 ]);
 
 // Signed-in pages need the same permission as their nav entry (and the backend)
@@ -114,6 +116,7 @@ export const router = createBrowserRouter([
       },
       { path: PATHS.departments, element: gated("departments", <DepartmentsPage />) },
       { path: PATHS.history, element: gated("history", <HistoryPage />) },
+      { path: PATHS.exports, element: gated("exports", <ExportsPage />) },
       { path: PATHS.permissions, element: gated("permissions", <PermissionsPage />) },
       { path: PATHS.icd10, element: gated("icd10", <Icd10CatalogPage />) },
       { path: PATHS.prices, element: gated("prices", <PricesPage />) },

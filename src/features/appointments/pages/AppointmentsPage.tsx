@@ -29,6 +29,7 @@ import { UserAvatar } from "@components/ui/UserAvatar";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
 import { useCan } from "@features/permissions/hooks/usePermissions";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { useDoctors, useMyStaffProfile } from "@features/staff/hooks/useStaff";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import dayjs, { CLINIC_TZ, formatDate } from "@lib/dayjs";
@@ -257,9 +258,7 @@ export function AppointmentsPage() {
   }, [linkDone, setParams]);
   const doctors = useDoctors(departmentId);
 
-  const appointments = useAppointments({
-    page,
-    limit: pageSize,
+  const filters = {
     search: search || undefined,
     from,
     to,
@@ -267,8 +266,17 @@ export function AppointmentsPage() {
     doctorId,
     status,
     allDoctors: isDoctor && everyone ? true : undefined,
+  };
+  const listQuery = {
+    page,
+    limit: pageSize,
+    ...filters,
     sort: sort ? `${SORT_FIELDS[sort.key]}:${sort.order}` : undefined,
-  });
+  };
+  const appointments = useAppointments(listQuery);
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("appointments.read");
+  const selection = useRowSelection<Appointment>(canExport, JSON.stringify(filters));
   // The fresh row when it is on this page (the list refetches after every
   // change), else the one that was opened (e.g. just booked, filtered out)
   const opened = openRow
@@ -509,6 +517,19 @@ export function AppointmentsPage() {
           rowLabel={(a) => `${a.patientName} ${timeRange(a.startsAt, a.endsAt)}`}
           rowActions={rowActions}
           rowAccent={(a) => STATUS_COLOR[a.status]}
+          rowSelection={selection.rowSelection}
+          actions={
+            <ExportButton
+              resource="appointments"
+              permission="appointments.read"
+              tableKey="appointments"
+              tableColumns={columns}
+              query={listQuery}
+              total={appointments.data?.meta.total}
+              pageRows={appointments.data?.items.length ?? null}
+              selectedIds={selection.selectedIds}
+            />
+          }
           empty={
             filtersActive
               ? {

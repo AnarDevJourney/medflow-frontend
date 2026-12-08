@@ -161,6 +161,8 @@ export const EVENT_TYPES = [
   "invoice.paid",
   "file.uploaded",
   "file.deleted",
+  "export.completed",
+  "export.failed",
 ];
 export const ENTITY_TYPES = [
   "USER",
@@ -174,6 +176,7 @@ export const ENTITY_TYPES = [
   "SERVICE",
   "INVOICE",
   "FILE",
+  "EXPORT",
 ];
 export const EMAIL_TEMPLATES = [
   "staff-invite",

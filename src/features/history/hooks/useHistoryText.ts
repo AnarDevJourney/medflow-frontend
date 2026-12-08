@@ -61,6 +61,11 @@ export function useHistoryText() {
             : "",
         // permission changes: "+View patients, −Book appointments"
         changes: [...list(p.added, "+"), ...list(p.removed, "−")].join(", "),
+        // exports: the table's name in the reader's language
+        resource:
+          typeof p.resource === "string"
+            ? t(`exports.resources.${p.resource}`, { defaultValue: p.resource })
+            : "",
         // a key this build doesn't know yet → the stored sentence
         defaultValue: entry.summary,
       });

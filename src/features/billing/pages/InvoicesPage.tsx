@@ -10,6 +10,7 @@ import {
 import { ClearFiltersButton } from "@components/ui/ClearFiltersButton";
 import { DateRangeFilter } from "@components/ui/DateRangeFilter";
 import { PageHeader } from "@components/ui/PageHeader";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { SearchInput } from "@components/ui/SearchInput";
 import { formatDate, formatDay } from "@lib/dayjs";
 import { rangeToIso, type DayRange } from "@utils/dayRange";
@@ -44,14 +45,21 @@ export function InvoicesPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const counts = useInvoiceCounts();
-  const invoices = useInvoices({
-    page,
-    limit: pageSize,
+  const filters = {
     status: tab === "all" ? undefined : tab,
     search: search || undefined,
     ...rangeToIso(range),
+  };
+  const listQuery = {
+    page,
+    limit: pageSize,
+    ...filters,
     sort: sort ? `${SORT_FIELDS[sort.key]}:${sort.order}` : undefined,
-  });
+  };
+  const invoices = useInvoices(listQuery);
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("invoices.read");
+  const selection = useRowSelection<Invoice>(canExport, JSON.stringify(filters));
   const filtersActive = Boolean(search || range);
 
   const setParam = (key: string, value: string | null) =>
@@ -218,6 +226,19 @@ export function InvoicesPage() {
                 : inv.status === "CANCELLED"
                   ? "var(--color-border)"
                   : "var(--color-status-scheduled)"
+        }
+        rowSelection={selection.rowSelection}
+        actions={
+          <ExportButton
+            resource="invoices"
+            permission="invoices.read"
+            tableKey="invoices"
+            tableColumns={columns}
+            query={listQuery}
+            total={invoices.data?.meta.total}
+            pageRows={invoices.data?.items.length ?? null}
+            selectedIds={selection.selectedIds}
+          />
         }
         empty={
           filtersActive

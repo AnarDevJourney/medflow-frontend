@@ -5,6 +5,7 @@ import {
   CalendarOutlined,
   ClusterOutlined,
   DashboardOutlined,
+  ExportOutlined,
   ExperimentOutlined,
   FieldTimeOutlined,
   FileTextOutlined,
@@ -56,6 +57,14 @@ export const NAV_ITEMS: NavItem[] = [
     path: PATHS.notifications,
     labelKey: "nav.notifications",
     icon: <BellOutlined />,
+    group: "main",
+  },
+  {
+    key: "exports",
+    path: PATHS.exports,
+    labelKey: "nav.exports",
+    icon: <ExportOutlined />,
+    permission: "data.export",
     group: "main",
   },
   {

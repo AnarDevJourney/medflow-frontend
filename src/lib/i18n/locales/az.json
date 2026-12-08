@@ -16,7 +16,8 @@
     "departments": "Şöbələr",
     "history": "Əməliyyat tarixçəsi",
     "permissions": "İcazələr",
-    "icd10": "Diaqnoz kataloqu"
+    "icd10": "Diaqnoz kataloqu",
+    "exports": "İxraclar"
   },
   "modal": {
     "discardTitle": "Dəyişikliklər silinsin?",
@@ -955,6 +956,16 @@
       "title": "Yeni faktura qaralaması",
       "message": "{{name}} ({{mrn}}) üçün {{number}}: {{total}} AZN",
       "label": "Faktura qaralaması"
+    },
+    "EXPORT_READY": {
+      "title": "İxrac hazırdır",
+      "message": "{{fileName}}: {{rows}} sətir",
+      "label": "İxrac hazırdır"
+    },
+    "EXPORT_FAILED": {
+      "title": "İxrac alınmadı",
+      "message": "{{fileName}} hazırlana bilmədi",
+      "label": "İxrac xətası"
     }
   },
   "profile": {
@@ -1163,7 +1174,8 @@
       "ICD10_CODE": "Diaqnoz kodu",
       "SERVICE": "Qiymət siyahısı xidməti",
       "INVOICE": "Faktura",
-      "FILE": "Fayl"
+      "FILE": "Fayl",
+      "EXPORT": "İxrac"
     },
     "emailStatus": {
       "QUEUED": "Növbədə",
@@ -1242,7 +1254,11 @@
       "payment.received": "Ödəniş qəbul edildi",
       "invoice.paid": "Faktura ödənildi",
       "file.uploaded": "Fayl yükləndi",
-      "file.deleted": "Fayl silindi"
+      "file.deleted": "Fayl silindi",
+      "export": {
+        "completed": "Məlumat ixrac edildi",
+        "failed": "İxrac alınmadı"
+      }
     },
     "fields": {
       "firstName": "ad",
@@ -1354,7 +1370,8 @@
       "medical-record-service": "Tibbi qeydlər",
       "billing-service": "Maliyyə",
       "file-service": "Fayllar",
-      "configurations-service": "Tənzimləmələr"
+      "configurations-service": "Tənzimləmələr",
+      "export-service": "İxrac servisi"
     },
     "emailDetailsTitle": "Emailin təfərrüatları",
     "emailSection": "Email",
@@ -1489,6 +1506,10 @@
     "bodyFinding": {
       "recorded": "{{actor}} {{name}} ({{mrn}}) vizitində bədən xəritəsinə qeyd əlavə etdi",
       "removed": "{{actor}} {{name}} ({{mrn}}) vizitində bədən xəritəsindən qeydi sildi"
+    },
+    "export": {
+      "completed": "{{actor}} {{resource}} cədvəlindən {{rows}} sətir ixrac etdi ({{format}})",
+      "failed": "{{resource}} cədvəlinin ixracı alınmadı ({{format}})"
     }
   },
   "permissionCatalog": {
@@ -1759,6 +1780,12 @@
         "label": "Diaqnoz kataloqunu idarə etmək",
         "description": "ICD-10 kodlarını həkimlər üçün açıb-bağlamaq, onlara yerli adlar və sinonimlər vermək."
       }
+    },
+    "data": {
+      "export": {
+        "label": "Məlumatları fayla ixrac etmək",
+        "description": "Baxa bildiyi cədvəlləri XLSX və ya CSV faylı kimi yükləmək. Hər cədvəl üçün onun özünə baxmaq icazəsi də lazımdır."
+      }
     }
   },
   "permissionGroups": {
@@ -1772,7 +1799,8 @@
     "lab": "Laboratoriya",
     "billing": "Maliyyə",
     "files": "Fayllar",
-    "history": "Tarixçə və jurnal"
+    "history": "Tarixçə və jurnal",
+    "exports": "İxrac"
   },
   "permissionsPage": {
     "title": "İcazələr",
@@ -3805,6 +3833,195 @@
       "permissions": {
         "title": "İcazələrin saxlanması",
         "text": "Dəyişikliklər əvvəlcə işarələnir. Yadda saxlananda həmin rolun bütün istifadəçilərinə dərhal tətbiq olunur."
+      }
+    }
+  },
+  "exports": {
+    "title": "İxraclar",
+    "subtitle": "Hazırladığınız fayllar. Hazır fayl 24 saat ərzində yüklənə bilər.",
+    "emptyTitle": "Hələ ixrac yoxdur",
+    "emptyText": "Cədvəllərdəki “İxrac” düyməsi ilə məlumatları XLSX və ya CSV faylı kimi yükləyə bilərsiniz.",
+    "button": "İxrac",
+    "buttonHint": "Cədvəldəkini XLSX və ya CSV faylı kimi yüklə",
+    "dialogTitle": "İxrac: {{name}}",
+    "dialogText": "Cədvəldəki aktiv filterlər, axtarış və sıralama nəzərə alınır.",
+    "rowsTitle": "Sətirlər",
+    "scope": {
+      "selected": "Seçilmiş sətirlər",
+      "page": "Cari səhifə",
+      "all": "Bütün nəticələr"
+    },
+    "scopeShort": {
+      "selected": "seçilmiş sətirlər",
+      "page": "cari səhifə",
+      "all": "bütün nəticələr"
+    },
+    "formatTitle": "Format",
+    "formats": {
+      "xlsx": "Excel: real tarix və rəqəm tipləri",
+      "csv": "Sadə mətn, UTF-8"
+    },
+    "columnsTitle": "Sütunlar",
+    "columnsCount": "{{count}} / {{total}} seçilib",
+    "selectAll": "Hamısı",
+    "asInTable": "Cədvəldəki kimi",
+    "columnsHint": "Faylda olacaq sütunları seçin; sırasını dəyişmək üçün sürüşdürün.",
+    "dragColumn": "{{name}} sütununu sürüşdür",
+    "noColumns": "Ən azı bir sütun seçin.",
+    "backgroundHint": "{{limit}} sətirdən çoxdur: fayl arxa planda hazırlanacaq. Səhifədə gözləməyə ehtiyac yoxdur, hazır olanda bildiriş alacaqsınız.",
+    "submit": "İxrac et",
+    "downloaded": "Fayl yükləndi: {{name}}",
+    "startedTitle": "İxrac hazırlanır",
+    "startedText": "Hazır olanda bildiriş alacaqsınız. Bu vaxt işinizə davam edə bilərsiniz.",
+    "openList": "İxraclara bax",
+    "readyBanner": "{{name}} hazırdır.",
+    "expiredBanner": "Bu faylın müddəti bitib. “Yenidən cəhd et” ilə onu yenidən hazırlaya bilərsiniz.",
+    "errors": {
+      "empty": "Bu filterlərlə ixrac ediləcək sətir yoxdur.",
+      "tooLarge": "Limit {{limit}} sətirdir, bu ixrac isə {{rows}} sətirdir. Filteri daraldın.",
+      "tooMany": "Eyni anda ən çox {{limit}} ixrac hazırlana bilər. Birinin bitməsini gözləyin və ya ləğv edin.",
+      "tooManySelected": "Ən çox {{limit}} sətir seçmək olar. Daha çoxu üçün “Bütün nəticələr” seçin.",
+      "invalid": "İxrac parametrləri qəbul edilmədi. Səhifəni yeniləyib yenidən cəhd edin.",
+      "invalidStatus": "Bu ixracın vəziyyəti dəyişib. Siyahı yeniləndi.",
+      "unavailable": "Məlumat xidməti hazırda cavab vermir. Bir az sonra yenidən cəhd edin."
+    },
+    "status": {
+      "PENDING": "Gözləyir",
+      "PROCESSING": "İşlənir",
+      "READY": "Hazır",
+      "FAILED": "Xəta",
+      "CANCELLED": "Ləğv edilib",
+      "EXPIRED": "Vaxtı bitib"
+    },
+    "resources": {
+      "patients": "Pasiyentlər",
+      "appointments": "Qəbullar",
+      "invoices": "Fakturalar",
+      "prices": "Qiymətlər",
+      "staff": "Əməkdaşlar",
+      "history": "Fəaliyyət tarixçəsi"
+    },
+    "list": {
+      "file": "Fayl",
+      "status": "Status",
+      "rows": "Sətir",
+      "size": "Ölçü",
+      "created": "Yaradılıb",
+      "expires": "Etibarlıdır",
+      "progress": "İrəliləyiş",
+      "progressText": "{{done}} / {{total}} sətir · {{percent}}%",
+      "expiresIn": "{{when}} silinəcək",
+      "columnsCount_one": "{{count}} sütun",
+      "columnsCount_other": "{{count}} sütun"
+    },
+    "actions": {
+      "download": "Yüklə",
+      "cancel": "Ləğv et",
+      "retry": "Yenidən cəhd et",
+      "cancelled": "İxrac ləğv edildi",
+      "retried": "İxrac yenidən növbəyə qoyuldu"
+    },
+    "buttonSelected_one": "İxrac ({{count}})",
+    "buttonSelected_other": "İxrac ({{count}})",
+    "records_one": "{{value}} qeyd",
+    "records_other": "{{value}} qeyd",
+    "submitCount_one": "{{rows}} sətri ixrac et",
+    "submitCount_other": "{{rows}} sətri ixrac et",
+    "failure": {
+      "STORAGE_ERROR": "Fayl yaddaşa yazıla bilmədi. Bir az sonra yenidən cəhd edin.",
+      "SOURCE_INTERRUPTED": "Məlumat mənbəyi ilə əlaqə yarıda kəsildi. Yenidən cəhd edin.",
+      "EXPORT_TOO_LARGE": "Bu müddətdə sətir sayı limiti aşdı. Filteri daraldıb yenidən export edin.",
+      "INVALID_FILTERS": "Filterlər artıq keçərli deyil. Cədvəldən yenidən ixrac edin.",
+      "SOURCE_UNAVAILABLE": "Məlumat xidməti hazırda əlçatan deyil. Bir az sonra yenidən cəhd edin.",
+      "INTERNAL": "Gözlənilməz xəta baş verdi. Yenidən cəhd edin."
+    },
+    "columns": {
+      "patients": {
+        "name": "Pasiyent",
+        "firstName": "Ad",
+        "lastName": "Soyad",
+        "fatherName": "Ata adı",
+        "mrn": "Tibbi kart №",
+        "age": "Yaş",
+        "dateOfBirth": "Doğum tarixi",
+        "gender": "Cins",
+        "phone": "Telefon",
+        "finCode": "FİN",
+        "bloodType": "Qan qrupu",
+        "email": "E-poçt",
+        "address": "Ünvan",
+        "emergencyContactName": "Təcili əlaqə şəxsi",
+        "emergencyContactPhone": "Təcili əlaqə telefonu",
+        "status": "Status",
+        "createdAt": "Qeydiyyat tarixi"
+      },
+      "appointments": {
+        "startsAt": "Başlama vaxtı",
+        "endsAt": "Bitmə vaxtı",
+        "patient": "Pasiyent",
+        "mrn": "Tibbi kart №",
+        "phone": "Telefon",
+        "doctor": "Həkim",
+        "department": "Şöbə",
+        "type": "Növ",
+        "status": "Status",
+        "reason": "Səbəb",
+        "checkedInAt": "Gəliş vaxtı",
+        "createdAt": "Yaradılıb"
+      },
+      "invoices": {
+        "number": "Faktura №",
+        "patient": "Pasiyent",
+        "mrn": "Tibbi kart №",
+        "visit": "Vizit",
+        "department": "Şöbə",
+        "doctor": "Həkim",
+        "subtotal": "Ara cəm",
+        "discount": "Endirim",
+        "total": "Cəmi",
+        "paid": "Ödənilib",
+        "balance": "Qalıq borc",
+        "status": "Status",
+        "overdue": "Gecikib",
+        "issuedAt": "Təsdiq tarixi",
+        "dueDate": "Son ödəniş tarixi",
+        "createdAt": "Yaradılıb"
+      },
+      "prices": {
+        "name": "Xidmət",
+        "code": "Kod",
+        "nameEn": "Ad (EN)",
+        "nameAz": "Ad (AZ)",
+        "nameRu": "Ad (RU)",
+        "category": "Kateqoriya",
+        "price": "Qiymət",
+        "status": "Status",
+        "updatedBy": "Dəyişən",
+        "updatedAt": "Dəyişdirilib"
+      },
+      "staff": {
+        "name": "Əməkdaş",
+        "firstName": "Ad",
+        "lastName": "Soyad",
+        "email": "E-poçt",
+        "role": "Rol",
+        "department": "Şöbə",
+        "title": "Vəzifə",
+        "specialization": "İxtisas",
+        "licenseNumber": "Lisenziya №",
+        "status": "Status",
+        "phone": "Telefon",
+        "hireDate": "İşə qəbul tarixi",
+        "createdAt": "Yaradılıb"
+      },
+      "history": {
+        "occurredAt": "Vaxt",
+        "actor": "İcraçı",
+        "actorRole": "İcraçının rolu",
+        "eventType": "Hadisə",
+        "summary": "Təsvir",
+        "entityType": "Obyekt",
+        "source": "Mənbə"
       }
     }
   }

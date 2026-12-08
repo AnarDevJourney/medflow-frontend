@@ -16,7 +16,8 @@
     "departments": "Departments",
     "history": "Action history",
     "permissions": "Permissions",
-    "icd10": "Diagnosis catalogue"
+    "icd10": "Diagnosis catalogue",
+    "exports": "Exports"
   },
   "modal": {
     "discardTitle": "Discard changes?",
@@ -955,6 +956,16 @@
       "title": "New invoice draft",
       "message": "{{number}} for {{name}} ({{mrn}}): {{total}} AZN",
       "label": "Invoice draft"
+    },
+    "EXPORT_READY": {
+      "title": "Your export is ready",
+      "message": "{{fileName}}: {{rows}} rows",
+      "label": "Export ready"
+    },
+    "EXPORT_FAILED": {
+      "title": "Your export failed",
+      "message": "{{fileName}} could not be created",
+      "label": "Export failed"
     }
   },
   "profile": {
@@ -1163,7 +1174,8 @@
       "ICD10_CODE": "Diagnosis code",
       "SERVICE": "Price-list service",
       "INVOICE": "Invoice",
-      "FILE": "File"
+      "FILE": "File",
+      "EXPORT": "Export"
     },
     "emailStatus": {
       "QUEUED": "Queued",
@@ -1242,7 +1254,11 @@
       "payment.received": "Payment received",
       "invoice.paid": "Invoice paid",
       "file.uploaded": "File uploaded",
-      "file.deleted": "File deleted"
+      "file.deleted": "File deleted",
+      "export": {
+        "completed": "Data exported",
+        "failed": "Export failed"
+      }
     },
     "fields": {
       "firstName": "first name",
@@ -1354,7 +1370,8 @@
       "medical-record-service": "Medical records",
       "billing-service": "Billing",
       "file-service": "Files",
-      "configurations-service": "Settings"
+      "configurations-service": "Settings",
+      "export-service": "Export service"
     },
     "emailDetailsTitle": "Email details",
     "emailSection": "Email",
@@ -1489,6 +1506,10 @@
     "bodyFinding": {
       "recorded": "{{actor}} marked a finding on the body map in the visit of {{name}} ({{mrn}})",
       "removed": "{{actor}} removed a finding from the body map in the visit of {{name}} ({{mrn}})"
+    },
+    "export": {
+      "completed": "{{actor}} exported {{rows}} rows of {{resource}} ({{format}})",
+      "failed": "Export of {{resource}} failed ({{format}})"
     }
   },
   "permissionCatalog": {
@@ -1759,6 +1780,12 @@
         "label": "Manage the diagnosis catalogue",
         "description": "Switch ICD-10 codes on or off for doctors and give them local names and synonyms."
       }
+    },
+    "data": {
+      "export": {
+        "label": "Export data to files",
+        "description": "Download the tables they can view as XLSX or CSV files. Each table also needs its own view permission."
+      }
     }
   },
   "permissionGroups": {
@@ -1772,7 +1799,8 @@
     "lab": "Laboratory",
     "billing": "Billing",
     "files": "Files",
-    "history": "History and audit"
+    "history": "History and audit",
+    "exports": "Exports"
   },
   "permissionsPage": {
     "title": "Permissions",
@@ -3805,6 +3833,195 @@
       "permissions": {
         "title": "Saving permissions",
         "text": "Changes are marked first. Once saved, they apply to every user with that role right away."
+      }
+    }
+  },
+  "exports": {
+    "title": "Exports",
+    "subtitle": "Files you have prepared. A ready file can be downloaded for 24 hours.",
+    "emptyTitle": "No exports yet",
+    "emptyText": "Use the “Export” button on a table to download its data as an XLSX or CSV file.",
+    "button": "Export",
+    "buttonHint": "Download what the table shows as XLSX or CSV",
+    "dialogTitle": "Export: {{name}}",
+    "dialogText": "The table's active filters, search and sort are applied.",
+    "rowsTitle": "Rows",
+    "scope": {
+      "selected": "Selected rows",
+      "page": "Current page",
+      "all": "All results"
+    },
+    "scopeShort": {
+      "selected": "selected rows",
+      "page": "current page",
+      "all": "all results"
+    },
+    "formatTitle": "Format",
+    "formats": {
+      "xlsx": "Excel: real date and number types",
+      "csv": "Plain text, UTF-8"
+    },
+    "columnsTitle": "Columns",
+    "columnsCount": "{{count}} / {{total}} selected",
+    "selectAll": "All",
+    "asInTable": "As in the table",
+    "columnsHint": "Pick the columns for the file; drag to change their order.",
+    "dragColumn": "Drag the {{name}} column",
+    "noColumns": "Select at least one column.",
+    "backgroundHint": "More than {{limit}} rows: the file will be prepared in the background. No need to wait on this page — you will get a notification when it is ready.",
+    "submit": "Export",
+    "downloaded": "File downloaded: {{name}}",
+    "startedTitle": "Export is being prepared",
+    "startedText": "You will get a notification when it is ready. Meanwhile you can carry on working.",
+    "openList": "View exports",
+    "readyBanner": "{{name}} is ready.",
+    "expiredBanner": "This file has expired. Use “Try again” to prepare it again.",
+    "errors": {
+      "empty": "There are no rows to export with these filters.",
+      "tooLarge": "The limit is {{limit}} rows and this export has {{rows}}. Narrow the filters.",
+      "tooMany": "At most {{limit}} exports can be prepared at once. Wait for one to finish or cancel it.",
+      "tooManySelected": "You can select at most {{limit}} rows. For more, choose “All results”.",
+      "invalid": "The export settings were not accepted. Reload the page and try again.",
+      "invalidStatus": "This export's state has changed. The list has been refreshed.",
+      "unavailable": "The data service is not responding right now. Try again in a moment."
+    },
+    "status": {
+      "PENDING": "Waiting",
+      "PROCESSING": "Processing",
+      "READY": "Ready",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired"
+    },
+    "resources": {
+      "patients": "Patients",
+      "appointments": "Appointments",
+      "invoices": "Invoices",
+      "prices": "Prices",
+      "staff": "Staff",
+      "history": "Action history"
+    },
+    "list": {
+      "file": "File",
+      "status": "Status",
+      "rows": "Rows",
+      "size": "Size",
+      "created": "Created",
+      "expires": "Available",
+      "progress": "Progress",
+      "progressText": "{{done}} / {{total}} rows · {{percent}}%",
+      "expiresIn": "deleted {{when}}",
+      "columnsCount_one": "{{count}} column",
+      "columnsCount_other": "{{count}} columns"
+    },
+    "actions": {
+      "download": "Download",
+      "cancel": "Cancel",
+      "retry": "Try again",
+      "cancelled": "Export cancelled",
+      "retried": "Export queued again"
+    },
+    "buttonSelected_one": "Export ({{count}})",
+    "buttonSelected_other": "Export ({{count}})",
+    "records_one": "{{value}} record",
+    "records_other": "{{value}} records",
+    "submitCount_one": "Export {{rows}} row",
+    "submitCount_other": "Export {{rows}} rows",
+    "failure": {
+      "STORAGE_ERROR": "The file could not be saved to storage. Try again in a moment.",
+      "SOURCE_INTERRUPTED": "The connection to the data source was cut half-way. Try again.",
+      "EXPORT_TOO_LARGE": "The row count went over the limit meanwhile. Narrow the filters and export again.",
+      "INVALID_FILTERS": "The filters are no longer valid. Export again from the table.",
+      "SOURCE_UNAVAILABLE": "The data service is not available right now. Try again in a moment.",
+      "INTERNAL": "Something unexpected went wrong. Try again."
+    },
+    "columns": {
+      "patients": {
+        "name": "Patient",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "fatherName": "Father's name",
+        "mrn": "MRN",
+        "age": "Age",
+        "dateOfBirth": "Date of birth",
+        "gender": "Gender",
+        "phone": "Phone",
+        "finCode": "FIN",
+        "bloodType": "Blood type",
+        "email": "Email",
+        "address": "Address",
+        "emergencyContactName": "Emergency contact",
+        "emergencyContactPhone": "Emergency contact phone",
+        "status": "Status",
+        "createdAt": "Registered"
+      },
+      "appointments": {
+        "startsAt": "Starts",
+        "endsAt": "Ends",
+        "patient": "Patient",
+        "mrn": "MRN",
+        "phone": "Phone",
+        "doctor": "Doctor",
+        "department": "Department",
+        "type": "Type",
+        "status": "Status",
+        "reason": "Reason",
+        "checkedInAt": "Checked in",
+        "createdAt": "Created"
+      },
+      "invoices": {
+        "number": "Invoice #",
+        "patient": "Patient",
+        "mrn": "MRN",
+        "visit": "Visit",
+        "department": "Department",
+        "doctor": "Doctor",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "total": "Total",
+        "paid": "Paid",
+        "balance": "Balance due",
+        "status": "Status",
+        "overdue": "Overdue",
+        "issuedAt": "Issued",
+        "dueDate": "Due date",
+        "createdAt": "Created"
+      },
+      "prices": {
+        "name": "Service",
+        "code": "Code",
+        "nameEn": "Name (EN)",
+        "nameAz": "Name (AZ)",
+        "nameRu": "Name (RU)",
+        "category": "Category",
+        "price": "Price",
+        "status": "Status",
+        "updatedBy": "Changed by",
+        "updatedAt": "Changed"
+      },
+      "staff": {
+        "name": "Staff member",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "role": "Role",
+        "department": "Department",
+        "title": "Title",
+        "specialization": "Specialization",
+        "licenseNumber": "License #",
+        "status": "Status",
+        "phone": "Phone",
+        "hireDate": "Hire date",
+        "createdAt": "Created"
+      },
+      "history": {
+        "occurredAt": "Time",
+        "actor": "Actor",
+        "actorRole": "Actor role",
+        "eventType": "Event",
+        "summary": "Description",
+        "entityType": "Object",
+        "source": "Source"
       }
     }
   }

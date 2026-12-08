@@ -70,6 +70,10 @@ export function useNotificationText() {
       const values = {
         ...p,
         startsAt: p.startsAt ? formatDateTime(p.startsAt) : "",
+        // exports: the table's name in the reader's language
+        resource: p.resource
+          ? t(`exports.resources.${p.resource}`, { defaultValue: p.resource })
+          : "",
         previousStartsAt: p.previousStartsAt ? formatDateTime(p.previousStartsAt) : "",
         // lab tests in the viewer's language
         test: p.testCode

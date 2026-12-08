@@ -16,7 +16,8 @@
     "departments": "Отделения",
     "history": "История действий",
     "permissions": "Права доступа",
-    "icd10": "Справочник диагнозов"
+    "icd10": "Справочник диагнозов",
+    "exports": "Экспорты"
   },
   "modal": {
     "discardTitle": "Отменить изменения?",
@@ -987,6 +988,16 @@
       "title": "Новый черновик счёта",
       "message": "{{number}} для {{name}} ({{mrn}}): {{total}} AZN",
       "label": "Черновик счёта"
+    },
+    "EXPORT_READY": {
+      "title": "Экспорт готов",
+      "message": "{{fileName}}: {{rows}} строк",
+      "label": "Экспорт готов"
+    },
+    "EXPORT_FAILED": {
+      "title": "Экспорт не удался",
+      "message": "Не удалось подготовить {{fileName}}",
+      "label": "Ошибка экспорта"
     }
   },
   "profile": {
@@ -1195,7 +1206,8 @@
       "ICD10_CODE": "Код диагноза",
       "SERVICE": "Услуга прайс-листа",
       "INVOICE": "Счёт",
-      "FILE": "Файл"
+      "FILE": "Файл",
+      "EXPORT": "Экспорт"
     },
     "emailStatus": {
       "QUEUED": "В очереди",
@@ -1274,7 +1286,11 @@
       "payment.received": "Оплата принята",
       "invoice.paid": "Счёт оплачен",
       "file.uploaded": "Файл загружен",
-      "file.deleted": "Файл удалён"
+      "file.deleted": "Файл удалён",
+      "export": {
+        "completed": "Данные экспортированы",
+        "failed": "Экспорт не удался"
+      }
     },
     "fields": {
       "firstName": "имя",
@@ -1386,7 +1402,8 @@
       "medical-record-service": "Медкарты",
       "billing-service": "Финансы",
       "file-service": "Файлы",
-      "configurations-service": "Настройки"
+      "configurations-service": "Настройки",
+      "export-service": "Сервис экспорта"
     },
     "emailDetailsTitle": "Подробности письма",
     "emailSection": "Письмо",
@@ -1521,6 +1538,10 @@
     "bodyFinding": {
       "recorded": "{{actor}} добавил(а) отметку на карте тела в визите пациента {{name}} ({{mrn}})",
       "removed": "{{actor}} удалил(а) отметку с карты тела в визите пациента {{name}} ({{mrn}})"
+    },
+    "export": {
+      "completed": "{{actor}} экспортировал(а) {{rows}} строк из раздела «{{resource}}» ({{format}})",
+      "failed": "Экспорт раздела «{{resource}}» не удался ({{format}})"
     }
   },
   "permissionCatalog": {
@@ -1791,6 +1812,12 @@
         "label": "Управлять справочником диагнозов",
         "description": "Включать и скрывать коды МКБ-10 для врачей, давать им местные названия и синонимы."
       }
+    },
+    "data": {
+      "export": {
+        "label": "Экспортировать данные в файлы",
+        "description": "Скачивать доступные для просмотра таблицы в XLSX или CSV. Для каждой таблицы нужно и право на её просмотр."
+      }
     }
   },
   "permissionGroups": {
@@ -1804,7 +1831,8 @@
     "lab": "Лаборатория",
     "billing": "Финансы",
     "files": "Файлы",
-    "history": "История и журнал"
+    "history": "История и журнал",
+    "exports": "Экспорт"
   },
   "permissionsPage": {
     "title": "Права доступа",
@@ -3933,6 +3961,203 @@
       "permissions": {
         "title": "Сохранение разрешений",
         "text": "Изменения сначала помечаются. После сохранения они сразу действуют для всех пользователей этой роли."
+      }
+    }
+  },
+  "exports": {
+    "title": "Экспорты",
+    "subtitle": "Подготовленные вами файлы. Готовый файл можно скачать в течение 24 часов.",
+    "emptyTitle": "Экспортов пока нет",
+    "emptyText": "Кнопкой «Экспорт» в таблицах можно скачать данные файлом XLSX или CSV.",
+    "button": "Экспорт",
+    "buttonHint": "Скачать то, что показано в таблице, в XLSX или CSV",
+    "dialogTitle": "Экспорт: {{name}}",
+    "dialogText": "Учитываются активные фильтры, поиск и сортировка таблицы.",
+    "rowsTitle": "Строки",
+    "scope": {
+      "selected": "Выбранные строки",
+      "page": "Текущая страница",
+      "all": "Все результаты"
+    },
+    "scopeShort": {
+      "selected": "выбранные строки",
+      "page": "текущая страница",
+      "all": "все результаты"
+    },
+    "formatTitle": "Формат",
+    "formats": {
+      "xlsx": "Excel: настоящие типы дат и чисел",
+      "csv": "Простой текст, UTF-8"
+    },
+    "columnsTitle": "Столбцы",
+    "columnsCount": "Выбрано {{count}} из {{total}}",
+    "selectAll": "Все",
+    "asInTable": "Как в таблице",
+    "columnsHint": "Выберите столбцы для файла; перетащите, чтобы изменить порядок.",
+    "dragColumn": "Перетащить столбец «{{name}}»",
+    "noColumns": "Выберите хотя бы один столбец.",
+    "backgroundHint": "Больше {{limit}} строк: файл будет подготовлен в фоне. Ждать на странице не нужно — когда он будет готов, придёт уведомление.",
+    "submit": "Экспортировать",
+    "downloaded": "Файл скачан: {{name}}",
+    "startedTitle": "Экспорт готовится",
+    "startedText": "Когда он будет готов, придёт уведомление. А пока можно продолжать работу.",
+    "openList": "К экспортам",
+    "readyBanner": "{{name}} готов.",
+    "expiredBanner": "Срок хранения этого файла истёк. Нажмите «Повторить», чтобы подготовить его снова.",
+    "errors": {
+      "empty": "С этими фильтрами нет строк для экспорта.",
+      "tooLarge": "Лимит — {{limit}} строк, а в этом экспорте {{rows}}. Сузьте фильтры.",
+      "tooMany": "Одновременно можно готовить не больше {{limit}} экспортов. Дождитесь окончания одного или отмените его.",
+      "tooManySelected": "Можно выбрать не больше {{limit}} строк. Для большего выберите «Все результаты».",
+      "invalid": "Параметры экспорта не приняты. Обновите страницу и попробуйте снова.",
+      "invalidStatus": "Состояние этого экспорта изменилось. Список обновлён.",
+      "unavailable": "Сервис данных сейчас не отвечает. Попробуйте чуть позже."
+    },
+    "status": {
+      "PENDING": "Ожидает",
+      "PROCESSING": "Обрабатывается",
+      "READY": "Готов",
+      "FAILED": "Ошибка",
+      "CANCELLED": "Отменён",
+      "EXPIRED": "Срок истёк"
+    },
+    "resources": {
+      "patients": "Пациенты",
+      "appointments": "Приёмы",
+      "invoices": "Счета",
+      "prices": "Цены",
+      "staff": "Сотрудники",
+      "history": "История действий"
+    },
+    "list": {
+      "file": "Файл",
+      "status": "Статус",
+      "rows": "Строк",
+      "size": "Размер",
+      "created": "Создан",
+      "expires": "Доступен",
+      "progress": "Прогресс",
+      "progressText": "{{done}} / {{total}} строк · {{percent}}%",
+      "expiresIn": "удалится {{when}}",
+      "columnsCount_one": "{{count}} столбец",
+      "columnsCount_few": "{{count}} столбца",
+      "columnsCount_many": "{{count}} столбцов",
+      "columnsCount_other": "{{count}} столбца"
+    },
+    "actions": {
+      "download": "Скачать",
+      "cancel": "Отменить",
+      "retry": "Повторить",
+      "cancelled": "Экспорт отменён",
+      "retried": "Экспорт снова поставлен в очередь"
+    },
+    "buttonSelected_one": "Экспорт ({{count}})",
+    "buttonSelected_few": "Экспорт ({{count}})",
+    "buttonSelected_many": "Экспорт ({{count}})",
+    "buttonSelected_other": "Экспорт ({{count}})",
+    "records_one": "{{value}} запись",
+    "records_few": "{{value}} записи",
+    "records_many": "{{value}} записей",
+    "records_other": "{{value}} записи",
+    "submitCount_one": "Экспортировать {{rows}} строку",
+    "submitCount_few": "Экспортировать {{rows}} строки",
+    "submitCount_many": "Экспортировать {{rows}} строк",
+    "submitCount_other": "Экспортировать {{rows}} строки",
+    "failure": {
+      "STORAGE_ERROR": "Файл не удалось сохранить в хранилище. Попробуйте чуть позже.",
+      "SOURCE_INTERRUPTED": "Связь с источником данных прервалась на полпути. Попробуйте ещё раз.",
+      "EXPORT_TOO_LARGE": "За это время число строк превысило лимит. Сузьте фильтры и повторите экспорт.",
+      "INVALID_FILTERS": "Фильтры больше не действительны. Повторите экспорт из таблицы.",
+      "SOURCE_UNAVAILABLE": "Сервис данных сейчас недоступен. Попробуйте чуть позже.",
+      "INTERNAL": "Произошла непредвиденная ошибка. Попробуйте ещё раз."
+    },
+    "columns": {
+      "patients": {
+        "name": "Пациент",
+        "firstName": "Имя",
+        "lastName": "Фамилия",
+        "fatherName": "Отчество",
+        "mrn": "№ мед. карты",
+        "age": "Возраст",
+        "dateOfBirth": "Дата рождения",
+        "gender": "Пол",
+        "phone": "Телефон",
+        "finCode": "ФИН",
+        "bloodType": "Группа крови",
+        "email": "Эл. почта",
+        "address": "Адрес",
+        "emergencyContactName": "Контакт для экстренной связи",
+        "emergencyContactPhone": "Телефон для экстренной связи",
+        "status": "Статус",
+        "createdAt": "Дата регистрации"
+      },
+      "appointments": {
+        "startsAt": "Начало",
+        "endsAt": "Окончание",
+        "patient": "Пациент",
+        "mrn": "№ мед. карты",
+        "phone": "Телефон",
+        "doctor": "Врач",
+        "department": "Отделение",
+        "type": "Тип",
+        "status": "Статус",
+        "reason": "Причина",
+        "checkedInAt": "Время прихода",
+        "createdAt": "Создано"
+      },
+      "invoices": {
+        "number": "№ счёта",
+        "patient": "Пациент",
+        "mrn": "№ мед. карты",
+        "visit": "Визит",
+        "department": "Отделение",
+        "doctor": "Врач",
+        "subtotal": "Промежуточный итог",
+        "discount": "Скидка",
+        "total": "Итого",
+        "paid": "Оплачено",
+        "balance": "Остаток долга",
+        "status": "Статус",
+        "overdue": "Просрочен",
+        "issuedAt": "Дата выставления",
+        "dueDate": "Срок оплаты",
+        "createdAt": "Создано"
+      },
+      "prices": {
+        "name": "Услуга",
+        "code": "Код",
+        "nameEn": "Название (EN)",
+        "nameAz": "Название (AZ)",
+        "nameRu": "Название (RU)",
+        "category": "Категория",
+        "price": "Цена",
+        "status": "Статус",
+        "updatedBy": "Изменил",
+        "updatedAt": "Изменено"
+      },
+      "staff": {
+        "name": "Сотрудник",
+        "firstName": "Имя",
+        "lastName": "Фамилия",
+        "email": "Эл. почта",
+        "role": "Роль",
+        "department": "Отделение",
+        "title": "Должность",
+        "specialization": "Специализация",
+        "licenseNumber": "№ лицензии",
+        "status": "Статус",
+        "phone": "Телефон",
+        "hireDate": "Дата приёма",
+        "createdAt": "Создано"
+      },
+      "history": {
+        "occurredAt": "Время",
+        "actor": "Исполнитель",
+        "actorRole": "Роль исполнителя",
+        "eventType": "Событие",
+        "summary": "Описание",
+        "entityType": "Объект",
+        "source": "Источник"
       }
     }
   }

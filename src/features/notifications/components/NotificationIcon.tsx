@@ -1,5 +1,7 @@
 import {
   BellOutlined,
+  CloseCircleOutlined,
+  CloudDownloadOutlined,
   ExperimentOutlined,
   FileTextOutlined,
   FileDoneOutlined,
@@ -26,6 +28,8 @@ const BY_TYPE: Record<string, ReactNode> = {
   LAB_ORDER_CREATED: <ExperimentOutlined />,
   LAB_RESULT_READY: <FileDoneOutlined />,
   INVOICE_CREATED: <FileTextOutlined />,
+  EXPORT_READY: <CloudDownloadOutlined />,
+  EXPORT_FAILED: <CloseCircleOutlined />,
 };
 
 // Round icon per notification type; urgent ones in the warning color

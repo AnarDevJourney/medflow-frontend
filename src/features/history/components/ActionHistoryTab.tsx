@@ -20,6 +20,7 @@ import {
 } from "../services/historyService";
 import { rangeToIso, type DayRange } from "@utils/dayRange";
 import { useHistoryText } from "../hooks/useHistoryText";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { EventTypeTag } from "./EventTypeTag";
 import { HistoryDrawer } from "./HistoryDrawer";
 import styles from "./History.module.css";
@@ -36,14 +37,16 @@ export function ActionHistoryTab() {
   const [pageSize, setPageSize] = useState(20);
   const [selected, setSelected] = useState<HistoryEntry | null>(null);
 
+  const filters = { eventType, entityType, ...rangeToIso(range) };
   const query = {
     page,
     limit: pageSize,
-    eventType,
-    entityType,
-    ...rangeToIso(range),
+    ...filters,
     sort: sort ? `occurredAt:${sort.order}` : undefined,
   };
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("history.read");
+  const selection = useRowSelection<HistoryEntry>(canExport, JSON.stringify(filters));
   const history = useQuery({
     queryKey: ["history", query],
     queryFn: () => listHistory(query),
@@ -157,6 +160,19 @@ export function ActionHistoryTab() {
         onRowClick={setSelected}
         onViewDetails={setSelected}
         rowLabel={(e) => eventLabel(e.eventType)}
+        rowSelection={selection.rowSelection}
+        actions={
+          <ExportButton
+            resource="history"
+            permission="history.read"
+            tableKey="action-history"
+            tableColumns={columns}
+            query={query}
+            total={history.data?.meta.total}
+            pageRows={history.data?.items.length ?? null}
+            selectedIds={selection.selectedIds}
+          />
+        }
         empty={
           filtersActive
             ? {

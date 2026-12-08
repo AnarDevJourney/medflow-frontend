@@ -17,6 +17,7 @@ import { PageHeader } from "@components/ui/PageHeader";
 import { SearchInput } from "@components/ui/SearchInput";
 import { useActiveDepartments } from "@features/departments/hooks/useDepartments";
 import { useCan } from "@features/permissions/hooks/usePermissions";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { useErrorMessage } from "@lib/api/useErrorMessage";
 import { formatDate } from "@lib/dayjs";
 import { CategoryTag } from "../components/CategoryTag";
@@ -47,7 +48,11 @@ export function PricesPage() {
   const [status, setStatus] = useState<StatusFilter>();
   const [editing, setEditing] = useState<CatalogService | null>(null);
   const [creating, setCreating] = useState<ServicePreset | null>(null);
-  const catalog = useCatalog({ search: search || undefined, category, status });
+  const filters = { search: search || undefined, category, status };
+  const catalog = useCatalog(filters);
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("prices.read");
+  const selection = useRowSelection<CatalogService>(canExport, JSON.stringify(filters));
   const all = useCatalog({});
   const departments = useActiveDepartments();
   const { update } = useCatalogActions();
@@ -223,6 +228,19 @@ export function PricesPage() {
             : undefined
         }
         rowAccent={(s) => (s.isActive ? "var(--color-success)" : "var(--color-muted)")}
+        rowSelection={selection.rowSelection}
+        actions={
+          <ExportButton
+            resource="prices"
+            permission="prices.read"
+            tableKey="prices"
+            tableColumns={columns}
+            query={filters}
+            total={catalog.data?.length}
+            pageRows={null}
+            selectedIds={selection.selectedIds}
+          />
+        }
         empty={
           filtersActive
             ? {

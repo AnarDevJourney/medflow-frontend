@@ -68,6 +68,10 @@ export function useNotificationSocket() {
       if (n.type.startsWith("LAB_")) {
         void queryClient.invalidateQueries({ queryKey: ["encounters"] });
       }
+      // An export finished or failed: "Exports" shows it at once
+      if (n.type.startsWith("EXPORT_")) {
+        void queryClient.invalidateQueries({ queryKey: ["exports"] });
+      }
       const { title, message } = handlers.current.text(n);
       handlers.current.notification.open({
         title,

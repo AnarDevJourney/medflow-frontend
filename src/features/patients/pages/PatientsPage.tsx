@@ -22,6 +22,7 @@ import { useCreateParam, useHotkey, WithShortcut } from "@features/shortcuts";
 import { SearchInput } from "@components/ui/SearchInput";
 import { UserAvatar } from "@components/ui/UserAvatar";
 import { useCan } from "@features/permissions/hooks/usePermissions";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { formatDate, formatDay } from "@lib/dayjs";
 import { Gender, type BloodType } from "@models/enums";
 import { PatientModal } from "../components/PatientModal";
@@ -98,14 +99,21 @@ export function PatientsPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
 
-  const patients = usePatients({
-    page,
-    limit: pageSize,
+  const filters = {
     search: search || undefined,
     gender,
     isActive: IS_ACTIVE[status],
+  };
+  const listQuery = {
+    page,
+    limit: pageSize,
+    ...filters,
     sort: sort ? `${SORT_FIELDS[sort.key]}:${sort.order}` : undefined,
-  });
+  };
+  const patients = usePatients(listQuery);
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("patients.read");
+  const selection = useRowSelection<Patient>(canExport, JSON.stringify(filters));
   // Always the fresh row (the list refetches after every action)
   const findPatient = (id: string | null) =>
     patients.data?.items.find((p) => p.id === id) ?? null;
@@ -313,6 +321,19 @@ export function PatientsPage() {
           return edits.length > 0 ? [...edits, "divider", statusAction] : [statusAction];
         }}
         rowAccent={(p) => (p.isActive ? undefined : "var(--color-muted)")}
+        rowSelection={selection.rowSelection}
+        actions={
+          <ExportButton
+            resource="patients"
+            permission="patients.read"
+            tableKey="patients"
+            tableColumns={columns}
+            query={listQuery}
+            total={patients.data?.meta.total}
+            pageRows={patients.data?.items.length ?? null}
+            selectedIds={selection.selectedIds}
+          />
+        }
         empty={
           filtersActive
             ? {

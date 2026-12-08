@@ -40,6 +40,8 @@ export const NOTIFICATION_TYPES = [
   "LAB_ORDER_CREATED",
   "LAB_RESULT_READY",
   "INVOICE_CREATED",
+  "EXPORT_READY",
+  "EXPORT_FAILED",
 ];
 
 // Own notifications only (notification-history-service)

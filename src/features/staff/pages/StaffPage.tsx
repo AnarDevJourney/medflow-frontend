@@ -26,6 +26,7 @@ import { UserStatusTag } from "@components/ui/UserStatusTag";
 import { useCurrentUser } from "@features/auth/hooks/useCurrentUser";
 import { DepartmentSelect } from "@features/departments/components/DepartmentSelect";
 import { useCan } from "@features/permissions/hooks/usePermissions";
+import { ExportButton, useCanExport, useRowSelection } from "@features/exports";
 import { formatDate, formatDay } from "@lib/dayjs";
 import { UserStatus, type Role } from "@models/enums";
 import { USER_STATUS_COLOR } from "@utils/statusColors";
@@ -111,15 +112,22 @@ export function StaffPage() {
   const [profileId, setProfileId] = useState<string | null>(null);
   const [accountId, setAccountId] = useState<string | null>(null);
 
-  const staff = useStaff({
-    page,
-    limit: pageSize,
+  const filters = {
     role,
     departmentId,
     status: canReadAccounts ? status : undefined,
     search: search || undefined,
+  };
+  const listQuery = {
+    page,
+    limit: pageSize,
+    ...filters,
     sort: sort ? `${SORT_FIELDS[sort.key]}:${sort.order}` : undefined,
-  });
+  };
+  const staff = useStaff(listQuery);
+  // Ticks for "Export → selected rows" (only for those who may export)
+  const canExport = useCanExport("staff.read");
+  const selection = useRowSelection<StaffMember>(canExport, JSON.stringify(filters));
   // Always the fresh row (the list refetches after every action)
   const findStaff = (userId: string | null) =>
     staff.data?.items.find((s) => s.userId === userId) ?? null;
@@ -285,6 +293,19 @@ export function StaffPage() {
         onRowClick={openPerson}
         onViewDetails={openPerson}
         rowLabel={(s) => `${s.firstName} ${s.lastName}`}
+        rowSelection={selection.rowSelection}
+        actions={
+          <ExportButton
+            resource="staff"
+            permission="staff.read"
+            tableKey="staff"
+            tableColumns={columns}
+            query={listQuery}
+            total={staff.data?.meta.total}
+            pageRows={staff.data?.items.length ?? null}
+            selectedIds={selection.selectedIds}
+          />
+        }
         rowActions={(s) => {
           const edits: DataTableRowAction[] = [
             ...(canEditProfile

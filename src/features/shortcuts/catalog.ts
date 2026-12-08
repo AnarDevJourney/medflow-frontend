@@ -12,6 +12,7 @@ export const NAV_SHORTCUTS: { navKey: string; combo: string }[] = [
   { navKey: "staff", combo: "g s" },
   { navKey: "notifications", combo: "g n" },
   { navKey: "history", combo: "g h" },
+  { navKey: "exports", combo: "g x" },
 ];
 
 export const navShortcutFor = (navKey: string) =>

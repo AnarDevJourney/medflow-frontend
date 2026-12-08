@@ -58,6 +58,7 @@ export const PERMISSIONS = [
   "history.user_read",
   "emails.read",
   "history.stats",
+  "data.export",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -73,4 +74,5 @@ export type PermissionGroup =
   | "lab"
   | "billing"
   | "files"
-  | "history";
+  | "history"
+  | "exports";
